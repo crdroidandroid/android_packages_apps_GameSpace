@@ -60,7 +60,6 @@ class GameSession @Inject constructor(
             autoBrightness = systemSettings.autoBrightness,
             statusbarBrightness = systemSettings.statusbarBrightness,
             headsup = systemSettings.headsup,
-            threeScreenshot = systemSettings.threeScreenshot,
             ringerMode = audioManager.ringerModeInternal,
             pulseBassHaptics = systemSettings.pulseBassHaptics,
         )
@@ -70,9 +69,6 @@ class GameSession @Inject constructor(
         }
         if (appSettings.danmakuNotification) {
             systemSettings.headsup = false
-        }
-        if (appSettings.noThreeScreenshot) {
-            systemSettings.threeScreenshot = 0
         }
         if (appSettings.ringerMode != 3) {
             audioManager.ringerModeInternal = appSettings.ringerMode
@@ -93,9 +89,6 @@ class GameSession @Inject constructor(
         }
         if (appSettings.danmakuNotification) {
             orig.headsup?.let { systemSettings.headsup = it }
-        }
-        if (appSettings.noThreeScreenshot) {
-            systemSettings.threeScreenshot = orig.threeScreenshot
         }
         if (appSettings.ringerMode != 3) {
             audioManager.ringerModeInternal = orig.ringerMode

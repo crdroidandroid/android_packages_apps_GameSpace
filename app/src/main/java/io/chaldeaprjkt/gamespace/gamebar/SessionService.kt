@@ -18,12 +18,15 @@
 package io.chaldeaprjkt.gamespace.gamebar
 
 import android.annotation.SuppressLint
+import android.app.ActivityManager
 import android.app.GameManager
 import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.content.res.Configuration
+import android.os.Binder
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -32,6 +35,7 @@ import android.view.WindowManager
 import com.android.axion.platform.AxPlatformClient
 import dagger.hilt.android.AndroidEntryPoint
 import com.google.gson.Gson
+import androidx.preference.PreferenceManager
 import io.chaldeaprjkt.gamespace.data.AppSettings
 import io.chaldeaprjkt.gamespace.data.GameSession
 import io.chaldeaprjkt.gamespace.data.SystemSettings
@@ -58,6 +62,29 @@ class SessionService : Hilt_SessionService() {
     @Inject lateinit var gson: Gson
 
     private var currentPackage: String? = null
+    private var threeFingerOwner: IBinder = Binder()
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == AppSettings.KEY_3SCREENSHOT_DISABLE) {
+            mainHandler.post { updateThreeFingerSuppression() }
+        }
+    }
+
+    private fun updateThreeFingerSuppression() {
+        try {
+            // The standalone Gradle project uses a snapshot of hidden framework API jars.
+            // Resolve only this new platform method at runtime, without changing that binary jar.
+            Class.forName("android.app.IActivityManager").getMethod(
+                "setGameSpaceThreeFingerSuppressed", IBinder::class.java,
+                String::class.java, Boolean::class.javaPrimitiveType,
+            ).invoke(
+                ActivityManager.getService(), threeFingerOwner, currentPackage,
+                currentPackage != null && appSettings.noThreeScreenshot,
+            )
+        } catch (e: ReflectiveOperationException) {
+            Log.w(TAG, "Unable to update three-finger suppression", e)
+        }
+    }
     private lateinit var gameManager: GameManager
     private lateinit var sidebar: GameSidebar
     private lateinit var mapperController: MapperController
@@ -70,6 +97,8 @@ class SessionService : Hilt_SessionService() {
     override fun onCreate() {
         super.onCreate()
         Log.d(TAG, "SessionService created")
+        PreferenceManager.getDefaultSharedPreferences(this)
+            .registerOnSharedPreferenceChangeListener(preferenceListener)
 
         platform = AxPlatformClient.getInstance()
         platform.init(this)
@@ -137,6 +166,9 @@ class SessionService : Hilt_SessionService() {
         
         Log.i(TAG, "Starting game session for $packageName")
         currentPackage = packageName
+        // A fresh owner prevents a late release from an earlier game clearing this session.
+        threeFingerOwner = Binder()
+        updateThreeFingerSuppression()
         
         session.unregister()
         session.register(packageName)
@@ -159,6 +191,7 @@ class SessionService : Hilt_SessionService() {
         restoreAutoDnd()
 
         currentPackage = null
+        updateThreeFingerSuppression()
     }
 
     private fun applyAutoDnd() {
@@ -194,6 +227,8 @@ class SessionService : Hilt_SessionService() {
 
     override fun onDestroy() {
         Log.d(TAG, "SessionService destroyed")
+        PreferenceManager.getDefaultSharedPreferences(this)
+            .unregisterOnSharedPreferenceChangeListener(preferenceListener)
         stopGameSession()
         tileRepository.dispose()
         gameModeUtils.unbind()
