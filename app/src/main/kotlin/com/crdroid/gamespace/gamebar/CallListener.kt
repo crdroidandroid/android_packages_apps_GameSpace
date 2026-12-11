@@ -25,8 +25,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.graphics.PixelFormat
-import android.media.AudioDeviceInfo
-import android.media.AudioManager
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -79,7 +77,6 @@ class CallListener @Inject constructor(
     @ApplicationContext private val context: Context,
     private val appSettings: AppSettings,
 ) {
-    private val audioManager = context.getSystemService(AudioManager::class.java)!!
     private val telephonyManager = context.getSystemService(TelephonyManager::class.java)!!
     private val telecomManager = context.getSystemService(TelecomManager::class.java)!!
     private val windowManager = context.getSystemService(WindowManager::class.java)!!
@@ -89,8 +86,6 @@ class CallListener @Inject constructor(
 
     private var isGameActive = false
     private var isListening = false
-    private var pendingInGameAnswer = false
-    private var speakerForcedByUs = false
 
     private val handler = Handler(Looper.getMainLooper())
     private var autoHandleAction: Runnable? = null
@@ -117,19 +112,8 @@ class CallListener @Inject constructor(
 
     fun destroy() {
         isGameActive = false
-        pendingInGameAnswer = false
         cancelAutoHandle()
         dismissRingerOverlay(immediate = true)
-        // Keep listening until the call ends so the speaker route we set can be cleared
-        if (!speakerForcedByUs) stopListening()
-    }
-
-    fun release() {
-        isGameActive = false
-        pendingInGameAnswer = false
-        cancelAutoHandle()
-        dismissRingerOverlay(immediate = true)
-        clearSpeakerOverride()
         stopListening()
     }
 
@@ -185,7 +169,7 @@ class CallListener @Inject constructor(
 
     private fun autoHandle(answer: Boolean, displayName: String) {
         if (answer) {
-            pendingInGameAnswer = true
+            markInGameAnswer()
             telecomManager.acceptRingingCall()
         } else {
             telecomManager.endCall()
@@ -204,40 +188,12 @@ class CallListener @Inject constructor(
     private fun handleOffhookState() {
         cancelAutoHandle()
         dismissRingerOverlay()
-
-        // Only calls answered from the game get routed, not ones the user placed or picked up
-        val answeredInGame = pendingInGameAnswer
-        pendingInGameAnswer = false
-        if (!answeredInGame) return
-
-        if (isHeadsetPluggedIn()) {
-            clearSpeakerOverride()
-            return
-        }
-        val speaker = audioManager.availableCommunicationDevices
-            .firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER }
-        if (speaker != null && audioManager.setCommunicationDevice(speaker)) {
-            speakerForcedByUs = true
-        }
     }
 
     private fun handleIdleState() {
         cancelAutoHandle()
-        pendingInGameAnswer = false
+        pendingAnswerUntil = 0L
         dismissRingerOverlay()
-        clearSpeakerOverride()
-        if (!isGameActive) stopListening()
-    }
-
-    private fun clearSpeakerOverride() {
-        if (!speakerForcedByUs) return
-        speakerForcedByUs = false
-        audioManager.clearCommunicationDevice()
-    }
-
-    private fun isHeadsetPluggedIn(): Boolean {
-        val devices = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
-        return devices.any { it.type in HEADSET_TYPES }
     }
 
     private fun lookupContactName(phoneNumber: String): String {
@@ -300,7 +256,7 @@ class CallListener @Inject constructor(
                                 callerName = callerName,
                                 onAccept = {
                                     cancelAutoHandle()
-                                    pendingInGameAnswer = true
+                                    markInGameAnswer()
                                     telecomManager.acceptRingingCall()
                                     dismissRingerOverlay()
                                 },
@@ -360,22 +316,23 @@ class CallListener @Inject constructor(
             null
         }
     }
+
+    companion object {
+        private const val ANSWER_CONNECT_TIMEOUT_MS = 15_000L
+
+        // Outlives the session, as answering may hide the game before the call connects
+        private var pendingAnswerUntil = 0L
+
+        private fun markInGameAnswer() {
+            pendingAnswerUntil = SystemClock.uptimeMillis() + ANSWER_CONNECT_TIMEOUT_MS
+        }
+
+        fun consumeInGameAnswer(): Boolean =
+            (SystemClock.uptimeMillis() < pendingAnswerUntil).also { pendingAnswerUntil = 0L }
+    }
 }
 
 data class AutoHandle(val answer: Boolean, val deadline: Long, val durationMs: Long)
-
-private val HEADSET_TYPES = setOf(
-    AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
-    AudioDeviceInfo.TYPE_WIRED_HEADSET,
-    AudioDeviceInfo.TYPE_USB_HEADSET,
-    AudioDeviceInfo.TYPE_USB_DEVICE,
-    AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
-    AudioDeviceInfo.TYPE_BLUETOOTH_SCO,
-    AudioDeviceInfo.TYPE_BLE_HEADSET,
-    AudioDeviceInfo.TYPE_BLE_SPEAKER,
-    AudioDeviceInfo.TYPE_BLE_BROADCAST,
-    AudioDeviceInfo.TYPE_HEARING_AID,
-)
 
 @Composable
 fun CallOverlay(
