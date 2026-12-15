@@ -23,7 +23,9 @@ import android.content.pm.PackageManager
 import android.os.IDeviceIdleController
 import android.os.RemoteException
 import android.os.ServiceManager
+import android.provider.DeviceConfig
 import android.provider.Settings
+import android.util.Log
 import io.chaldeaprjkt.gamespace.R
 import io.chaldeaprjkt.gamespace.data.GameConfig
 import io.chaldeaprjkt.gamespace.data.GameConfig.Companion.asConfig
@@ -54,6 +56,18 @@ class GameModeUtils @Inject constructor(private val context: Context) {
                 "game_overlay",
                 configValue
         )
+        // GameManagerService reads the per-package interventions from the game_overlay
+        // DeviceConfig namespace, keyed by package name.
+        try {
+            DeviceConfig.setProperty(
+                DeviceConfig.NAMESPACE_GAME_OVERLAY,
+                packageName,
+                modeData?.asConfig(),
+                false
+            )
+        } catch (e: SecurityException) {
+            Log.w("GameModeUtils", "Unable to write game_overlay config for $packageName", e)
+        }
     }
 
     fun setActiveGameMode(systemSettings: SystemSettings, mode: Int) {
