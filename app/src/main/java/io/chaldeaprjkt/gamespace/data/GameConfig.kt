@@ -16,6 +16,7 @@
 package io.chaldeaprjkt.gamespace.data
 
 import android.app.GameManager
+import java.util.Locale
 
 /**
  * data class for setting up the Game Mode API Intervention
@@ -24,7 +25,8 @@ data class GameConfig(val mode: Int, val downscaleFactor: Float, val useAngle: B
     override fun toString(): String =
         hashMapOf<String, Any>().apply {
             put("mode", mode)
-            put("downscaleFactor", "%.1f".format(downscaleFactor))
+            // Locale.ROOT: a decimal comma would break the comma-separated config format
+            put("downscaleFactor", "%.1f".format(Locale.ROOT, downscaleFactor))
             // intentionally optional as game may already using it by default
             if (useAngle) put("useAngle", true)
         }.map { (k, v) -> "$k=$v" }.joinToString(",")
