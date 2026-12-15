@@ -11,23 +11,23 @@
     <string name="in_game_preferences_title">In-game opties</string>
     <string name="game_list_title">Bibliotheek</string>
     <string name="app_search_title">Zoeken</string>
-    <string name="add_game">Add game</string>
-    <string name="launch_game">Launch game</string>
+    <string name="add_game">Game toevoegen</string>
+    <string name="launch_game">Game starten</string>
     <!-- Quick start apps -->
-    <string name="quick_start_apps_title">Quick Start Apps</string>
-    <string name="quick_start_apps_summary">Select apps to launch quickly</string>
+    <string name="quick_start_apps_title">Snelle Start Apps</string>
+    <string name="quick_start_apps_summary">Selecteer apps om snel te starten</string>
     <!-- Auto brightness -->
     <string name="auto_brightness_disabled_title">Automatische helderheid uitschakelen</string>
     <string name="auto_brightness_disabled_summary">Houd helderheid aan tijdens in-game</string>
     <!-- Three finger swipe -->
-    <string name="three_screenshot_disabled_summary">Temporary disable three-fingers-swipe gesture while in-game</string>
-    <string name="three_screenshot_disabled_title">Disable three fingers swipe gesture</string>
+    <string name="three_screenshot_disabled_summary">Tijdelijk drie vingers veeg gebaar tijdens in game uitschakelen</string>
+    <string name="three_screenshot_disabled_title">Zet drie vingers swipen uit</string>
     <!-- Stay awake -->
     <string name="stay_awake_title">Blijf wakker</string>
-    <string name="stay_awake_summary">Keep screen awake while in-game</string>
+    <string name="stay_awake_summary">Houd scherm aan tijdens het spelen</string>
     <!-- Lock gesture -->
     <string name="lock_gesture_title">Vergrendel gebaar</string>
-    <string name="lock_gesture_summary">Disable screen gestures while in-game</string>
+    <string name="lock_gesture_summary">Zet scherm gebaren uit tijdens het spelen</string>
     <!-- Suppress full screen intent -->
     <string name="suppress_fullscreen_intent_title">Blokkeer volledig scherm event</string>
     <string name="suppress_fullscreen_intent_summary">Voorkom dat volledig scherm events zoals inkomende oproepen worden weergegeven tijdens in-game</string>
@@ -52,8 +52,8 @@
     <!-- Gamespace opacity -->
     <string name="gamespace_menu_opacity_title">Transparantieniveau van overlappingsmenu</string>
     <!-- Bypass charging -->
-    <string name="bypass_charge_enabled_title">Bypass charging</string>
-    <string name="bypass_charge_enabled_summary">Enable bypass charging while playing games</string>
+    <string name="bypass_charge_enabled_title">Opladen bypass</string>
+    <string name="bypass_charge_enabled_summary">Schakel bypass opladen in tijdens het gamen.</string>
     <!-- Call overlay -->
     <string name="call_overlay_enabled_title">Call overlay</string>
     <string name="call_overlay_enabled_summary">Show minimal call overlay to answer/reject calls</string>
