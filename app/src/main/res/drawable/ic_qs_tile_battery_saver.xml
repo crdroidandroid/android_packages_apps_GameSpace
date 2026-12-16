@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="32" android:pivotY="32" android:scaleX="0.79" android:scaleY="0.79" android:translateX="-20" android:translateY="-20">
+        <path android:fillColor="#ffffff" android:fillType="evenOdd" android:pathData="M44 28.25 C44,28.25 44.75,28.25 44.75,28.25 C46,28.25 47,29.25 47,30.5 C47,30.5 47,33.5 47,33.5 C47,34.75 46,35.75 44.75,35.75 C44.75,35.75 44,35.75 44,35.75 C44,35.75 44,39.13 44,39.13 C44,40.75 42.63,42.13 41,42.13 C41,42.13 20,42.13 20,42.13 C18.38,42.13 17,40.75 17,39.13 C17,39.13 17,24.88 17,24.88 C17,23.25 18.38,21.88 20,21.88 C20,21.88 41,21.88 41,21.88 C42.63,21.88 44,23.25 44,24.88 C44,24.88 44,28.25 44,28.25M31.94 33.5 C31.94,33.5 35.69,33.5 35.69,33.5 C35.69,33.5 35.69,30.5 35.69,30.5 C35.69,30.5 31.94,30.5 31.94,30.5 C31.94,30.5 31.94,26.75 31.94,26.75 C31.94,26.75 28.94,26.75 28.94,26.75 C28.94,26.75 28.94,30.5 28.94,30.5 C28.94,30.5 25.19,30.5 25.19,30.5 C25.19,30.5 25.19,33.5 25.19,33.5 C25.19,33.5 28.94,33.5 28.94,33.5 C28.94,33.5 28.94,37.25 28.94,37.25 C28.94,37.25 31.94,37.25 31.94,37.25 C31.94,37.25 31.94,33.5 31.94,33.5" />
+    </group>
+</vector>

@@ -42,6 +42,7 @@ interface TileAction {
     val id: String
     val label: String
     val icon: Int
+    val iconOff: Int get() = icon
     val isEnabled: Boolean
     @Composable fun observeEnabled(): State<Boolean>
     fun toggle()
@@ -76,6 +77,7 @@ class FixedActionTile(
 class PlatformTile(
     override val id: String,
     override val icon: Int,
+    override val iconOff: Int,
     private val feature: String,
     private val platform: AxPlatformClient,
 ) : TileAction {
@@ -231,10 +233,16 @@ class TileRepository @Inject constructor(
         saveTileOrder()
     }
 
-    private fun platformTile(feature: String, iconRes: Int, fallbackLabel: String): PlatformTile {
+    private fun platformTile(
+        feature: String,
+        iconRes: Int,
+        fallbackLabel: String,
+        iconOffRes: Int = iconRes,
+    ): PlatformTile {
         val tile = PlatformTile(
             id = feature,
             icon = iconRes,
+            iconOff = iconOffRes,
             feature = feature,
             platform = platform,
         )
@@ -248,177 +256,194 @@ class TileRepository @Inject constructor(
 
         add(platformTile(
             AxPlatformClient.FEATURE_WIFI,
-            R.drawable.materialsymbols_ic_wifi_rounded_filled,
+            R.drawable.ic_qs_tile_wifi,
             context.getString(R.string.tile_wifi),
+            iconOffRes = R.drawable.ic_qs_tile_wifi_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_BLUETOOTH,
-            R.drawable.materialsymbols_ic_bluetooth_rounded_filled,
+            R.drawable.ic_qs_tile_bluetooth,
             context.getString(R.string.tile_bluetooth),
+            iconOffRes = R.drawable.ic_qs_tile_bluetooth_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_ZEN,
-            R.drawable.materialsymbols_ic_do_not_disturb_on_rounded_filled,
+            R.drawable.ic_qs_tile_dnd,
             context.getString(R.string.tile_dnd),
+            iconOffRes = R.drawable.ic_qs_tile_dnd_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_ROTATION,
-            R.drawable.materialsymbols_ic_screen_rotation_up_rounded_filled,
+            R.drawable.ic_qs_tile_auto_rotate,
             context.getString(R.string.tile_auto_rotate),
+            iconOffRes = R.drawable.ic_qs_tile_auto_rotate_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_MOBILE_DATA,
-            R.drawable.materialsymbols_ic_android_cell_4_bar_rounded_filled,
+            R.drawable.ic_qs_tile_mobile_data,
             context.getString(R.string.tile_mobile_data),
+            iconOffRes = R.drawable.ic_qs_tile_mobile_data_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_AIRPLANE_MODE,
-            R.drawable.materialsymbols_ic_flight_rounded_filled,
+            R.drawable.ic_qs_tile_airplane,
             context.getString(R.string.tile_airplane_mode),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_FLASHLIGHT,
-            R.drawable.materialsymbols_ic_flashlight_on_rounded_filled,
+            R.drawable.ic_qs_tile_flashlight,
             context.getString(R.string.tile_flashlight),
+            iconOffRes = R.drawable.ic_qs_tile_flashlight_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_DARK_MODE,
-            R.drawable.materialsymbols_ic_dark_mode_rounded_filled,
+            R.drawable.ic_qs_tile_dark_mode,
             context.getString(R.string.tile_dark_mode),
+            iconOffRes = R.drawable.ic_qs_tile_dark_mode_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_LOCATION,
-            R.drawable.materialsymbols_ic_location_on_rounded_filled,
+            R.drawable.ic_qs_tile_location,
             context.getString(R.string.tile_location),
+            iconOffRes = R.drawable.ic_qs_tile_location_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_BATTERY_SAVER,
-            R.drawable.materialsymbols_ic_battery_saver_rounded_filled,
+            R.drawable.ic_qs_tile_battery_saver,
             context.getString(R.string.tile_battery_saver),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_HOTSPOT,
-            R.drawable.materialsymbols_ic_wifi_tethering_rounded_filled,
+            R.drawable.ic_qs_tile_hotspot,
             context.getString(R.string.tile_hotspot),
+            iconOffRes = R.drawable.ic_qs_tile_hotspot_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_NFC,
-            R.drawable.materialsymbols_ic_nfc_rounded_filled,
+            R.drawable.ic_qs_tile_nfc,
             context.getString(R.string.tile_nfc),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_NIGHT_LIGHT,
-            R.drawable.materialsymbols_ic_nights_stay_rounded_filled,
+            R.drawable.ic_qs_tile_night_light,
             context.getString(R.string.tile_night_light),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_AOD,
-            R.drawable.materialsymbols_ic_aod_rounded_filled,
+            R.drawable.ic_qs_tile_aod,
             context.getString(R.string.tile_aod),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_DATA_SAVER,
-            R.drawable.materialsymbols_ic_data_saver_on_rounded_filled,
+            R.drawable.ic_qs_tile_data_saver,
             context.getString(R.string.tile_data_saver),
+            iconOffRes = R.drawable.ic_qs_tile_data_saver_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_COLOR_INVERSION,
-            R.drawable.materialsymbols_ic_invert_colors_rounded_filled,
+            R.drawable.ic_qs_tile_color_inversion,
             context.getString(R.string.tile_color_inversion),
+            iconOffRes = R.drawable.ic_qs_tile_color_inversion_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_COLOR_CORRECTION,
-            R.drawable.materialsymbols_ic_palette_rounded_filled,
+            R.drawable.ic_qs_tile_color_correction,
             context.getString(R.string.tile_color_correction),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_REDUCE_BRIGHTNESS,
-            R.drawable.materialsymbols_ic_brightness_low_rounded_filled,
+            R.drawable.ic_qs_tile_reduce_brightness,
             context.getString(R.string.tile_reduce_brightness),
+            iconOffRes = R.drawable.ic_qs_tile_reduce_brightness_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_ONE_HANDED_MODE,
-            R.drawable.materialsymbols_ic_phone_android_rounded_filled,
+            R.drawable.ic_qs_tile_one_handed,
             context.getString(R.string.tile_one_handed),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_HEADS_UP,
-            R.drawable.materialsymbols_ic_notifications_active_rounded_filled,
+            R.drawable.ic_qs_tile_heads_up,
             context.getString(R.string.tile_heads_up),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_AUTO_SYNC,
-            R.drawable.materialsymbols_ic_sync_rounded_filled,
+            R.drawable.ic_qs_tile_sync,
             context.getString(R.string.tile_auto_sync),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_CAMERA_PRIVACY,
-            R.drawable.materialsymbols_ic_photo_camera_rounded_filled,
+            R.drawable.ic_qs_tile_camera_access,
             context.getString(R.string.tile_camera_privacy),
+            iconOffRes = R.drawable.ic_qs_tile_camera_access_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_MIC_PRIVACY,
-            R.drawable.materialsymbols_ic_mic_rounded_filled,
+            R.drawable.ic_qs_tile_mic_access,
             context.getString(R.string.tile_mic_privacy),
+            iconOffRes = R.drawable.ic_qs_tile_mic_access_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_WORK_PROFILE,
-            R.drawable.materialsymbols_ic_work_rounded_filled,
+            R.drawable.ic_qs_tile_work_mode,
             context.getString(R.string.tile_work_profile),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_USB_TETHER,
-            R.drawable.materialsymbols_ic_usb_rounded_filled,
+            R.drawable.ic_qs_tile_usb_tether,
             context.getString(R.string.tile_usb_tether),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_DREAM,
-            R.drawable.materialsymbols_ic_bedtime_rounded_filled,
+            R.drawable.ic_qs_tile_screen_saver,
             context.getString(R.string.tile_dream),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_READING_MODE,
-            R.drawable.materialsymbols_ic_menu_book_rounded_filled,
+            R.drawable.ic_qs_tile_reader,
             context.getString(R.string.tile_reading_mode),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_POWER_SHARE,
-            R.drawable.materialsymbols_ic_battery_charging_full_rounded_filled,
+            R.drawable.ic_qs_tile_powershare,
             context.getString(R.string.tile_power_share),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_CAFFEINE,
-            R.drawable.materialsymbols_ic_local_cafe_rounded_filled,
+            R.drawable.ic_qs_tile_caffeine,
             context.getString(R.string.tile_caffeine),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_VPN,
-            R.drawable.materialsymbols_ic_vpn_key_rounded_filled,
+            R.drawable.ic_qs_tile_vpn,
             context.getString(R.string.tile_vpn),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_CAST,
-            R.drawable.materialsymbols_ic_cast_rounded_filled,
+            R.drawable.ic_qs_tile_cast,
             context.getString(R.string.tile_cast),
+            iconOffRes = R.drawable.ic_qs_tile_cast_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_PROFILES,
-            R.drawable.materialsymbols_ic_manage_accounts_rounded_filled,
+            R.drawable.ic_qs_tile_profiles,
             context.getString(R.string.tile_profiles),
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_SMART_PIXELS,
-            R.drawable.materialsymbols_ic_grid_on_rounded_filled,
+            R.drawable.ic_qs_tile_smart_pixels,
             context.getString(R.string.tile_smart_pixels),
+            iconOffRes = R.drawable.ic_qs_tile_smart_pixels_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_SCREEN_RECORD,
-            R.drawable.materialsymbols_ic_videocam_rounded_filled,
+            R.drawable.ic_qs_tile_screen_record,
             context.getString(R.string.tile_screen_record),
+            iconOffRes = R.drawable.ic_qs_tile_screen_record_off,
         ))
         add(platformTile(
             AxPlatformClient.FEATURE_SCREENSHOT,
-            R.drawable.materialsymbols_ic_screenshot_rounded_filled,
+            R.drawable.ic_qs_tile_screenshot,
             context.getString(R.string.tile_screenshot),
         ))
 
@@ -462,7 +487,7 @@ class TileRepository @Inject constructor(
             ToggleableTile(
                 id = "fps_info",
                 label = context.getString(R.string.tile_fps_info),
-                icon = R.drawable.materialsymbols_ic_bar_chart_rounded_filled,
+                icon = R.drawable.ic_qs_tile_fps_info,
                 state = mutableStateOf(appSettings.showFps),
                 setter = { appSettings.showFps = it }
             )

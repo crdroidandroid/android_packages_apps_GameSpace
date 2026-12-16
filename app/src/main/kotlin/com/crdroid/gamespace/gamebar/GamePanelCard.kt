@@ -560,7 +560,11 @@ fun TileButton(tile: TileAction, modifier: Modifier = Modifier) {
             interactionSource = interactionSource,
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(painterResource(tile.icon), contentDescription = null, modifier = Modifier.size(24.dp))
+                Icon(
+                    painterResource(if (isEnabled) tile.icon else tile.iconOff),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                )
             }
         }
         Text(

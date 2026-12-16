@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="32" android:pivotY="32" android:scaleX="0.76" android:scaleY="0.76" android:translateX="-20" android:translateY="-20">
+        <path android:pathData="M37.4258 38.2344C38.2266 37.0547 38.7812 35.6758 38.7812 34.0938C38.7812 30.3486 35.7452 27.3125 32 27.3125C28.2548 27.3125 25.2188 30.3486 25.2188 34.0938C25.2188 35.6758 25.9688 37.2188 26.6094 38.2344" android:strokeWidth="2.5" android:strokeAlpha="1" android:strokeColor="#ffffff" android:strokeLineCap="round" />
+        <group android:pivotX="32" android:pivotY="32">
+            <path android:pathData="M41.1487 42.0988C43.0213 39.9603 44.1562 37.1596 44.1562 34.0938C44.1562 27.38 38.7137 21.9375 32 21.9375C25.2863 21.9375 19.8438 27.38 19.8438 34.0938C19.8438 37.1596 20.9787 39.9603 22.8513 42.0988" android:strokeWidth="2.5" android:strokeColor="#ffffff" android:strokeLineCap="round" />
+        </group>
+        <group android:pivotX="32" android:pivotY="32">
+            <path android:pathData="M44.9901 45.9597C47.8495 42.8312 49.5938 38.6662 49.5938 34.0938C49.5938 24.377 41.7168 16.5 32 16.5C22.2832 16.5 14.4062 24.377 14.4062 34.0938C14.4062 38.7376 16.2054 42.9612 19.1447 46.1056" android:strokeWidth="2.5" android:strokeColor="#ffffff" android:strokeLineCap="round" android:strokeAlpha="0" />
+        </group>
+        <path android:fillColor="#ffffff" android:pathData="M32.0267 36.7785C31.2889 36.7785 30.6518 36.5214 30.1153 36.0072C29.6011 35.4707 29.344 34.8336 29.344 34.0958C29.344 33.3581 29.6011 32.7321 30.1153 32.218C30.6518 31.6814 31.2889 31.4132 32.0267 31.4132C32.7644 31.4132 33.3903 31.6814 33.9045 32.218C34.4411 32.7321 34.7093 33.3581 34.7093 34.0958C34.7093 34.8336 34.4411 35.4707 33.9045 36.0072C33.3903 36.5214 32.7644 36.7785 32.0267 36.7785Z" />
+    </group>
+</vector>

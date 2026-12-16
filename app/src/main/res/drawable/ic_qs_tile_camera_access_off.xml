@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="32" android:pivotY="32" android:scaleX="0.7719" android:scaleY="0.7719" android:translateX="-20" android:translateY="-20">
+        <group>
+            <path android:pathData="M19.8906 20.7311L42.3727 43.2132" android:strokeWidth="2.6" android:strokeColor="#ffffff" android:strokeLineCap="round" />
+        </group>
+        <group>
+            <clip-path android:pathData="M0.973992 0H0.00415039V64H64.0703V0H4.65095L45.2356 40.5847C45.7433 41.0924 45.7433 41.9155 45.2356 42.4232C44.7279 42.9308 43.9048 42.9308 43.3972 42.4232L0.973992 0Z" />
+            <path android:fillColor="#ffffff" android:pathData="M21.2333 43.1667C20.5222 43.1667 19.9111 42.9216 19.4 42.4315C18.9111 41.9191 18.6666 41.3065 18.6666 40.5936V24.3531C18.6666 23.6402 18.9111 23.0387 19.4 22.5486C19.9111 22.0362 20.5222 21.78 21.2333 21.78H37.4333C38.1444 21.78 38.7444 22.0362 39.2333 22.5486C39.7444 23.0387 40 23.6402 40 24.3531V30.5686L44.2333 26.2913C44.4555 26.0908 44.6888 26.0462 44.9333 26.1576C45.2 26.2467 45.3333 26.4472 45.3333 26.7591V38.1876C45.3333 38.4995 45.2 38.7111 44.9333 38.8225C44.6888 38.9116 44.4555 38.8559 44.2333 38.6554L40 34.3781V40.5936C40 41.3065 39.7444 41.9191 39.2333 42.4315C38.7444 42.9216 38.1444 43.1667 37.4333 43.1667H21.2333Z" />
+        </group>
+    </group>
+</vector>

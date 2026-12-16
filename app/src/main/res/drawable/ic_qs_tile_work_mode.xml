@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="32" android:pivotY="32" android:scaleX="0.66" android:scaleY="0.66" android:translateX="-20" android:translateY="-20">
+        <group android:pivotX="32" android:pivotY="20.5" android:rotation="0">
+            <path android:fillColor="#ffffff" android:pathData="M21.3 45.14C20.5889 45.14 19.9778 44.8955 19.4667 44.4066C18.9778 43.8955 18.7333 43.2844 18.7333 42.5733V27.7066C18.7333 26.9955 18.9778 26.3955 19.4667 25.9066C19.9778 25.3955 20.5889 25.14 21.3 25.14H26.7333V22.3733C26.7333 21.6622 26.9778 21.0622 27.4667 20.5733C27.9778 20.0622 28.5889 19.8066 29.3 19.8066H34.8333C35.5444 19.8066 36.1444 20.0622 36.6333 20.5733C37.1444 21.0622 37.4 21.6622 37.4 22.3733V25.14H42.8333C43.5444 25.14 44.1444 25.3955 44.6333 25.9066C45.1444 26.3955 45.4 26.9955 45.4 27.7066V42.5733C45.4 43.2844 45.1444 43.8955 44.6333 44.4066C44.1444 44.8955 43.5444 45.14 42.8333 45.14H21.3ZM29.3 25.14H34.8333V22.3733H29.3V25.14Z" />
+        </group>
+    </group>
+</vector>
