@@ -49,19 +49,31 @@ class FpsInteractor @Inject constructor(context: Context) {
 
     private val latestFps = AtomicReference<Float?>(null)
 
+    @Volatile
+    private var fpsListener: ((Float) -> Unit)? = null
+    private var graphActive = false
+    private var registeredTaskId = INVALID_TASK_ID
+
+    // SurfaceFlinger reports to only one callback per task, so the bar and the graph share this one
     private val fpsCallback = object : TaskFpsCallback() {
         override fun onFpsReported(fps: Float) {
             latestFps.set(fps)
+            fpsListener?.invoke(fps)
         }
     }
 
+    fun setFpsListener(listener: ((Float) -> Unit)?) {
+        fpsListener = listener
+        updateRegistration()
+    }
+
     fun start() {
-        dispose()
-        val taskId = taskManager?.focusedRootTaskInfo?.taskId ?: return
+        sampler?.cancel()
+        graphActive = true
         _maxFps.value = wm.defaultDisplay?.refreshRate?.takeIf { it > 0f } ?: 60f
         _fpsHistory.value = emptyList()
         latestFps.set(null)
-        wm.registerTaskFpsCallback(taskId, Runnable::run, fpsCallback)
+        updateRegistration()
         sampler = coroutineScope.launch {
             val history = ArrayDeque<Float>(HISTORY_SIZE)
             while (isActive) {
@@ -78,11 +90,33 @@ class FpsInteractor @Inject constructor(context: Context) {
     fun dispose() {
         sampler?.cancel()
         sampler = null
+        graphActive = false
+        updateRegistration()
+    }
+
+    private fun updateRegistration() {
+        if (!graphActive && fpsListener == null) {
+            unregister()
+            return
+        }
+        val taskId = taskManager?.focusedRootTaskInfo?.taskId ?: return
+        if (taskId == registeredTaskId) return
+        unregister()
+        runCatching {
+            wm.registerTaskFpsCallback(taskId, Runnable::run, fpsCallback)
+            registeredTaskId = taskId
+        }
+    }
+
+    private fun unregister() {
+        if (registeredTaskId == INVALID_TASK_ID) return
         runCatching { wm.unregisterTaskFpsCallback(fpsCallback) }
+        registeredTaskId = INVALID_TASK_ID
     }
 
     private companion object {
         const val HISTORY_SIZE = 60
         const val SAMPLE_INTERVAL_MS = 1000L
+        const val INVALID_TASK_ID = -1
     }
 }

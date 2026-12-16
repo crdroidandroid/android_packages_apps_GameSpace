@@ -19,7 +19,6 @@
 package com.crdroid.gamespace.gamebar
 
 import android.annotation.SuppressLint
-import android.app.ActivityTaskManager
 import android.content.*
 import android.content.res.Configuration
 import android.graphics.PixelFormat
@@ -30,7 +29,6 @@ import android.os.Process
 import android.os.UserHandle
 import android.provider.Settings
 import android.view.*
-import android.window.TaskFpsCallback
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.OnBackPressedDispatcherOwner
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
@@ -116,16 +114,12 @@ class GameSidebar(
     private var pillExpanded = false
     private val pillExpandedState = mutableStateOf(false)
     private val barTopState = mutableIntStateOf(0)
-    private val taskManager by lazy { ActivityTaskManager.getService() }
-
-    private val taskFpsCallback = object : TaskFpsCallback() {
-        override fun onFpsReported(fps: Float) {
-            if (::gameBarView.isInitialized && gameBarView.isAttachedToWindow) {
-                val formatted = DecimalFormat("#").apply {
-                    roundingMode = RoundingMode.HALF_EVEN
-                }.format(fps)
-                handler.post { fpsTextState.value = formatted }
-            }
+    private val fpsListener: (Float) -> Unit = { fps ->
+        if (::gameBarView.isInitialized && gameBarView.isAttachedToWindow) {
+            val formatted = DecimalFormat("#").apply {
+                roundingMode = RoundingMode.HALF_EVEN
+            }.format(fps)
+            handler.post { fpsTextState.value = formatted }
         }
     }
 
@@ -493,14 +487,12 @@ class GameSidebar(
     private fun updateFpsTracking() {
         stopFpsTracking()
         if (showFpsState.value) {
-            taskManager?.focusedRootTaskInfo?.taskId?.let {
-                wm.registerTaskFpsCallback(it, Runnable::run, taskFpsCallback)
-            }
+            fpsInteractor.setFpsListener(fpsListener)
         }
     }
 
     private fun stopFpsTracking() {
-        runCatching { wm.unregisterTaskFpsCallback(taskFpsCallback) }
+        fpsInteractor.setFpsListener(null)
     }
 
     private fun updateScreenMetrics() {
