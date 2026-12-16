@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "io.chaldeaprjkt.gamespace"
+    namespace = "com.crdroid.gamespace"
     compileSdk = 36
 
     defaultConfig {
-        applicationId =  "io.chaldeaprjkt.gamespace"
+        applicationId =  "com.crdroid.gamespace"
         minSdk = 36
         targetSdk = 36
         versionCode = 100
@@ -54,7 +54,7 @@ android {
 
     sourceSets {
         named("main") {
-            aidl.srcDirs("src/main/java")
+            aidl.srcDirs("src/main/kotlin")
         }
     }
 

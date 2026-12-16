@@ -18,8 +18,8 @@
 # Gson: models serialized to Settings / SharedPreferences.
 # Field names are the persisted JSON keys, so they must never change.
 # ---------------------------------------------------------------------------
--keep class io.chaldeaprjkt.gamespace.data.SessionState { *; }
--keep class io.chaldeaprjkt.gamespace.gamebar.mapper.TapMapping { *; }
+-keep class com.crdroid.gamespace.data.SessionState { *; }
+-keep class com.crdroid.gamespace.gamebar.mapper.TapMapping { *; }
 
 # TypeToken anonymous subclasses need their generic signature at runtime.
 -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
