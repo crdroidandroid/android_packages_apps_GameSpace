@@ -54,6 +54,7 @@ import androidx.compose.ui.layout.*
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
@@ -243,6 +244,8 @@ class CallListener @Inject constructor(
         }
 
         val callerPhoto = loadContactPhoto(context, incomingNumber)
+        val callerName = lookupContactName(incomingNumber).ifEmpty { incomingNumber }
+            .ifEmpty { context.getString(R.string.in_game_call_unknown) }
 
         ringerOverlay = ComposeView(context).apply {
             repeatWhenAttached {
@@ -256,6 +259,7 @@ class CallListener @Inject constructor(
                             motionScheme = MotionScheme.expressive(),
                         ) {
                             CallOverlay(
+                                callerName = callerName,
                                 onAccept = {
                                     pendingInGameAnswer = true
                                     telecomManager.acceptRingingCall()
@@ -329,6 +333,7 @@ private val HEADSET_TYPES = setOf(
 
 @Composable
 fun CallOverlay(
+    callerName: String,
     onAccept: () -> Unit,
     onReject: () -> Unit,
     onDismiss: () -> Unit,
@@ -416,7 +421,8 @@ fun CallOverlay(
         }
     }
 
-    Box(
+    // The window sits on an absolute side, so keep the name card inward in RTL too
+    Row(
         modifier = Modifier
             .padding(horizontal = 12.dp, vertical = 8.dp)
             .graphicsLayer(
@@ -424,8 +430,10 @@ fun CallOverlay(
                 scaleY = scale,
                 alpha = fadeAlpha
             ),
-        contentAlignment = if (alignRight) Alignment.TopEnd else Alignment.TopStart
+        horizontalArrangement = Arrangement.Absolute.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (alignRight) CallerNameCard(callerName, visible = isVisible && !isDismissing, fromRight = true)
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -524,5 +532,39 @@ fun CallOverlay(
                 )
             }
         }
+        if (!alignRight) CallerNameCard(callerName, visible = isVisible && !isDismissing, fromRight = false)
     }
 }
+
+@Composable
+private fun CallerNameCard(callerName: String, visible: Boolean, fromRight: Boolean) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = slideInHorizontally(spring(stiffness = Spring.StiffnessLow)) { if (fromRight) it else -it } +
+            fadeIn(),
+        exit = slideOutHorizontally(spring(stiffness = Spring.StiffnessLow)) { if (fromRight) it else -it } +
+            fadeOut(),
+    ) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = 180.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                .padding(horizontal = 20.dp, vertical = 10.dp),
+        ) {
+            Text(
+                text = callerName,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = stringResource(R.string.in_game_call_incoming),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
