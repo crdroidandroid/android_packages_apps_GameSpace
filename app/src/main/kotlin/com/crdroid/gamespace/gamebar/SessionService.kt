@@ -221,6 +221,7 @@ class SessionService : Hilt_SessionService() {
         PreferenceManager.getDefaultSharedPreferences(this)
             .unregisterOnSharedPreferenceChangeListener(preferenceListener)
         stopGameSession()
+        callListener.release()
         tileRepository.onRefreshRateLockChanged = null
         tileRepository.dispose()
         gameModeUtils.unbind()
