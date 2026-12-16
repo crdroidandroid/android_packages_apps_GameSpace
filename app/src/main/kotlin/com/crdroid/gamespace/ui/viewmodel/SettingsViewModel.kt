@@ -17,7 +17,6 @@ import android.os.Vibrator
 import android.provider.Settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.crdroid.gamespace.data.GameConfig
 import com.crdroid.gamespace.data.GameOptimizationManager
 import com.crdroid.gamespace.data.SystemSettings
 import com.crdroid.gamespace.data.UserGame
@@ -140,7 +139,6 @@ class SettingsViewModel @Inject constructor(
         if (games.none { it.packageName == packageName }) {
             systemSettings.userGames = games + UserGame(packageName)
         }
-        gameModeUtils.setIntervention(packageName, GameConfig.ModeBuilder.build())
         loadGames()
     }
 
@@ -153,7 +151,6 @@ class SettingsViewModel @Inject constructor(
 
         gameModeUtils.setAngleDriverChoice(packageName, GameModeUtils.DRIVER_CHOICE_DEFAULT)
         systemSettings.userGames = systemSettings.userGames.filter { it.packageName != packageName }
-        gameModeUtils.setIntervention(packageName, null)
         loadGames()
     }
 
