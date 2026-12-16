@@ -235,11 +235,8 @@ class CallListener @Inject constructor(
                         ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
                     )
                     setContent {
-                        val isDark = isSystemInDarkTheme()
-                        val scheme = if (isDark) dynamicDarkColorScheme(context)
-                                     else dynamicLightColorScheme(context)
                         MaterialExpressiveTheme(
-                            colorScheme = scheme,
+                            colorScheme = dynamicDarkColorScheme(context),
                             motionScheme = MotionScheme.expressive(),
                         ) {
                             CallOverlay(
