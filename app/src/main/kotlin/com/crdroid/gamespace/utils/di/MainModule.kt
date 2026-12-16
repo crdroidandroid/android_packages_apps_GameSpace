@@ -17,6 +17,7 @@ package com.crdroid.gamespace.utils.di
 
 import android.content.Context
 import com.crdroid.gamespace.data.AppSettings
+import com.crdroid.gamespace.data.GameOptimizationManager
 import com.crdroid.gamespace.data.GameSession
 import com.crdroid.gamespace.data.SystemSettings
 import com.crdroid.gamespace.gamebar.brightness.*
@@ -86,6 +87,7 @@ object MainModule {
     fun provideTileRepository(
         @ApplicationContext context: Context,
         appSettings: AppSettings,
-        systemSettings: SystemSettings,
-    ): TileRepository = TileRepository(context, appSettings, systemSettings)
+        session: GameSession,
+        optimizationManager: GameOptimizationManager,
+    ): TileRepository = TileRepository(context, appSettings, session, optimizationManager)
 }

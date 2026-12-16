@@ -16,7 +16,6 @@
  */
 package com.crdroid.gamespace.data
 
-import android.media.AudioManager
 import androidx.annotation.Keep
 
 @Keep
@@ -25,6 +24,6 @@ data class SessionState(
     var autoBrightness: Boolean? = null,
     var statusbarBrightness: Boolean? = null,
     var headsup: Boolean? = null,
-    var ringerMode: Int = AudioManager.RINGER_MODE_NORMAL,
-    var pulseBassHaptics: Int = 0,
+    var ringerMode: Int? = null,
+    var pulseBassHaptics: Int? = null,
 )

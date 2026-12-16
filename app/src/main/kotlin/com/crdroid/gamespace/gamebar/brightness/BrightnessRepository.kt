@@ -20,6 +20,7 @@ import android.content.Context
 import android.database.ContentObserver
 import android.hardware.display.BrightnessInfo
 import android.hardware.display.DisplayManager
+import android.os.UserHandle
 import android.provider.Settings
 import android.view.Display
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,10 +46,11 @@ class BrightnessRepository @Inject constructor(private val context: Context) {
     private var observer: ContentObserver? = null
 
     fun refresh() {
-        _isAuto.value = Settings.System.getInt(
+        _isAuto.value = Settings.System.getIntForUser(
             contentResolver,
             Settings.System.SCREEN_BRIGHTNESS_MODE,
-            Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL
+            Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
+            UserHandle.USER_CURRENT
         ) == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC
 
         _brightnessInfo.value = display?.brightnessInfo
@@ -70,13 +72,14 @@ class BrightnessRepository @Inject constructor(private val context: Context) {
     }
 
     fun setAutoMode(enabled: Boolean) {
-        Settings.System.putInt(
+        Settings.System.putIntForUser(
             contentResolver,
             Settings.System.SCREEN_BRIGHTNESS_MODE,
             if (enabled)
                 Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC
             else
-                Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL
+                Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
+            UserHandle.USER_CURRENT
         )
         refresh()
     }
@@ -92,12 +95,12 @@ class BrightnessRepository @Inject constructor(private val context: Context) {
 
         contentResolver.registerContentObserver(
             Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS),
-            false, observer!!
+            false, observer!!, UserHandle.USER_CURRENT
         )
 
         contentResolver.registerContentObserver(
             Settings.System.getUriFor(Settings.System.SCREEN_BRIGHTNESS_MODE),
-            false, observer!!
+            false, observer!!, UserHandle.USER_CURRENT
         )
         refresh()
     }

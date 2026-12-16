@@ -116,9 +116,11 @@ class DanmakuService @Inject constructor(
     }
 
     fun destroy() {
-        unregisterListener()
+        if (::notificationListener.isInitialized) unregisterListener()
+        notificationStack.clear()
         overlayAlphaAnimator?.cancel()
         overlayPositionAnimator?.cancel()
+        handler.removeCallbacksAndMessages(null)
         removeViewSafely()
     }
 
@@ -264,7 +266,5 @@ class DanmakuService @Inject constructor(
         private const val NOTIFICATION_SIZE_PORTRAIT = 60
 
         private const val NOTIFICATION_MAX_WIDTH = 75
-
-        private const val NOTIFICATIONS_MAX_CACHED = 99
     }
 }

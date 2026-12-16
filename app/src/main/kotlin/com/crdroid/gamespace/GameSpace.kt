@@ -17,16 +17,18 @@
 package com.crdroid.gamespace
 
 import android.app.Application
-import android.util.Log
+import com.crdroid.gamespace.data.GameSession
 import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 
 @HiltAndroidApp(Application::class)
 class GameSpace : Hilt_GameSpace() {
 
-    private val TAG = "GameSpace"
+    @Inject lateinit var session: GameSession
 
     override fun onCreate() {
         super.onCreate()
-        Log.d(TAG, "Application created")
+        // Restore settings left behind if the process died mid-session.
+        session.unregister()
     }
 }

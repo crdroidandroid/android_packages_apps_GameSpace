@@ -214,6 +214,7 @@ class GameSidebar(
     }
 
     fun onGameStart(packageName: String) {
+        shouldClose = false
         if (BuildFlags.MAPPER_ENABLED) {
             mapperController.onGameStart(packageName)
         }
@@ -315,6 +316,7 @@ class GameSidebar(
 
         if (!shouldClose) {
             gameBarView.visibility = View.VISIBLE
+            syncFpsState()
             scheduleIdle()
         }
     }
@@ -480,13 +482,18 @@ class GameSidebar(
         collapseRequestState.intValue = collapseRequestState.intValue + 1
     }
 
+    private fun syncFpsState() {
+        if (showFpsState.value == appSettings.showFps) return
+        showFpsState.value = appSettings.showFps
+        updateFpsTracking()
+    }
+
     private fun updateFpsTracking() {
+        stopFpsTracking()
         if (showFpsState.value) {
             taskManager?.focusedRootTaskInfo?.taskId?.let {
                 wm.registerTaskFpsCallback(it, Runnable::run, taskFpsCallback)
             }
-        } else {
-            stopFpsTracking()
         }
     }
 

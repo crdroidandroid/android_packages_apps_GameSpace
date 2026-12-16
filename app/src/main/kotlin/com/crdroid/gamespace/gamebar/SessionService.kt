@@ -32,6 +32,7 @@ import android.util.Log
 import android.view.WindowManager
 import com.android.axion.platform.AxPlatformClient
 import com.crdroid.gamespace.data.AppSettings
+import com.crdroid.gamespace.data.GameOptimizationManager
 import com.crdroid.gamespace.data.GameSession
 import com.crdroid.gamespace.data.SystemSettings
 import com.crdroid.gamespace.gamebar.brightness.BrightnessInteractor
@@ -44,6 +45,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import com.google.gson.Gson
 import androidx.preference.PreferenceManager
 import javax.inject.Inject
+import kotlin.concurrent.thread
 
 @AndroidEntryPoint(Service::class)
 class SessionService : Hilt_SessionService() {
@@ -58,6 +60,7 @@ class SessionService : Hilt_SessionService() {
     @Inject lateinit var fpsInteractor: FpsInteractor
     @Inject lateinit var tileRepository: TileRepository
     @Inject lateinit var gson: Gson
+    @Inject lateinit var optimizationManager: GameOptimizationManager
 
     private var currentPackage: String? = null
     private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -155,8 +158,8 @@ class SessionService : Hilt_SessionService() {
         currentPackage = packageName
         ThreeFingerStateService.update(this, packageName)
         
-        session.unregister()
         session.register(packageName)
+        thread(name = "GameOptimization") { optimizationManager.optimizeGameLaunch(packageName) }
         
         applyGameModeConfig(packageName)
         

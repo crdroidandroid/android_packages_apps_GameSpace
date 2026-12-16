@@ -15,7 +15,6 @@
  */
 package com.crdroid.gamespace.gamebar.tiles
 
-import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -32,8 +31,10 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import com.android.axion.platform.AxPlatformClient
 import com.crdroid.gamespace.R
 import com.crdroid.gamespace.data.AppSettings
-import com.crdroid.gamespace.data.SystemSettings
+import com.crdroid.gamespace.data.GameOptimizationManager
+import com.crdroid.gamespace.data.GameSession
 import com.crdroid.gamespace.gamebar.RefreshRateLock
+import com.crdroid.gamespace.gamebar.ThreeFingerStateService
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -122,7 +123,8 @@ class RefreshRateTile(
 class TileRepository @Inject constructor(
     private val context: Context,
     private val appSettings: AppSettings,
-    private val systemSettings: SystemSettings,
+    private val session: GameSession,
+    private val optimizationManager: GameOptimizationManager,
 ) {
     private lateinit var platform: AxPlatformClient
 
@@ -206,17 +208,10 @@ class TileRepository @Inject constructor(
     }
 
     private fun clearBackgroundProcesses() {
-        val activityManager: ActivityManager = context.getSystemService(ActivityManager::class.java)
-        val runningApps = activityManager.runningAppProcesses ?: return
-        var memoryBoosted = false
-        runningApps.forEach { processInfo ->
-            if (processInfo.importance > ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
-                activityManager.killBackgroundProcesses(processInfo.processName)
-                memoryBoosted = true
-            }
-        }
-        if (memoryBoosted)
+        val game = ThreeFingerStateService.gamePackage
+        if (optimizationManager.clearBackgroundProcesses(game)) {
             Toast.makeText(context, context.getString(R.string.game_memory_boosted), Toast.LENGTH_SHORT).show()
+        }
     }
 
     fun updateTileSelection(selectedIds: List<String>) {
@@ -428,7 +423,7 @@ class TileRepository @Inject constructor(
                 state = mutableStateOf(appSettings.danmakuNotification),
                 setter = {
                     appSettings.danmakuNotification = it
-                    systemSettings.headsup = !it
+                    session.setDanmaku(it)
                 }
             )
         )
@@ -441,7 +436,7 @@ class TileRepository @Inject constructor(
                 state = mutableStateOf(appSettings.stayAwake),
                 setter = {
                     appSettings.stayAwake = it
-                    systemSettings.stayAwake = it
+                    session.setStayAwake(it)
                 }
             )
         )

@@ -81,6 +81,7 @@ class CallListener @Inject constructor(
     private val callOverlayEnabled get() = appSettings.callOverlayEnabled
 
     private var previousAudioMode = audioManager.mode
+    private var audioRouted = false
 
     private var ringerOverlay: ComposeView? = null
     private var isOverlayShowing = false
@@ -113,6 +114,7 @@ class CallListener @Inject constructor(
             PhoneStateListener.LISTEN_NONE
         )
         dismissRingerOverlay(immediate = true)
+        restoreAudioRoute()
     }
 
     private fun handleIncomingCall(incomingNumber: String) {
@@ -149,6 +151,8 @@ class CallListener @Inject constructor(
 
         if (callsMode == 0 || callsMode == 2) return
 
+        if (!audioRouted) previousAudioMode = audioManager.mode
+        audioRouted = true
         audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
         if (isHeadsetPluggedIn()) {
             audioManager.isSpeakerphoneOn = false
@@ -161,10 +165,14 @@ class CallListener @Inject constructor(
 
     private fun handleIdleState() {
         dismissRingerOverlay()
+        restoreAudioRoute()
+    }
 
-        if (callsMode == 0 || callsMode == 2) return
-
+    private fun restoreAudioRoute() {
+        if (!audioRouted) return
+        audioRouted = false
         audioManager.mode = previousAudioMode
+        audioManager.isSpeakerphoneOn = false
         AudioSystem.setForceUse(AudioSystem.FOR_COMMUNICATION, AudioSystem.FORCE_NONE)
     }
 
