@@ -10,7 +10,6 @@ android_app {
         "SettingsLibDefaults",
     ],
     srcs: [
-        "kotlin/**/*.java",
         "kotlin/**/*.kt",
     ],
     static_libs: [
@@ -23,7 +22,7 @@ android_app {
         "gson",
         "hilt_android",
         "org.lineageos.platform.internal",
-        "LineagePreferenceLib",
+        "com.crdroid.apps.resources",
         "androidx.activity_activity-compose",
         "androidx.compose.animation_animation",
         "androidx.compose.animation_animation-core",
@@ -38,6 +37,7 @@ android_app {
         "com.composables_icons-material-symbols-rounded-filled-android",
         "ax_platform_hooks",
         "PlatformComposeSceneTransitionLayout",
+        "commonutils",
     ],
 
     kotlincflags: [

@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2025 AxionOS
+ * Copyright (C) 2026 crDroid Android Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,27 +17,19 @@
 package com.crdroid.gamespace.ui.viewmodel
 
 import android.app.Application
-import android.content.Intent
-import android.content.pm.ApplicationInfo
-import android.content.pm.PackageManager
-import android.graphics.drawable.Drawable
-import androidx.annotation.WorkerThread
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.crdroid.gamespace.data.SystemSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-
-data class AppItem(
-    val packageName: String,
-    val label: String,
-    val icon: Drawable?
-)
+import kotlinx.coroutines.withContext
 
 @HiltViewModel
 class AppSelectorViewModel @Inject constructor(
@@ -44,56 +37,29 @@ class AppSelectorViewModel @Inject constructor(
     private val settings: SystemSettings,
 ) : ViewModel() {
 
-    private val _apps = MutableStateFlow<List<AppItem>>(emptyList())
-    val apps = _apps.asStateFlow()
+    private val allApps = MutableStateFlow<List<AppEntry>?>(null)
 
-    private val allApps = mutableListOf<AppItem>()
+    private val _query = MutableStateFlow("")
+    val query = _query.asStateFlow()
+
+    val apps = combine(allApps, _query) { apps, query ->
+        apps?.filter {
+            query.isEmpty() ||
+                    it.label.contains(query, ignoreCase = true) ||
+                    it.packageName.contains(query, ignoreCase = true)
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     init {
-        loadApps()
-    }
-
-    private fun loadApps() {
-        viewModelScope.launch(Dispatchers.IO) {
-            val pm = app.packageManager
-            val flags = PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong())
-            val launchIntent = Intent(Intent.ACTION_MAIN, null).apply {
-                addCategory(Intent.CATEGORY_LAUNCHER)
+        viewModelScope.launch {
+            val exclude = settings.userGames.map { it.packageName }.toSet() + app.packageName
+            allApps.value = withContext(Dispatchers.IO) {
+                SettingsViewModel.queryLauncherApps(app.packageManager, exclude)
             }
-            val resolveFlags = PackageManager.ResolveInfoFlags.of(0)
-            val launcherPackages = pm.queryIntentActivities(launchIntent, resolveFlags)
-                .map { it.activityInfo.packageName }
-                .toSet()
-
-            val installedApps = pm.getInstalledApplications(flags)
-                .filter {
-                    it.packageName != app.packageName &&
-                            launcherPackages.contains(it.packageName) &&
-                            !settings.userGames.any { game -> game.packageName == it.packageName }
-                }
-                .map {
-                    AppItem(
-                        packageName = it.packageName,
-                        label = it.loadLabel(pm).toString(),
-                        icon = it.loadIcon(pm)
-                    )
-                }
-                .sortedBy { it.label.lowercase() }
-
-            allApps.clear()
-            allApps.addAll(installedApps)
-            _apps.value = allApps
         }
     }
 
-    fun filterApps(query: String) {
-        if (query.isEmpty()) {
-            _apps.value = allApps
-        } else {
-            _apps.value = allApps.filter {
-                it.label.contains(query, ignoreCase = true) ||
-                        it.packageName.contains(query, ignoreCase = true)
-            }
-        }
+    fun setQuery(query: String) {
+        _query.value = query
     }
 }

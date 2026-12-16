@@ -17,23 +17,60 @@
  */
 package com.crdroid.gamespace.settings
 
+import android.content.Intent
 import android.os.Bundle
-import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import com.crdroid.gamespace.ui.theme.GameSpaceTheme
+import com.crdroid.gamespace.ui.viewmodel.SettingsViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint(CollapsingToolbarBaseActivity::class)
+@AndroidEntryPoint(ComponentActivity::class)
 class SettingsActivity : Hilt_SettingsActivity() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) {
-            supportFragmentManager
-                .beginTransaction()
-                .replace(
-                    com.android.settingslib.collapsingtoolbar.R.id.content_frame,
-                    SettingsFragment()
-                )
-                .commit()
+    private val viewModel: SettingsViewModel by viewModels()
+
+    private val selectorResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            result.data?.getStringExtra(AppSelectorActivity.EXTRA_APP)
+                ?.takeIf { result.resultCode == RESULT_OK }
+                ?.let(viewModel::registerGame)
         }
+
+    private val perAppResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            result.data?.getStringExtra(PerAppSettingsActivity.EXTRA_UNREGISTER)
+                ?.takeIf { result.resultCode == RESULT_OK }
+                ?.let(viewModel::unregisterGame)
+        }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        setContent {
+            GameSpaceTheme {
+                SettingsScreen(
+                    viewModel = viewModel,
+                    onBack = ::finish,
+                    onAddGame = {
+                        selectorResult.launch(Intent(this, AppSelectorActivity::class.java))
+                    },
+                    onConfigureGame = { pkg ->
+                        perAppResult.launch(
+                            Intent(this, PerAppSettingsActivity::class.java)
+                                .putExtra(PerAppSettingsActivity.EXTRA_PACKAGE, pkg)
+                        )
+                    },
+                )
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.loadGames()
     }
 }

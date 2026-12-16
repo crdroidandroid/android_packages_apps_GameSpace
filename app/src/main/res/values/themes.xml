@@ -16,21 +16,11 @@
 
 <resources>
 
-    <style name="GameSpaceTheme" parent="Theme.SubSettingsBase.Expressive">
-        <!-- For AndroidX AlertDialog - legacy for expressive fix -->
-        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib</item>
-        <item name="preferenceTheme">@style/PreferenceTheme.SettingsLib</item>
-        <item name="android:switchStyle">@style/Switch.SettingsLib</item>
-        <item name="switchStyle">@style/SwitchCompat.SettingsLib</item>
-    </style>
-
-    <style name="GameSpaceTheme.Panel" parent="GameSpaceTheme">
-        <item name="cardBackgroundColor">@color/surface</item>
-        <item name="android:textColor">?android:attr/textColorPrimaryInverse</item>
-    </style>
-
-    <style name="GameSpaceTheme.Panel.Tile">
-        <item name="android:textColor">@color/tile_title_color</item>
+    <style name="GameSpaceTheme" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+        <item name="android:windowLightNavigationBar">?attr/isLightTheme</item>
     </style>
 
 </resources>

@@ -1,202 +1,195 @@
+/*
+ * SPDX-FileCopyrightText: crDroid Android Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.crdroid.gamespace.ui.viewmodel
 
 import android.content.Context
+import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.SystemProperties
-import android.graphics.drawable.Drawable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
+import android.os.UserHandle
+import android.os.Vibrator
+import android.provider.Settings
 import androidx.lifecycle.ViewModel
-import com.crdroid.gamespace.data.AppSettings
+import androidx.lifecycle.viewModelScope
+import com.crdroid.gamespace.data.GameConfig
+import com.crdroid.gamespace.data.GameOptimizationManager
 import com.crdroid.gamespace.data.SystemSettings
 import com.crdroid.gamespace.data.UserGame
+import com.crdroid.gamespace.gamebar.RefreshRateLock
 import com.crdroid.gamespace.utils.GameModeUtils
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+data class AppEntry(
+    val packageName: String,
+    val label: String,
+    val icon: Drawable?,
+)
 
 data class RegisteredGame(
     val packageName: String,
     val label: String,
     val icon: Drawable?,
-    val mode: Int
+    val mode: Int,
+    val launchable: Boolean,
 )
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val appSettings: AppSettings,
     private val systemSettings: SystemSettings,
-    private val gameModeUtils: GameModeUtils
+    private val gameModeUtils: GameModeUtils,
+    private val optimization: GameOptimizationManager,
 ) : ViewModel() {
 
-    var callOverlayEnabled by mutableStateOf(appSettings.callOverlayEnabled)
-        private set
+    private val pm = context.packageManager
 
-    var danmakuNotification by mutableStateOf(appSettings.danmakuNotification)
-        private set
+    private val _games = MutableStateFlow<List<RegisteredGame>>(emptyList())
+    val games = _games.asStateFlow()
 
-    var callsMode by mutableIntStateOf(appSettings.callsMode)
-        private set
+    private val _launcherApps = MutableStateFlow<List<AppEntry>?>(null)
+    val launcherApps = _launcherApps.asStateFlow()
 
-    var ringerMode by mutableIntStateOf(appSettings.ringerMode)
-        private set
+    private val _autoGameDetect = MutableStateFlow(systemSettings.autoGameDetect)
+    val autoGameDetect = _autoGameDetect.asStateFlow()
 
-    var noAutoBrightness by mutableStateOf(appSettings.noAutoBrightness)
-        private set
+    private val _memoryManagement = MutableStateFlow(optimization.isMemoryManagementEnabled)
+    val memoryManagement = _memoryManagement.asStateFlow()
 
-    var noThreeScreenshot by mutableStateOf(appSettings.noThreeScreenshot)
-        private set
+    private val _cacheManagement = MutableStateFlow(optimization.isCacheManagementEnabled)
+    val cacheManagement = _cacheManagement.asStateFlow()
 
-    var stayAwake by mutableStateOf(systemSettings.stayAwake)
-        private set
+    private val _bypassCharge = MutableStateFlow(systemSettings.bypassChargeEnabled)
+    val bypassCharge = _bypassCharge.asStateFlow()
 
-    var menuOpacity by mutableFloatStateOf(appSettings.menuOpacity.toFloat())
-        private set
+    val bypassChargeSupported = Build.MANUFACTURER.equals("Google", ignoreCase = true) ||
+            SystemProperties.getBoolean("persist.sys.battery_bypass_supported", false)
 
-    var registeredGames by mutableStateOf<List<RegisteredGame>>(emptyList())
-        private set
+    val hasVibrator = context.getSystemService(Vibrator::class.java)?.hasVibrator() == true
 
-    var quickStartApps by mutableStateOf(appSettings.quickStartApps)
-        private set
+    val refreshRates: List<Int> = RefreshRateLock.availableRates(context)
 
-    var bypassChargeEnabled by mutableStateOf(systemSettings.bypassChargeEnabled)
-        private set
-
-    var iconIdleAlpha by mutableFloatStateOf(appSettings.iconIdleAlpha.toFloat())
-        private set
-
-    var autoDnd by mutableStateOf(appSettings.autoDnd)
-        private set
-
-    val isBypassSupported = Build.MANUFACTURER.equals("Google", ignoreCase = true) 
-            || SystemProperties.getBoolean("persist.sys.ax_chg_bypass", false)
-
-    init {
-        loadRegisteredGames()
-    }
-
-    fun updateCallOverlay(enabled: Boolean) {
-        callOverlayEnabled = enabled
-        appSettings.callOverlayEnabled = enabled
-    }
-
-    fun updateDanmakuNotification(enabled: Boolean) {
-        danmakuNotification = enabled
-        appSettings.danmakuNotification = enabled
-    }
-
-    fun updateCallsMode(mode: Int) {
-        callsMode = mode
-        appSettings.callsMode = mode
-    }
-
-    fun updateRingerMode(mode: Int) {
-        ringerMode = mode
-        appSettings.ringerMode = mode
-    }
-
-    fun updateNoAutoBrightness(disabled: Boolean) {
-        noAutoBrightness = disabled
-        appSettings.noAutoBrightness = disabled
-    }
-
-    fun updateNoThreeScreenshot(disabled: Boolean) {
-        noThreeScreenshot = disabled
-        appSettings.noThreeScreenshot = disabled
-    }
-
-    fun updateStayAwake(enabled: Boolean) {
-        stayAwake = enabled
-        systemSettings.stayAwake = enabled
-    }
-
-    fun updateMenuOpacity(opacity: Float) {
-        menuOpacity = opacity
-        appSettings.menuOpacity = opacity.toInt()
-    }
-
-    fun updateQuickStartApps(apps: String) {
-        quickStartApps = apps
-        appSettings.quickStartApps = apps
-    }
-
-    fun updateBypassChargeEnabled(enabled: Boolean) {
-        bypassChargeEnabled = enabled
-        systemSettings.bypassChargeEnabled = enabled
-    }
-
-    fun updateIconIdleAlpha(alpha: Float) {
-        iconIdleAlpha = alpha
-        appSettings.iconIdleAlpha = alpha.toInt()
-    }
-
-    fun updateAutoDnd(enabled: Boolean) {
-        autoDnd = enabled
-        appSettings.autoDnd = enabled
-    }
-
-    fun loadRegisteredGames() {
-        val pm = context.packageManager
-        val flags = PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong())
-
-        registeredGames = systemSettings.userGames
-            .mapNotNull { game ->
-                try {
-                    val appInfo = pm.getApplicationInfo(game.packageName, flags)
+    fun loadGames() {
+        viewModelScope.launch {
+            _games.value = withContext(Dispatchers.IO) {
+                systemSettings.userGames.mapNotNull { game ->
+                    val info = appInfo(game.packageName) ?: return@mapNotNull null
                     RegisteredGame(
                         packageName = game.packageName,
-                        label = appInfo.loadLabel(pm).toString(),
-                        icon = appInfo.loadIcon(pm),
-                        mode = game.mode
+                        label = info.loadLabel(pm).toString(),
+                        icon = info.loadIcon(pm),
+                        mode = game.mode,
+                        launchable = pm.getLaunchIntentForPackage(game.packageName) != null,
                     )
-                } catch (e: PackageManager.NameNotFoundException) {
-                    null
-                }
+                }.sortedBy { it.label.lowercase() }
             }
-            .sortedBy { it.label.lowercase() }
+        }
+    }
+
+    fun loadLauncherApps() {
+        if (_launcherApps.value != null) return
+        viewModelScope.launch {
+            _launcherApps.value = withContext(Dispatchers.IO) { queryLauncherApps(pm) }
+        }
+    }
+
+    fun setAutoGameDetect(enabled: Boolean) {
+        systemSettings.autoGameDetect = enabled
+        _autoGameDetect.value = enabled
+    }
+
+    fun setMemoryManagement(enabled: Boolean) {
+        optimization.isMemoryManagementEnabled = enabled
+        _memoryManagement.value = enabled
+    }
+
+    fun setCacheManagement(enabled: Boolean) {
+        optimization.isCacheManagementEnabled = enabled
+        _cacheManagement.value = enabled
+    }
+
+    fun setBypassCharge(enabled: Boolean) {
+        systemSettings.bypassChargeEnabled = enabled
+        _bypassCharge.value = enabled
+    }
+
+    fun launchGame(packageName: String) {
+        val intent = pm.getLaunchIntentForPackage(packageName) ?: return
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        runCatching { context.startActivity(intent) }
     }
 
     fun registerGame(packageName: String) {
-        val games = systemSettings.userGames.toMutableList()
-        if (!games.any { it.packageName == packageName }) {
-            games.add(UserGame(packageName))
-            systemSettings.userGames = games
+        // Lift any earlier deny so the framework keeps this game on reinstall
+        val denied = deniedList()
+        if (denied.remove(packageName)) writeDeniedList(denied)
+
+        val games = systemSettings.userGames
+        if (games.none { it.packageName == packageName }) {
+            systemSettings.userGames = games + UserGame(packageName)
         }
-        loadRegisteredGames()
+        gameModeUtils.setIntervention(packageName, GameConfig.ModeBuilder.build())
+        loadGames()
     }
 
     fun unregisterGame(packageName: String) {
+        // Remember the removal so auto detection skips this package
+        if (appInfo(packageName)?.category == ApplicationInfo.CATEGORY_GAME) {
+            val denied = deniedList()
+            if (denied.add(packageName)) writeDeniedList(denied)
+        }
+
         gameModeUtils.setAngleDriverChoice(packageName, GameModeUtils.DRIVER_CHOICE_DEFAULT)
-        val games = systemSettings.userGames.toMutableList()
-        games.removeIf { it.packageName == packageName }
-        systemSettings.userGames = games
-        loadRegisteredGames()
+        systemSettings.userGames = systemSettings.userGames.filter { it.packageName != packageName }
+        gameModeUtils.setIntervention(packageName, null)
+        loadGames()
     }
 
-    fun updateGameMode(packageName: String, mode: Int) {
-        gameModeUtils.setGameModeFor(packageName, systemSettings, mode)
-        loadRegisteredGames()
+    private fun appInfo(packageName: String): ApplicationInfo? = try {
+        pm.getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(0))
+    } catch (e: PackageManager.NameNotFoundException) {
+        null
     }
 
-    val gameModeOptions = listOf(1 to "Standard", 2 to "Performance", 3 to "Battery")
+    private fun deniedList(): MutableSet<String> =
+        Settings.System.getStringForUser(context.contentResolver, KEY_DENIED_LIST, UserHandle.USER_CURRENT)
+            ?.split(';')
+            ?.map { it.trim() }
+            ?.filter { it.isNotEmpty() }
+            ?.toMutableSet()
+            ?: mutableSetOf()
 
-    val angleFeatureAvailable: Boolean
-        get() = gameModeUtils.findAnglePackage()?.isEnabled == true && gameModeUtils.isVulkanSupported()
-
-    fun getAngleDriverChoice(packageName: String): String = gameModeUtils.getAngleDriverChoice(packageName)
-
-    fun updateAngleDriverChoice(packageName: String, choice: String) {
-        gameModeUtils.setAngleDriverChoice(packageName, choice)
+    private fun writeDeniedList(set: Set<String>) {
+        Settings.System.putStringForUser(
+            context.contentResolver, KEY_DENIED_LIST, set.joinToString(";"), UserHandle.USER_CURRENT
+        )
     }
 
-    val angleDriverOptions = listOf(
-        GameModeUtils.DRIVER_CHOICE_DEFAULT to "Default",
-        GameModeUtils.DRIVER_CHOICE_ANGLE to "ANGLE",
-        GameModeUtils.DRIVER_CHOICE_NATIVE to "Native"
-    )
+    companion object {
+        private const val KEY_DENIED_LIST = "gamespace_denied_list"
+
+        fun queryLauncherApps(pm: PackageManager, exclude: Set<String> = emptySet()): List<AppEntry> {
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            return pm.queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0))
+                .asSequence()
+                .mapNotNull { it.activityInfo?.applicationInfo }
+                .distinctBy { it.packageName }
+                .filter { it.packageName !in exclude }
+                .map { AppEntry(it.packageName, it.loadLabel(pm).toString(), it.loadIcon(pm)) }
+                .sortedBy { it.label.lowercase() }
+                .toList()
+        }
+    }
 }

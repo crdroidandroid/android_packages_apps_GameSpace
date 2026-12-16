@@ -10,6 +10,8 @@
     <string name="settings_title">Game Space</string>
     <string name="app_selector_label">Pick your game</string>
     <string name="in_game_preferences_title">In-game options</string>
+    <string name="calls_notifications_title">Calls &amp; notifications</string>
+    <string name="gestures_overlay_title">Gestures &amp; overlay</string>
     <string name="game_list_title">Library</string>
     <string name="app_search_title">Search</string>
     <string name="add_game">Add game</string>
@@ -44,6 +46,8 @@
     <string name="per_app_mode_title">Preferred Mode</string>
     <string name="per_app_angle_title">Graphics driver</string>
     <string name="per_app_unregister">Remove %1$s from library</string>
+    <string name="per_app_angle_default">Default</string>
+    <string name="per_app_angle_native">Native</string>
 
     <!-- Disable ADB debugging -->
     <string name="adb_disabled_title">Disable USB debugging</string>
