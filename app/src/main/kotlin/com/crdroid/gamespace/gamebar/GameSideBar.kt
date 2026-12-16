@@ -41,6 +41,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -176,7 +177,7 @@ class GameSidebar(
                                 onDragStart = {
                                     val loc = IntArray(2)
                                     gameBarView.getLocationOnScreen(loc)
-                                    gameBarLayoutParam.gravity = Gravity.TOP or Gravity.START
+                                    gameBarLayoutParam.gravity = Gravity.TOP or Gravity.LEFT
                                     gameBarLayoutParam.x = loc[0]
                                     gameBarLayoutParam.y = loc[1]
                                     runCatching { wm.updateViewLayout(gameBarView, gameBarLayoutParam) }
@@ -406,10 +407,10 @@ class GameSidebar(
         val bottomAligned = spaceBelow < 240.dp && spaceAbove > spaceBelow
         val panelMaxHeight = (if (bottomAligned) spaceAbove else spaceBelow).coerceIn(240.dp, 520.dp)
         val alignment = when {
-            bottomAligned && circleOnLeft -> Alignment.BottomStart
-            bottomAligned && !circleOnLeft -> Alignment.BottomEnd
-            !bottomAligned && circleOnLeft -> Alignment.TopStart
-            else -> Alignment.TopEnd
+            bottomAligned && circleOnLeft -> AbsoluteAlignment.BottomLeft
+            bottomAligned && !circleOnLeft -> AbsoluteAlignment.BottomRight
+            !bottomAligned && circleOnLeft -> AbsoluteAlignment.TopLeft
+            else -> AbsoluteAlignment.TopRight
         }
         val transformOriginX = if (circleOnLeft) 0f else 1f
         val transformOriginY = if (bottomAligned) 1f else 0f
@@ -451,6 +452,7 @@ class GameSidebar(
                     gameModeUtils = gameModeUtils,
                     systemSettings = settings,
                     tileRepository = tileRepository,
+                    onDismiss = { if (!dismissing) requestDismissPanel() },
                     maxHeight = panelMaxHeight,
                 )
             }
@@ -524,7 +526,7 @@ class GameSidebar(
     }
 
     private fun dockGameBar() {
-        gameBarLayoutParam.gravity = Gravity.TOP or (if (circleOnLeft) Gravity.START else Gravity.END)
+        gameBarLayoutParam.gravity = Gravity.TOP or (if (circleOnLeft) Gravity.LEFT else Gravity.RIGHT)
         gameBarLayoutParam.x = 0
         gameBarLayoutParam.y = gameBarLayoutParam.y.coerceIn(safeArea, safeHeight)
     }
@@ -583,7 +585,7 @@ class GameSidebar(
         height = WindowManager.LayoutParams.WRAP_CONTENT
         layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
         preferMinimalPostProcessing = true
-        gravity = Gravity.TOP or Gravity.END
+        gravity = Gravity.TOP or Gravity.RIGHT
     }
 
     private fun createPanelLayoutParam() = WindowManager.LayoutParams(

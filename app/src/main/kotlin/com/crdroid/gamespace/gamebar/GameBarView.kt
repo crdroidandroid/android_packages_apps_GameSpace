@@ -1,5 +1,7 @@
 /*
  * Copyright (C) 2025-2026 AxionOS
+ *               2026 Lunaris AOSP
+ *               2026 crDroid Android Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,6 +22,16 @@ package com.crdroid.gamespace.gamebar
 
 import com.crdroid.gamespace.R
 import kotlin.math.abs
+import androidx.annotation.DrawableRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.ui.AbsoluteAlignment
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -38,7 +50,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material3.Text
@@ -56,7 +67,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
@@ -65,8 +75,8 @@ import com.android.compose.animation.scene.SceneTransitionLayout
 import com.android.compose.animation.scene.SwipeDetector
 import com.android.compose.animation.scene.rememberMutableSceneTransitionLayoutState
 
-private const val PILL_WIDTH_DP = 36
-private const val PILL_BUTTON_SIZE_DP = 40
+private const val PILL_WIDTH_DP = 56
+private const val PILL_BUTTON_SIZE_DP = 44
 private const val NOTCH_WIDTH_DP = 14
 private const val NOTCH_HEIGHT_DP = 36
 private const val NOTCH_CHEVRON_SIZE_DP = 10
@@ -207,7 +217,7 @@ fun GameBarView(
     }
 
     if (pillExpanded) {
-        val dismissAlignment = if (dockedOnLeft) Alignment.TopStart else Alignment.TopEnd
+        val dismissAlignment = if (dockedOnLeft) AbsoluteAlignment.TopLeft else AbsoluteAlignment.TopRight
         Box(modifier = Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
@@ -234,7 +244,7 @@ fun GameBarView(
     }
 }
 
-private const val FPS_CIRCLE_SIZE_DP = 28
+private const val FPS_CIRCLE_SIZE_DP = 32
 
 @Composable
 private fun PillTab(
@@ -246,6 +256,7 @@ private fun PillTab(
     onTap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val colors = MaterialTheme.colorScheme
     if (showFps) {
         Box(
             modifier = modifier
@@ -253,22 +264,23 @@ private fun PillTab(
                 .alpha(idleAlpha)
                 .then(pointerModifier)
                 .pointerInput(onTap) { detectTapGestures(onTap = { onTap() }) }
-                .border(0.5.dp, Color.White.copy(alpha = 0.4f), CircleShape)
+                .border(1.dp, colors.primary.copy(alpha = 0.5f), CircleShape)
                 .clip(CircleShape)
-                .background(Color(0xCC1A1A1A)),
+                .background(colors.surfaceContainerHigh.copy(alpha = 0.9f)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = fpsText,
-                color = Color.White,
-                style = MaterialTheme.typography.labelSmall,
+                color = colors.primary,
+                style = MaterialTheme.typography.labelMediumEmphasized,
+                maxLines = 1,
             )
         }
     } else {
         val notchShape = if (dockedOnLeft) {
-            RoundedCornerShape(topEndPercent = 100, bottomEndPercent = 100)
+            AbsoluteRoundedCornerShape(topRightPercent = 100, bottomRightPercent = 100)
         } else {
-            RoundedCornerShape(topStartPercent = 100, bottomStartPercent = 100)
+            AbsoluteRoundedCornerShape(topLeftPercent = 100, bottomLeftPercent = 100)
         }
         Box(
             modifier = modifier
@@ -276,16 +288,16 @@ private fun PillTab(
                 .height(NOTCH_HEIGHT_DP.dp)
                 .then(pointerModifier)
                 .pointerInput(onTap) { detectTapGestures(onTap = { onTap() }) },
-            contentAlignment = if (dockedOnLeft) Alignment.CenterStart else Alignment.CenterEnd,
+            contentAlignment = if (dockedOnLeft) AbsoluteAlignment.CenterLeft else AbsoluteAlignment.CenterRight,
         ) {
             Box(
                 modifier = Modifier
                     .width(NOTCH_WIDTH_DP.dp)
                     .height(NOTCH_HEIGHT_DP.dp)
                     .alpha(idleAlpha)
-                    .border(0.5.dp, Color.White.copy(alpha = 0.35f), notchShape)
+                    .border(0.5.dp, colors.outlineVariant, notchShape)
                     .clip(notchShape)
-                    .background(Color(0xCC1A1A1A)),
+                    .background(colors.surfaceContainerHigh.copy(alpha = 0.9f)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -294,7 +306,7 @@ private fun PillTab(
                         else R.drawable.ic_arrow_right
                     ),
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.85f),
+                    tint = colors.onSurfaceVariant,
                     modifier = Modifier.size(NOTCH_CHEVRON_SIZE_DP.dp),
                 )
             }
@@ -314,67 +326,79 @@ private fun VerticalPill(
     onMapControls: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val pillShape = RoundedCornerShape((PILL_WIDTH_DP / 2).dp)
     Column(
         modifier = modifier
-            .padding(
-                start = if (dockedOnLeft) 12.dp else 0.dp,
-                end = if (dockedOnLeft) 0.dp else 12.dp,
+            .absolutePadding(
+                left = if (dockedOnLeft) 12.dp else 0.dp,
+                right = if (dockedOnLeft) 0.dp else 12.dp,
             )
             .width(PILL_WIDTH_DP.dp)
-            .background(color = Color(0xCC1A1A1A), shape = pillShape)
-            .clip(pillShape),
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.95f))
+            .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        IconButton(
+        PillButton(
+            icon = R.drawable.ic_fps,
+            contentDescription = stringResource(R.string.tile_fps_info),
+            checked = showFps,
             onClick = onToggleFps,
-            modifier = Modifier.size(PILL_BUTTON_SIZE_DP.dp),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_fps),
-                contentDescription = null,
-                tint = if (showFps) MaterialTheme.colorScheme.primary else Color.White,
-                modifier = Modifier.size(20.dp),
-            )
-        }
-        IconButton(
+        )
+        PillButton(
+            icon = R.drawable.materialsymbols_ic_dashboard_rounded_filled,
+            contentDescription = stringResource(R.string.settings_title),
             onClick = onShowPanel,
-            modifier = Modifier.size(PILL_BUTTON_SIZE_DP.dp),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.materialsymbols_ic_dashboard_rounded_filled),
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(20.dp),
-            )
-        }
-        IconButton(
+        )
+        PillButton(
+            icon = if (isLocked) R.drawable.materialsymbols_ic_lock_rounded_filled
+            else R.drawable.materialsymbols_ic_lock_open_rounded_filled,
+            contentDescription = stringResource(R.string.lock_gesture_title),
+            checked = isLocked,
             onClick = onToggleLock,
-            modifier = Modifier.size(PILL_BUTTON_SIZE_DP.dp),
-        ) {
-            Icon(
-                painter = painterResource(
-                    if (isLocked) R.drawable.materialsymbols_ic_lock_rounded_filled
-                    else R.drawable.materialsymbols_ic_lock_open_rounded_filled
-                ),
-                contentDescription = null,
-                tint = if (isLocked) MaterialTheme.colorScheme.primary else Color.White,
-                modifier = Modifier.size(20.dp),
+        )
+        if (mapperEnabled) {
+            PillButton(
+                icon = R.drawable.materialsymbols_ic_sports_esports_rounded_filled,
+                contentDescription = stringResource(R.string.mapper_map_controls),
+                onClick = onMapControls,
             )
         }
-        if (mapperEnabled) {
-            IconButton(
-                onClick = onMapControls,
-                modifier = Modifier.size(PILL_BUTTON_SIZE_DP.dp),
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.materialsymbols_ic_sports_esports_rounded_filled),
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
+    }
+}
+
+@Composable
+private fun PillButton(
+    @DrawableRes icon: Int,
+    contentDescription: String,
+    onClick: () -> Unit,
+    checked: Boolean = false,
+) {
+    val colors = MaterialTheme.colorScheme
+    val container by animateColorAsState(
+        if (checked) colors.primary else colors.surfaceContainerHighest,
+        label = "pill_button_color",
+    )
+    val corner by animateDpAsState(
+        if (checked) 14.dp else (PILL_BUTTON_SIZE_DP / 2).dp,
+        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "pill_button_shape",
+    )
+    Surface(
+        onClick = onClick,
+        modifier = Modifier
+            .size(PILL_BUTTON_SIZE_DP.dp)
+            .semantics { this.contentDescription = contentDescription },
+        shape = RoundedCornerShape(corner),
+        color = container,
+        contentColor = if (checked) colors.onPrimary else colors.onSurfaceVariant,
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+            )
         }
     }
 }

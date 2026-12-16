@@ -219,9 +219,9 @@ class CallListener @Inject constructor(
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = if (sidebarX < 0)
-                Gravity.TOP or Gravity.END
+                Gravity.TOP or Gravity.RIGHT
             else
-                Gravity.TOP or Gravity.START
+                Gravity.TOP or Gravity.LEFT
             x = 1
             y = appSettings.y - 71.extDp
         }
