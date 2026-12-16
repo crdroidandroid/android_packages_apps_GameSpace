@@ -51,6 +51,7 @@ class FpsInteractor @Inject constructor(context: Context) {
 
     @Volatile
     private var fpsListener: ((Float) -> Unit)? = null
+    private var gamePackage: String? = null
     private var graphActive = false
     private var registeredTaskId = INVALID_TASK_ID
 
@@ -67,17 +68,32 @@ class FpsInteractor @Inject constructor(context: Context) {
         updateRegistration()
     }
 
-    fun start() {
+    // Tracks the graph for the whole session so the panel opens with history
+    fun startSession(packageName: String, trackGraph: Boolean) {
+        gamePackage = packageName
+        setGraphTracking(trackGraph)
+    }
+
+    fun stopSession() {
+        setGraphTracking(false)
+        gamePackage = null
+        updateRegistration()
+    }
+
+    fun setGraphTracking(enabled: Boolean) {
         sampler?.cancel()
-        graphActive = true
-        _maxFps.value = wm.defaultDisplay?.refreshRate?.takeIf { it > 0f } ?: 60f
+        sampler = null
+        graphActive = enabled
         _fpsHistory.value = emptyList()
         latestFps.set(null)
         updateRegistration()
+        if (!enabled) return
         sampler = coroutineScope.launch {
             val history = ArrayDeque<Float>(HISTORY_SIZE)
             while (isActive) {
                 delay(SAMPLE_INTERVAL_MS)
+                updateRegistration()
+                _maxFps.value = wm.defaultDisplay?.refreshRate?.takeIf { it > 0f } ?: 60f
                 // SurfaceFlinger only reports while compositing, so silence means no new frames
                 val fps = latestFps.getAndSet(null) ?: 0f
                 if (history.size >= HISTORY_SIZE) history.removeFirst()
@@ -87,25 +103,31 @@ class FpsInteractor @Inject constructor(context: Context) {
         }
     }
 
-    fun dispose() {
-        sampler?.cancel()
-        sampler = null
-        graphActive = false
-        updateRegistration()
-    }
-
+    @Synchronized
     private fun updateRegistration() {
         if (!graphActive && fpsListener == null) {
             unregister()
             return
         }
-        val taskId = taskManager?.focusedRootTaskInfo?.taskId ?: return
+        val taskId = gameTaskId() ?: return
         if (taskId == registeredTaskId) return
         unregister()
         runCatching {
             wm.registerTaskFpsCallback(taskId, Runnable::run, fpsCallback)
             registeredTaskId = taskId
         }
+    }
+
+    private fun gameTaskId(): Int? {
+        val pkg = gamePackage
+        if (pkg != null) {
+            runCatching {
+                ActivityTaskManager.getInstance().getTasks(MAX_TASKS).firstOrNull {
+                    it.baseActivity?.packageName == pkg || it.topActivity?.packageName == pkg
+                }?.taskId
+            }.getOrNull()?.let { return it }
+        }
+        return taskManager?.focusedRootTaskInfo?.taskId
     }
 
     private fun unregister() {
@@ -118,5 +140,6 @@ class FpsInteractor @Inject constructor(context: Context) {
         const val HISTORY_SIZE = 60
         const val SAMPLE_INTERVAL_MS = 1000L
         const val INVALID_TASK_ID = -1
+        const val MAX_TASKS = 10
     }
 }

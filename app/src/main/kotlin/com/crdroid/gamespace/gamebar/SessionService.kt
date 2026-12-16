@@ -67,6 +67,9 @@ class SessionService : Hilt_SessionService() {
         if (key == AppSettings.KEY_3SCREENSHOT_DISABLE && currentPackage != null) {
             ThreeFingerStateService.notifyChanged(this)
         }
+        if (key == AppSettings.KEY_FPS_GRAPH_ENABLED && currentPackage != null) {
+            fpsInteractor.setGraphTracking(appSettings.fpsGraphEnabled)
+        }
     }
 
     private lateinit var gameManager: GameManager
@@ -167,6 +170,7 @@ class SessionService : Hilt_SessionService() {
 
         refreshRateLock.apply(appSettings.refreshRateLock)
 
+        fpsInteractor.startSession(packageName, appSettings.fpsGraphEnabled)
         sidebar.onGameStart(packageName)
 
         callListener.init()
@@ -176,6 +180,7 @@ class SessionService : Hilt_SessionService() {
         Log.i(TAG, "Stopping game session")
 
         sidebar.onGameLeave()
+        fpsInteractor.stopSession()
         refreshRateLock.release()
         session.unregister()
         callListener.destroy()
