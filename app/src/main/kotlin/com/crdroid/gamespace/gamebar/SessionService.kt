@@ -58,6 +58,7 @@ class SessionService : Hilt_SessionService() {
     @Inject lateinit var danmakuService: DanmakuService
     @Inject lateinit var brightnessInteractor: BrightnessInteractor
     @Inject lateinit var fpsInteractor: FpsInteractor
+    @Inject lateinit var musicController: MusicController
     @Inject lateinit var tileRepository: TileRepository
     @Inject lateinit var gson: Gson
     @Inject lateinit var optimizationManager: GameOptimizationManager
@@ -120,6 +121,7 @@ class SessionService : Hilt_SessionService() {
             danmakuService = danmakuService,
             brightnessInteractor = brightnessInteractor,
             fpsInteractor = fpsInteractor,
+            musicController = musicController,
             gameModeUtils = gameModeUtils,
             settings = settings,
             tileRepository = tileRepository,

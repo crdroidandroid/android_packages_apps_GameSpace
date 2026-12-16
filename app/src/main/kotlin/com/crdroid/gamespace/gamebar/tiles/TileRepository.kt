@@ -153,6 +153,7 @@ class TileRepository @Inject constructor(
 
     val isBrightnessVisible: MutableState<Boolean> = mutableStateOf(appSettings.brightnessEnabled)
     val isFpsGraphVisible: MutableState<Boolean> = mutableStateOf(appSettings.fpsGraphEnabled)
+    val isMusicControlsVisible: MutableState<Boolean> = mutableStateOf(appSettings.musicControlsEnabled)
     fun init(platform: AxPlatformClient) {
         this.platform = platform
 
@@ -192,6 +193,11 @@ class TileRepository @Inject constructor(
     fun setFpsGraphEnabled(enabled: Boolean) {
         isFpsGraphVisible.value = enabled
         appSettings.fpsGraphEnabled = enabled
+    }
+
+    fun setMusicControlsEnabled(enabled: Boolean) {
+        isMusicControlsVisible.value = enabled
+        appSettings.musicControlsEnabled = enabled
     }
 
     private fun saveTileOrder() {

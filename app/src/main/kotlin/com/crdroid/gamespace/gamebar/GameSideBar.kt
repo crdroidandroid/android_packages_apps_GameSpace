@@ -73,6 +73,7 @@ class GameSidebar(
     private val danmakuService: DanmakuService,
     private val brightnessInteractor: BrightnessInteractor,
     private val fpsInteractor: FpsInteractor,
+    private val musicController: MusicController,
     private val gameModeUtils: GameModeUtils,
     private val settings: SystemSettings,
     private val tileRepository: TileRepository,
@@ -270,6 +271,7 @@ class GameSidebar(
 
         tileRepository.refreshPlatformStates()
         brightnessInteractor.start()
+        musicController.register()
 
         val pv = createPanelView()
         panelView = pv
@@ -282,6 +284,7 @@ class GameSidebar(
             gameBarView.visibility = View.GONE
         } catch (_: Exception) {
             brightnessInteractor.dispose()
+            musicController.unregister()
             panelShowing = false
         }
     }
@@ -295,6 +298,7 @@ class GameSidebar(
         panelShowing = false
 
         brightnessInteractor.dispose()
+        musicController.unregister()
 
         panelView?.let { pv ->
             runCatching { wm.removeViewImmediate(pv) }
@@ -319,6 +323,7 @@ class GameSidebar(
         panelDismissing.value = true
 
         brightnessInteractor.dispose()
+        musicController.unregister()
 
         panelView?.let { pv ->
             runCatching { wm.removeViewImmediate(pv) }
@@ -438,6 +443,7 @@ class GameSidebar(
                 GamePanelCard(
                     interactor = brightnessInteractor,
                     fpsInteractor = fpsInteractor,
+                    musicController = musicController,
                     apps = apps,
                     gameModeUtils = gameModeUtils,
                     systemSettings = settings,

@@ -83,8 +83,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -126,6 +129,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
@@ -188,6 +192,7 @@ private const val HAPTIC_SEGMENTS = 50
 fun GamePanelCard(
     interactor: BrightnessInteractor,
     fpsInteractor: FpsInteractor,
+    musicController: MusicController,
     apps: List<AppInfo>,
     gameModeUtils: GameModeUtils,
     systemSettings: SystemSettings,
@@ -253,6 +258,7 @@ fun GamePanelCard(
                     },
                     interactor = interactor,
                     fpsInteractor = fpsInteractor,
+                    musicController = musicController,
                     tileRepository = tileRepository,
                     onEdit = { editing = true },
                     onDismiss = onDismiss,
@@ -271,6 +277,7 @@ private fun PanelDashboard(
     onModeChange: (GameMode) -> Unit,
     interactor: BrightnessInteractor,
     fpsInteractor: FpsInteractor,
+    musicController: MusicController,
     tileRepository: TileRepository,
     onEdit: () -> Unit,
     onDismiss: () -> Unit,
@@ -294,6 +301,9 @@ private fun PanelDashboard(
         GameModeSelector(selectedMode, onModeChange)
         if (tileRepository.isBrightnessVisible.value) {
             BrightnessSlider(interactor)
+        }
+        if (tileRepository.isMusicControlsVisible.value) {
+            MusicControlsCard(musicController)
         }
         TileGrid(tileRepository)
     }
@@ -817,6 +827,104 @@ fun FpsGraph(
 }
 
 @Composable
+fun MusicControlsCard(controller: MusicController, modifier: Modifier = Modifier) {
+    val hasMedia by controller.hasActiveMedia
+    val title by controller.title
+    val artist by controller.artist
+    val albumArt by controller.albumArt
+    val appIcon by controller.appIcon
+    val isPlaying by controller.isPlaying
+    val colors = MaterialTheme.colorScheme
+    val art = remember(albumArt) { albumArt?.asImageBitmap() }
+    val icon = remember(appIcon) { appIcon?.toBitmap(48, 48)?.asImageBitmap() }
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(SectionShape)
+            .background(colors.surfaceContainerHighest)
+            .padding(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(Modifier.size(48.dp)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(colors.secondaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (art != null) {
+                    Image(
+                        bitmap = art,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    GameSpaceIcon(
+                        R.drawable.materialsymbols_ic_music_note_rounded_filled,
+                        contentDescription = null,
+                        tint = colors.onSecondaryContainer,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+            }
+            if (hasMedia && icon != null) {
+                Image(
+                    bitmap = icon,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(18.dp)
+                        .align(Alignment.BottomEnd)
+                        .offset(4.dp, 4.dp)
+                        .clip(CircleShape)
+                        .background(colors.surfaceContainerHighest)
+                        .padding(1.5.dp)
+                        .clip(CircleShape),
+                )
+            }
+        }
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = if (hasMedia) title else stringResource(R.string.music_nothing_playing),
+                style = MaterialTheme.typography.titleSmall,
+                color = colors.onSurface,
+                maxLines = 1,
+                modifier = Modifier.basicMarquee(),
+            )
+            Text(
+                text = if (hasMedia) artist else stringResource(R.string.music_tap_to_play),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        IconButton(onClick = controller::skipToPrevious, shapes = IconButtonDefaults.shapes()) {
+            GameSpaceIcon(
+                R.drawable.materialsymbols_ic_skip_previous_rounded_filled,
+                contentDescription = stringResource(R.string.cd_previous_track),
+            )
+        }
+        FilledIconButton(onClick = controller::togglePlayPause, shapes = IconButtonDefaults.shapes()) {
+            GameSpaceIcon(
+                if (isPlaying) R.drawable.materialsymbols_ic_pause_rounded_filled
+                else R.drawable.materialsymbols_ic_play_arrow_rounded_filled,
+                contentDescription = stringResource(if (isPlaying) R.string.cd_pause else R.string.cd_play),
+            )
+        }
+        IconButton(onClick = controller::skipToNext, shapes = IconButtonDefaults.shapes()) {
+            GameSpaceIcon(
+                R.drawable.materialsymbols_ic_skip_next_rounded_filled,
+                contentDescription = stringResource(R.string.cd_next_track),
+            )
+        }
+    }
+}
+
+@Composable
 fun GameModeSelector(
     selectedMode: GameMode,
     onModeSelected: (GameMode) -> Unit
@@ -984,6 +1092,11 @@ fun TileEditPanel(
                     title = stringResource(R.string.fps_graph),
                     checked = tileRepository.isFpsGraphVisible.value,
                     onCheckedChange = { tileRepository.setFpsGraphEnabled(it) }
+                )
+                SettingToggleRow(
+                    title = stringResource(R.string.music_controls),
+                    checked = tileRepository.isMusicControlsVisible.value,
+                    onCheckedChange = { tileRepository.setMusicControlsEnabled(it) }
                 )
             }
 

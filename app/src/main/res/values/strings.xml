@@ -101,6 +101,9 @@
     <string name="panel_options">Panel Options</string>
     <string name="brightness_slider">Brightness Slider</string>
     <string name="fps_graph">FPS Graph</string>
+    <string name="music_controls">Music Controls</string>
+    <string name="music_nothing_playing">Nothing playing</string>
+    <string name="music_tap_to_play">Tap play to resume</string>
     <string name="selected_tiles">Selected Tiles</string>
     <string name="available_tiles">Available Tiles</string>
     <string name="drag_tiles_here">Drag tiles here</string>
@@ -168,6 +171,10 @@
     <string name="cd_reject">Reject</string>
     <string name="cd_accept">Accept</string>
     <string name="cd_caller_photo">Caller photo</string>
+    <string name="cd_previous_track">Previous track</string>
+    <string name="cd_next_track">Next track</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
     <string name="cd_dismiss">Dismiss</string>
     <string name="cd_edit_tiles">Edit Tiles</string>
     <string name="cd_collapse">Collapse</string>
