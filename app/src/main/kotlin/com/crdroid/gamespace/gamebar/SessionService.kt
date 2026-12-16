@@ -71,6 +71,9 @@ class SessionService : Hilt_SessionService() {
         if (key == AppSettings.KEY_FPS_GRAPH_ENABLED && currentPackage != null) {
             fpsInteractor.setGraphTracking(appSettings.fpsGraphEnabled)
         }
+        if (key?.startsWith(AppSettings.KEY_CROSSHAIR_PREFIX) == true && currentPackage != null) {
+            crosshairController.update()
+        }
     }
 
     private lateinit var gameManager: GameManager
@@ -78,6 +81,7 @@ class SessionService : Hilt_SessionService() {
     private lateinit var mapperController: MapperController
     private lateinit var platform: AxPlatformClient
     private lateinit var refreshRateLock: RefreshRateLock
+    private lateinit var crosshairController: CrosshairController
 
     private var dndEnabledByUs = false
     private var previousDndFilter = NotificationManager.INTERRUPTION_FILTER_ALL
@@ -101,6 +105,7 @@ class SessionService : Hilt_SessionService() {
         val mainHandler = Handler(Looper.getMainLooper())
 
         refreshRateLock = RefreshRateLock(this, windowManager)
+        crosshairController = CrosshairController(this, windowManager, appSettings)
         tileRepository.onRefreshRateLockChanged = { rate ->
             if (currentPackage != null) refreshRateLock.apply(rate)
         }
@@ -173,6 +178,8 @@ class SessionService : Hilt_SessionService() {
         refreshRateLock.apply(appSettings.refreshRateLock)
 
         fpsInteractor.startSession(packageName, appSettings.fpsGraphEnabled)
+        // Add before the bar so the bar stays above it
+        crosshairController.update()
         sidebar.onGameStart(packageName)
 
         callListener.init()
@@ -183,6 +190,7 @@ class SessionService : Hilt_SessionService() {
 
         sidebar.onGameLeave()
         fpsInteractor.stopSession()
+        crosshairController.hide()
         refreshRateLock.release()
         session.unregister()
         callListener.destroy()

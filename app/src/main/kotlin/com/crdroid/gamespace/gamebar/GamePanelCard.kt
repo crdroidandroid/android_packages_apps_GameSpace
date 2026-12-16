@@ -36,6 +36,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -102,6 +103,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -153,6 +155,7 @@ import com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MAX
 import com.android.settingslib.display.BrightnessUtils.GAMMA_SPACE_MIN
 import com.android.settingslib.display.BrightnessUtils.convertLinearToGammaFloat
 import com.crdroid.gamespace.R
+import com.crdroid.gamespace.data.AppSettings
 import com.crdroid.gamespace.data.SystemSettings
 import com.crdroid.gamespace.gamebar.brightness.BrightnessInteractor
 import com.crdroid.gamespace.gamebar.fps.FpsInteractor
@@ -193,6 +196,7 @@ fun GamePanelCard(
     interactor: BrightnessInteractor,
     fpsInteractor: FpsInteractor,
     musicController: MusicController,
+    appSettings: AppSettings,
     apps: List<AppInfo>,
     gameModeUtils: GameModeUtils,
     systemSettings: SystemSettings,
@@ -259,6 +263,7 @@ fun GamePanelCard(
                     interactor = interactor,
                     fpsInteractor = fpsInteractor,
                     musicController = musicController,
+                    appSettings = appSettings,
                     tileRepository = tileRepository,
                     onEdit = { editing = true },
                     onDismiss = onDismiss,
@@ -278,6 +283,7 @@ private fun PanelDashboard(
     interactor: BrightnessInteractor,
     fpsInteractor: FpsInteractor,
     musicController: MusicController,
+    appSettings: AppSettings,
     tileRepository: TileRepository,
     onEdit: () -> Unit,
     onDismiss: () -> Unit,
@@ -306,6 +312,9 @@ private fun PanelDashboard(
             MusicControlsCard(musicController)
         }
         TileGrid(tileRepository)
+        if (tileRepository.isCrosshairEnabled.value) {
+            CrosshairCard(appSettings)
+        }
     }
 }
 
@@ -921,6 +930,203 @@ fun MusicControlsCard(controller: MusicController, modifier: Modifier = Modifier
                 contentDescription = stringResource(R.string.cd_next_track),
             )
         }
+    }
+}
+
+private val CrosshairColors = listOf(
+    0xFF00FF00, 0xFFFF1744, 0xFF00E5FF, 0xFFFFEA00, 0xFFFFFFFF, 0xFFFF4081,
+).map { it.toInt() }
+
+@Composable
+fun CrosshairCard(appSettings: AppSettings, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    var expanded by remember { mutableStateOf(false) }
+    var style by remember { mutableIntStateOf(appSettings.crosshairStyle) }
+    var color by remember { mutableIntStateOf(appSettings.crosshairColor) }
+    var size by remember { mutableIntStateOf(appSettings.crosshairSize) }
+    var opacity by remember { mutableFloatStateOf(appSettings.crosshairOpacity) }
+    var offsetX by remember { mutableIntStateOf(appSettings.crosshairOffsetX) }
+    var offsetY by remember { mutableIntStateOf(appSettings.crosshairOffsetY) }
+    val chevron by animateFloatAsState(if (expanded) 180f else 0f, label = "chevron")
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(SectionShape)
+            .background(colors.surfaceContainerHighest)
+            .animateContentSize(),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { expanded = !expanded }
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(
+                painter = painterResource(CrosshairController.styleRes(style)),
+                contentDescription = null,
+                tint = Color(color),
+                modifier = Modifier.size(24.dp),
+            )
+            Text(
+                text = stringResource(R.string.crosshair),
+                style = MaterialTheme.typography.titleSmall,
+                color = colors.onSurface,
+                modifier = Modifier.weight(1f),
+            )
+            GameSpaceIcon(
+                R.drawable.materialsymbols_ic_expand_more_rounded_filled,
+                contentDescription = null,
+                tint = colors.onSurfaceVariant,
+                modifier = Modifier.graphicsLayer { rotationZ = chevron },
+            )
+        }
+        if (!expanded) return@Column
+
+        Column(
+            modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            CrosshairLabel(stringResource(R.string.crosshair_style))
+            CrosshairController.STYLES.withIndex().chunked(4).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { (index, res) ->
+                        val selected = index == style
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .clip(RoundedCornerShape(if (selected) 24.dp else 12.dp))
+                                .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
+                                .clickable {
+                                    style = index
+                                    appSettings.crosshairStyle = index
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                painter = painterResource(res),
+                                contentDescription = null,
+                                tint = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                                modifier = Modifier.size(28.dp),
+                            )
+                        }
+                    }
+                }
+            }
+
+            CrosshairLabel(stringResource(R.string.crosshair_color))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                CrosshairColors.forEach { value ->
+                    val selected = value == color
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(CircleShape)
+                            .background(if (selected) colors.onSurface else Color.Transparent)
+                            .padding(3.dp)
+                            .clip(CircleShape)
+                            .background(Color(value))
+                            .clickable {
+                                color = value
+                                appSettings.crosshairColor = value
+                            },
+                    )
+                }
+            }
+
+            CrosshairSlider(
+                label = stringResource(R.string.crosshair_size),
+                valueText = stringResource(R.string.crosshair_value_dp, size),
+                value = size.toFloat(),
+                range = 16f..96f,
+                onChange = {
+                    size = it.roundToInt()
+                    appSettings.crosshairSize = size
+                },
+            )
+            CrosshairSlider(
+                label = stringResource(R.string.crosshair_opacity),
+                valueText = stringResource(R.string.crosshair_value_percent, (opacity * 100).roundToInt()),
+                value = opacity,
+                range = 0.2f..1f,
+                onChange = {
+                    opacity = it
+                    appSettings.crosshairOpacity = it
+                },
+            )
+            CrosshairSlider(
+                label = stringResource(R.string.crosshair_offset_x),
+                valueText = stringResource(R.string.crosshair_value_dp, offsetX),
+                value = offsetX.toFloat(),
+                range = -150f..150f,
+                onChange = {
+                    offsetX = it.roundToInt()
+                    appSettings.crosshairOffsetX = offsetX
+                },
+            )
+            CrosshairSlider(
+                label = stringResource(R.string.crosshair_offset_y),
+                valueText = stringResource(R.string.crosshair_value_dp, offsetY),
+                value = offsetY.toFloat(),
+                range = -150f..150f,
+                onChange = {
+                    offsetY = it.roundToInt()
+                    appSettings.crosshairOffsetY = offsetY
+                },
+            )
+            FilledTonalButton(
+                onClick = {
+                    offsetX = 0
+                    offsetY = 0
+                    appSettings.crosshairOffsetX = 0
+                    appSettings.crosshairOffsetY = 0
+                },
+                enabled = offsetX != 0 || offsetY != 0,
+                modifier = Modifier.align(Alignment.End),
+            ) {
+                GameSpaceIcon(
+                    R.drawable.materialsymbols_ic_restart_alt_rounded_filled,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.crosshair_reset_position))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CrosshairLabel(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+@Composable
+private fun CrosshairSlider(
+    label: String,
+    valueText: String,
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    onChange: (Float) -> Unit,
+) {
+    Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            CrosshairLabel(label)
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = valueText,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Slider(value = value, onValueChange = onChange, valueRange = range)
     }
 }
 

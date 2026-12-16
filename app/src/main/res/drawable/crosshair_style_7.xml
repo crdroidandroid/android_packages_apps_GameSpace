@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path
+        android:fillColor="#ffffffff"
+        android:pathData="M 32,14 L 50,32 L 32,50 L 14,32 L 32,14 Z M 32,17 L 17,32 L 32,47 L 47,32 L 32,17 Z" />
+    <path
+        android:fillColor="#ffffffff"
+        android:pathData="M 31,31 h 2 v 2 h -2 z" />
+</vector>

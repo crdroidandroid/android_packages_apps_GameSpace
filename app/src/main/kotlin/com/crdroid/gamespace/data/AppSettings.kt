@@ -82,6 +82,34 @@ class AppSettings @Inject constructor(private val context: Context) {
     var musicControlsEnabled: Boolean
         get() = db.getBoolean(KEY_MUSIC_CONTROLS_ENABLED, true)
         set(value) = db.edit().putBoolean(KEY_MUSIC_CONTROLS_ENABLED, value).apply()
+
+    var crosshairEnabled: Boolean
+        get() = db.getBoolean(KEY_CROSSHAIR_ENABLED, false)
+        set(value) = db.edit().putBoolean(KEY_CROSSHAIR_ENABLED, value).apply()
+
+    var crosshairStyle: Int
+        get() = db.getInt(KEY_CROSSHAIR_STYLE, 0)
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_STYLE, value).apply()
+
+    var crosshairSize: Int
+        get() = db.getInt(KEY_CROSSHAIR_SIZE, 36)
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_SIZE, value).apply()
+
+    var crosshairColor: Int
+        get() = db.getInt(KEY_CROSSHAIR_COLOR, 0xFF00FF00.toInt())
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_COLOR, value).apply()
+
+    var crosshairOpacity: Float
+        get() = db.getFloat(KEY_CROSSHAIR_OPACITY, 1f)
+        set(value) = db.edit().putFloat(KEY_CROSSHAIR_OPACITY, value).apply()
+
+    var crosshairOffsetX: Int
+        get() = db.getInt(KEY_CROSSHAIR_OFFSET_X, 0)
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_OFFSET_X, value).apply()
+
+    var crosshairOffsetY: Int
+        get() = db.getInt(KEY_CROSSHAIR_OFFSET_Y, 0)
+        set(value) = db.edit().putInt(KEY_CROSSHAIR_OFFSET_Y, value).apply()
         
     var quickStartApps: String
         get() = db.getString(KEY_QUICK_START_APPS, "") ?: ""
@@ -129,6 +157,14 @@ class AppSettings @Inject constructor(private val context: Context) {
         const val KEY_BRIGHTNESS_ENABLED = "brightness_enabled"
         const val KEY_FPS_GRAPH_ENABLED = "fps_graph_enabled"
         const val KEY_MUSIC_CONTROLS_ENABLED = "music_controls_enabled"
+        const val KEY_CROSSHAIR_PREFIX = "crosshair_"
+        const val KEY_CROSSHAIR_ENABLED = "crosshair_enabled"
+        const val KEY_CROSSHAIR_STYLE = "crosshair_style"
+        const val KEY_CROSSHAIR_SIZE = "crosshair_size"
+        const val KEY_CROSSHAIR_COLOR = "crosshair_color"
+        const val KEY_CROSSHAIR_OPACITY = "crosshair_opacity"
+        const val KEY_CROSSHAIR_OFFSET_X = "crosshair_offset_x"
+        const val KEY_CROSSHAIR_OFFSET_Y = "crosshair_offset_y"
         const val KEY_QUICK_START_APPS = "quick_start_apps"
         const val KEY_CALL_OVERLAY_ENABLED = "call_overlay_enabled"
         const val KEY_ICON_IDLE_ALPHA = "gamespace_icon_idle_alpha"

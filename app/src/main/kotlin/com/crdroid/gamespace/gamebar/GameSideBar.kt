@@ -444,6 +444,7 @@ class GameSidebar(
                     interactor = brightnessInteractor,
                     fpsInteractor = fpsInteractor,
                     musicController = musicController,
+                    appSettings = appSettings,
                     apps = apps,
                     gameModeUtils = gameModeUtils,
                     systemSettings = settings,

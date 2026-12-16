@@ -154,6 +154,7 @@ class TileRepository @Inject constructor(
     val isBrightnessVisible: MutableState<Boolean> = mutableStateOf(appSettings.brightnessEnabled)
     val isFpsGraphVisible: MutableState<Boolean> = mutableStateOf(appSettings.fpsGraphEnabled)
     val isMusicControlsVisible: MutableState<Boolean> = mutableStateOf(appSettings.musicControlsEnabled)
+    val isCrosshairEnabled: MutableState<Boolean> = mutableStateOf(appSettings.crosshairEnabled)
     fun init(platform: AxPlatformClient) {
         this.platform = platform
 
@@ -444,6 +445,16 @@ class TileRepository @Inject constructor(
                     appSettings.stayAwake = it
                     session.setStayAwake(it)
                 }
+            )
+        )
+
+        add(
+            ToggleableTile(
+                id = "crosshair",
+                label = context.getString(R.string.tile_crosshair),
+                icon = R.drawable.materialsymbols_ic_point_scan_rounded_filled,
+                state = isCrosshairEnabled,
+                setter = { appSettings.crosshairEnabled = it }
             )
         )
 

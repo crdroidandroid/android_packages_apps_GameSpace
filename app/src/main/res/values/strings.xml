@@ -104,6 +104,16 @@
     <string name="music_controls">Music Controls</string>
     <string name="music_nothing_playing">Nothing playing</string>
     <string name="music_tap_to_play">Tap play to resume</string>
+    <string name="crosshair">Crosshair</string>
+    <string name="crosshair_style">Style</string>
+    <string name="crosshair_color">Color</string>
+    <string name="crosshair_size">Size</string>
+    <string name="crosshair_opacity">Opacity</string>
+    <string name="crosshair_offset_x">Horizontal offset</string>
+    <string name="crosshair_offset_y">Vertical offset</string>
+    <string name="crosshair_reset_position">Reset position</string>
+    <string name="crosshair_value_dp">%1$d dp</string>
+    <string name="crosshair_value_percent">%1$d%%</string>
     <string name="selected_tiles">Selected Tiles</string>
     <string name="available_tiles">Available Tiles</string>
     <string name="drag_tiles_here">Drag tiles here</string>
@@ -116,6 +126,7 @@
     <string name="tile_wifi">Wi-Fi</string>
     <string name="tile_dnd">DND</string>
     <string name="tile_fps_info">FPS Info</string>
+    <string name="tile_crosshair">Crosshair</string>
     <string name="tile_auto_rotate">Auto Rotate</string>
     <string name="tile_boost_memory">Boost Memory</string>
     <string name="tile_settings">Settings</string>
