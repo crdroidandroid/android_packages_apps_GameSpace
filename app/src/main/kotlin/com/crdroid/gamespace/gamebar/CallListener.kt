@@ -58,10 +58,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import com.android.axion.compose.lifecycle.repeatWhenAttached
 import com.crdroid.gamespace.R
 import com.crdroid.gamespace.data.AppSettings
 import com.crdroid.gamespace.utils.dp as extDp
+import com.crdroid.gamespace.utils.repeatWhenAttached
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.scopes.ServiceScoped
 import javax.inject.Inject

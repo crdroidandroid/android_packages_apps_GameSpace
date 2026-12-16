@@ -14,7 +14,6 @@ android_app {
         "kotlin/**/*.kt",
     ],
     static_libs: [
-        "ax_compose",
         "androidx.core_core-ktx",
         "androidx.appcompat_appcompat",
         "androidx.preference_preference",
@@ -26,6 +25,7 @@ android_app {
         "org.lineageos.platform.internal",
         "LineagePreferenceLib",
         "androidx.activity_activity-compose",
+        "androidx.compose.animation_animation",
         "androidx.compose.animation_animation-core",
         "androidx.compose.foundation_foundation",
         "ax.androidx.compose.material3_material3",
@@ -34,6 +34,7 @@ android_app {
         "androidx.compose.runtime_runtime",
         "androidx.compose.ui_ui",
         "kotlinx-coroutines-core",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
         "com.composables_icons-material-symbols-rounded-filled-android",
         "ax_platform_hooks",
         "PlatformComposeSceneTransitionLayout",

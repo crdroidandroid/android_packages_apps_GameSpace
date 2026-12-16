@@ -52,7 +52,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.*
-import com.android.axion.compose.lifecycle.repeatWhenAttached
 import com.android.axion.platform.AxPlatformClient
 import com.crdroid.gamespace.BuildFlags
 import com.crdroid.gamespace.R
