@@ -28,6 +28,9 @@ import android.graphics.PixelFormat
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import android.provider.ContactsContract
 import android.telecom.TelecomManager
 import android.telephony.PhoneStateListener 
@@ -49,7 +52,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.*
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -66,6 +72,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.scopes.ServiceScoped
 import javax.inject.Inject
 import kotlinx.coroutines.delay
+import kotlin.math.ceil
 
 @ServiceScoped
 class CallListener @Inject constructor(
@@ -84,6 +91,9 @@ class CallListener @Inject constructor(
     private var isListening = false
     private var pendingInGameAnswer = false
     private var speakerForcedByUs = false
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var autoHandleAction: Runnable? = null
 
     private var ringerOverlay: ComposeView? = null
     private var isOverlayShowing = false
@@ -108,6 +118,7 @@ class CallListener @Inject constructor(
     fun destroy() {
         isGameActive = false
         pendingInGameAnswer = false
+        cancelAutoHandle()
         dismissRingerOverlay(immediate = true)
         // Keep listening until the call ends so the speaker route we set can be cleared
         if (!speakerForcedByUs) stopListening()
@@ -116,6 +127,7 @@ class CallListener @Inject constructor(
     fun release() {
         isGameActive = false
         pendingInGameAnswer = false
+        cancelAutoHandle()
         dismissRingerOverlay(immediate = true)
         clearSpeakerOverride()
         stopListening()
@@ -137,35 +149,60 @@ class CallListener @Inject constructor(
 
     private fun handleIncomingCall(incomingNumber: String) {
         val displayName = lookupContactName(incomingNumber).ifEmpty { incomingNumber }
-
-        when (callsMode) {
-            1 -> {
-                pendingInGameAnswer = true
-                telecomManager.acceptRingingCall()
-                Toast.makeText(
-                    context,
-                    context.getString(R.string.in_game_calls_received_number, displayName),
-                    Toast.LENGTH_SHORT
-                ).show()
-                return
-            }
-            2 -> {
-                telecomManager.endCall()
-                Toast.makeText(
-                    context,
-                    context.getString(R.string.in_game_calls_rejected_number, displayName),
-                    Toast.LENGTH_SHORT
-                ).show()
-                return
-            }
+        val answer = when (callsMode) {
+            1 -> true
+            2 -> false
+            else -> null
+        }
+        val delayMs = appSettings.callsDelay * 1000L
+        if (answer != null && delayMs <= 0) {
+            autoHandle(answer, displayName)
+            return
         }
 
+        val auto = answer?.let {
+            AutoHandle(it, SystemClock.uptimeMillis() + delayMs, delayMs).also { auto ->
+                scheduleAutoHandle(auto, displayName)
+            }
+        }
         if (callOverlayEnabled) {
-            showRingerOverlay(incomingNumber)
+            showRingerOverlay(incomingNumber, auto)
         }
     }
 
+    private fun scheduleAutoHandle(auto: AutoHandle, displayName: String) {
+        cancelAutoHandle()
+        autoHandleAction = Runnable {
+            autoHandleAction = null
+            if (telecomManager.isRinging) autoHandle(auto.answer, displayName)
+        }.also { handler.postAtTime(it, auto.deadline) }
+    }
+
+    private fun cancelAutoHandle() {
+        autoHandleAction?.let { handler.removeCallbacks(it) }
+        autoHandleAction = null
+    }
+
+    private fun autoHandle(answer: Boolean, displayName: String) {
+        if (answer) {
+            pendingInGameAnswer = true
+            telecomManager.acceptRingingCall()
+        } else {
+            telecomManager.endCall()
+        }
+        Toast.makeText(
+            context,
+            context.getString(
+                if (answer) R.string.in_game_calls_received_number
+                else R.string.in_game_calls_rejected_number,
+                displayName
+            ),
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+
     private fun handleOffhookState() {
+        cancelAutoHandle()
         dismissRingerOverlay()
 
         // Only calls answered from the game get routed, not ones the user placed or picked up
@@ -185,6 +222,7 @@ class CallListener @Inject constructor(
     }
 
     private fun handleIdleState() {
+        cancelAutoHandle()
         pendingInGameAnswer = false
         dismissRingerOverlay()
         clearSpeakerOverride()
@@ -221,7 +259,7 @@ class CallListener @Inject constructor(
         }
     }
 
-    private fun showRingerOverlay(incomingNumber: String) {
+    private fun showRingerOverlay(incomingNumber: String, auto: AutoHandle?) {
         if (isOverlayShowing) return
 
         val sidebarX = appSettings.x
@@ -261,20 +299,26 @@ class CallListener @Inject constructor(
                             CallOverlay(
                                 callerName = callerName,
                                 onAccept = {
+                                    cancelAutoHandle()
                                     pendingInGameAnswer = true
                                     telecomManager.acceptRingingCall()
                                     dismissRingerOverlay()
                                 },
                                 onReject = {
+                                    cancelAutoHandle()
                                     telecomManager.endCall()
                                     dismissRingerOverlay()
                                 },
-                                onDismiss = { dismissRingerOverlay() },
+                                onDismiss = {
+                                    cancelAutoHandle()
+                                    dismissRingerOverlay()
+                                },
                                 alignRight = sidebarX < 0,
                                 onDismissAnimation = {
                                     delay(0)
                                 },
                                 callerPhoto = callerPhoto,
+                                auto = auto,
                             )
                         }
                     }
@@ -318,6 +362,8 @@ class CallListener @Inject constructor(
     }
 }
 
+data class AutoHandle(val answer: Boolean, val deadline: Long, val durationMs: Long)
+
 private val HEADSET_TYPES = setOf(
     AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
     AudioDeviceInfo.TYPE_WIRED_HEADSET,
@@ -339,9 +385,26 @@ fun CallOverlay(
     onDismiss: () -> Unit,
     alignRight: Boolean,
     onDismissAnimation: suspend () -> Unit,
-    callerPhoto: ImageBitmap? = null
+    callerPhoto: ImageBitmap? = null,
+    auto: AutoHandle? = null,
 ) {
     var isVisible by remember { mutableStateOf(false) }
+    val autoProgress = remember(auto) {
+        Animatable(auto?.let { remainingMs(it) / it.durationMs.toFloat() } ?: 0f)
+    }
+    LaunchedEffect(auto) {
+        if (auto != null) {
+            autoProgress.animateTo(0f, tween(remainingMs(auto).toInt(), easing = LinearEasing))
+        }
+    }
+    val secondsLeft by remember(auto) {
+        derivedStateOf { auto?.let { ceil(autoProgress.value * it.durationMs / 1000f).toInt() } ?: 0 }
+    }
+    val subtitle = when {
+        auto == null || secondsLeft <= 0 -> stringResource(R.string.in_game_call_incoming)
+        auto.answer -> stringResource(R.string.in_game_call_answering_in, secondsLeft)
+        else -> stringResource(R.string.in_game_call_rejecting_in, secondsLeft)
+    }
     var isDismissing by remember { mutableStateOf(false) }
     var btnPressed by remember { mutableStateOf(false) }
 
@@ -433,7 +496,7 @@ fun CallOverlay(
         horizontalArrangement = Arrangement.Absolute.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (alignRight) CallerNameCard(callerName, visible = isVisible && !isDismissing, fromRight = true)
+        if (alignRight) CallerNameCard(callerName, subtitle, visible = isVisible && !isDismissing, fromRight = true)
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -454,6 +517,7 @@ fun CallOverlay(
                     .scale(buttonScale)
                     .clip(CircleShape)
                     .background(Color(0xFFEF5350))
+                    .countdownRing { if (auto?.answer == false) autoProgress.value else 0f }
             ) {
                 Icon(
                     imageVector = Icons.Filled.Close,
@@ -464,7 +528,9 @@ fun CallOverlay(
             }
 
             Box(
-                modifier = Modifier.size(56.dp),
+                modifier = Modifier
+                    .size(56.dp)
+                    .countdownRing { if (auto?.answer == true) autoProgress.value else 0f },
                 contentAlignment = Alignment.Center
             ) {
                 IconButton(
@@ -532,12 +598,12 @@ fun CallOverlay(
                 )
             }
         }
-        if (!alignRight) CallerNameCard(callerName, visible = isVisible && !isDismissing, fromRight = false)
+        if (!alignRight) CallerNameCard(callerName, subtitle, visible = isVisible && !isDismissing, fromRight = false)
     }
 }
 
 @Composable
-private fun CallerNameCard(callerName: String, visible: Boolean, fromRight: Boolean) {
+private fun CallerNameCard(callerName: String, subtitle: String, visible: Boolean, fromRight: Boolean) {
     AnimatedVisibility(
         visible = visible,
         enter = slideInHorizontally(spring(stiffness = Spring.StiffnessLow)) { if (fromRight) it else -it } +
@@ -560,7 +626,7 @@ private fun CallerNameCard(callerName: String, visible: Boolean, fromRight: Bool
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = stringResource(R.string.in_game_call_incoming),
+                text = subtitle,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -568,3 +634,21 @@ private fun CallerNameCard(callerName: String, visible: Boolean, fromRight: Bool
     }
 }
 
+private fun remainingMs(auto: AutoHandle): Long =
+    (auto.deadline - SystemClock.uptimeMillis()).coerceIn(0L, auto.durationMs)
+
+private fun Modifier.countdownRing(progress: () -> Float): Modifier = drawWithContent {
+    drawContent()
+    val fraction = progress()
+    if (fraction <= 0f) return@drawWithContent
+    val stroke = 3.dp.toPx()
+    drawArc(
+        color = Color.White,
+        startAngle = -90f,
+        sweepAngle = 360f * fraction,
+        useCenter = false,
+        topLeft = Offset(stroke / 2, stroke / 2),
+        size = Size(size.width - stroke, size.height - stroke),
+        style = Stroke(width = stroke, cap = StrokeCap.Round),
+    )
+}

@@ -278,6 +278,8 @@ private fun CallSettings(prefs: SharedPreferences) {
     val ringerMode by prefs.stringState(AppSettings.KEY_RINGER_MODE, "3")
     val callOverlay by prefs.booleanState(AppSettings.KEY_CALL_OVERLAY_ENABLED, true)
     val callsMode by prefs.stringState(AppSettings.KEY_CALLS_MODE, "0")
+    val callsDelay by prefs.observe(AppSettings.KEY_CALLS_DELAY) { getInt(AppSettings.KEY_CALLS_DELAY, 0) }
+    val context = LocalContext.current
 
     PreferenceGroup(title = stringResource(R.string.calls_notifications_title)) {
         item {
@@ -323,6 +325,20 @@ private fun CallSettings(prefs: SharedPreferences) {
                 options = options(R.array.in_game_calls_entries, R.array.in_game_calls_values),
                 value = callsMode,
                 onValueChange = { prefs.edit { putString(AppSettings.KEY_CALLS_MODE, it) } },
+            )
+        }
+        item {
+            SliderPreference(
+                title = stringResource(R.string.in_game_calls_delay_title),
+                icon = R.drawable.materialsymbols_ic_timer_rounded_filled,
+                value = callsDelay,
+                range = 0..10,
+                format = {
+                    if (it == 0) context.getString(R.string.in_game_calls_delay_immediately)
+                    else context.getString(R.string.in_game_calls_delay_entry, it)
+                },
+                onValueChange = { prefs.edit { putInt(AppSettings.KEY_CALLS_DELAY, it) } },
+                enabled = callsMode != "0",
             )
         }
     }
