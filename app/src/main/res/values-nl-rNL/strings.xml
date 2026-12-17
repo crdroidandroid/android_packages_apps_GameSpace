@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Vergrendel gebaar</string>
     <string name="lock_gesture_summary">Zet scherm gebaren uit tijdens het spelen</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Blokkeer volledig scherm event</string>
-    <string name="suppress_fullscreen_intent_summary">Voorkom dat volledig scherm events zoals inkomende oproepen worden weergegeven tijdens in-game</string>
     <!-- Per app settings -->
     <string name="per_app_title">Spel configureren</string>
     <string name="per_app_mode_title">Voorkeursmodus</string>
     <string name="per_app_angle_title">Gebruik ANGLE (experimenteel)</string>
     <string name="per_app_unregister">Verwijder %1$s uit bibliotheek</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Usb-foutopsporing uitschakelen</string>
-    <string name="adb_disabled_summary">Tijdelijke uitschakelen USB ADB foutopsporing tijdens in-game</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Oproepmodus</string>
     <string name="in_game_calls_no_action">Geen actie</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Danmaku meldingsmodus</string>
     <string name="danmaku_notification_mode_summary">Melding weergeven als danmaku aka bullet reacties wanneer het spel actief is</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Transparantieniveau van overlappingsmenu</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Opladen bypass</string>
     <string name="bypass_charge_enabled_summary">Schakel bypass opladen in tijdens het gamen.</string>

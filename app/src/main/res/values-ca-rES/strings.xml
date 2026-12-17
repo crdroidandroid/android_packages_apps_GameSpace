@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Gest de bloqueig</string>
     <string name="lock_gesture_summary">Disable screen gestures while in-game</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Bloqueja els esdeveniments a pantalla completa</string>
-    <string name="suppress_fullscreen_intent_summary">Impedeix els esdeveniments a pantalla completa com trucades entrants</string>
     <!-- Per app settings -->
     <string name="per_app_title">Configura el joc</string>
     <string name="per_app_mode_title">Mode preferit</string>
     <string name="per_app_angle_title">Utilitza l\'ANGLE (experimental)</string>
     <string name="per_app_unregister">Elimina %1$s de la biblioteca</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Desactiva la depuració USB</string>
-    <string name="adb_disabled_summary">Temporary disable USB ADB debugging while in-game</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Mode de trucada</string>
     <string name="in_game_calls_no_action">Sense acció</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Mode de Notificació Danmaku</string>
     <string name="danmaku_notification_mode_summary">Mostra notificació mentre el joc està actiu</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Nivell d\'opacitat del menú flotant</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Bypass charging</string>
     <string name="bypass_charge_enabled_summary">Enable bypass charging while playing games</string>

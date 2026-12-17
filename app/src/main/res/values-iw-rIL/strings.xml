@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">נעל מחוות</string>
     <string name="lock_gesture_summary">Disable screen gestures while in-game</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">חסום התראות קופצות במסך מלא</string>
-    <string name="suppress_fullscreen_intent_summary">חסום התראות קופצות במסך מלא כולל שיחות טלפון</string>
     <!-- Per app settings -->
     <string name="per_app_title">הגדרות משחק</string>
     <string name="per_app_mode_title">מצב מועדף</string>
     <string name="per_app_angle_title">Use ANGLE (experimental)</string>
     <string name="per_app_unregister">הסר את %1$s מהספריה</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">למנוע איתור באגים</string>
-    <string name="adb_disabled_summary">Temporary disable USB ADB debugging while in-game</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">מצב שיחות</string>
     <string name="in_game_calls_no_action">ללא פעולה</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">מצב התראה Danmaku</string>
     <string name="danmaku_notification_mode_summary">Show notification as danmaku aka bullet comments while game is active</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Overlay menu opacity level</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Bypass charging</string>
     <string name="bypass_charge_enabled_summary">Enable bypass charging while playing games</string>

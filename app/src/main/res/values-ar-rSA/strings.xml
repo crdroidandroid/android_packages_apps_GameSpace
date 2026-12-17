@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">قفل الايماءات</string>
     <string name="lock_gesture_summary">تعطيل إيماءات الشاشة أثناء اللعب</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">منع أحداث الشاشة الكاملة</string>
-    <string name="suppress_fullscreen_intent_summary">منع أحداث ملء الشاشة مثل المكالمات الواردة من الظهور أثناء اللعب</string>
     <!-- Per app settings -->
     <string name="per_app_title">ضبط اللعبة</string>
     <string name="per_app_mode_title">الوضع المفضل</string>
     <string name="per_app_angle_title">استخدام واجهة المستخدم الجديدة (التجريبية)</string>
     <string name="per_app_unregister">إزالة %1$s من المكتبة</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">تعطيل تصحيح أخطاء USB</string>
-    <string name="adb_disabled_summary">تعطيل مؤقت لوضع تصحيح أخطاء USB أثناء اللعب</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">وضع المكالمة</string>
     <string name="in_game_calls_no_action">بلا إجراء</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">وضع إشعار Danmaku</string>
     <string name="danmaku_notification_mode_summary">إظهار تنبيه Danmaku كما هو معروف باِسم تعليقات سريعة عندما تكون اللعبة نشطة</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">مستوى شفافية القائمة العائمة</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">تجاوز الشحن</string>
     <string name="bypass_charge_enabled_summary">تفعيل تجاوز الشحن أثناء لعب الألعاب</string>

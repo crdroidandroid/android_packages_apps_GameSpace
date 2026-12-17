@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">قفل کردن ژست</string>
     <string name="lock_gesture_summary">غیرفعال کردن ژست‌های حرکتی صفحه هنگام بازی</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">مسدود کردن رویداد تمام صفحه</string>
-    <string name="suppress_fullscreen_intent_summary">از نمایش رویدادهای تمام صفحه مانند تماس های دریافتی جلوگیری کنید</string>
     <!-- Per app settings -->
     <string name="per_app_title">پیکربندی بازی</string>
     <string name="per_app_mode_title">حالت ترجیحی</string>
     <string name="per_app_angle_title">درایور گرافیک</string>
     <string name="per_app_unregister">%1$s را از مجموعه حذف کنید</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">غیرفعال کردن اشکال زدایی USB</string>
-    <string name="adb_disabled_summary">اشکال‌زدایی USB ADB را هنگام بازی موقتاً غیرفعال کنید</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">حالت تماس</string>
     <string name="in_game_calls_no_action">هیچ کاری انجام نده</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">اعلان‌های شناور متحرک</string>
     <string name="danmaku_notification_mode_summary">در حالی که بازی فعال است، اعلان را به حالت اعلان گلوله جهنمی نشان دهید</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">سطح شفافیت منوی همپوشانی</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">شارژ مستقیم</string>
     <string name="bypass_charge_enabled_summary">فعال‌سازی شارژ مستقیم هنگام بازی کردن</string>

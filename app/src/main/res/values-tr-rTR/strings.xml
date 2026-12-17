@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Hareketi kilitle</string>
     <string name="lock_gesture_summary">Oyun içindeyken ekran hareketlerini devre dışı bırak</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Tam ekran etkinliğini engelle</string>
-    <string name="suppress_fullscreen_intent_summary">Oyun içindeyken gelen aramalar gibi tam ekran etkinliklerinin görünmesini engelleyin</string>
     <!-- Per app settings -->
     <string name="per_app_title">Oyunu yapılandır</string>
     <string name="per_app_mode_title">Tercih edilen mod</string>
     <string name="per_app_angle_title">ANGLE kullan (deneysel)</string>
     <string name="per_app_unregister">%1$s arşivden kaldır</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">USB hata ayıklamasını devre dışı bırak</string>
-    <string name="adb_disabled_summary">Oyun sırasında USB ADB hata ayıklamasını geçici olarak devre dışı bırakın</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Çağrı modu</string>
     <string name="in_game_calls_no_action">Eylem yok</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Danmaku Bildirim modu</string>
     <string name="danmaku_notification_mode_summary">Oyun aktifken danmaku bullet yorumları olarak bildirim göster</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Arayüz menüsü şeffaflığı</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Baypas şarj</string>
     <string name="bypass_charge_enabled_summary">Oyun oynarken baypas şarjı etkinleştir</string>

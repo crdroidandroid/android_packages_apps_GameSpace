@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Bloquear gestos</string>
     <string name="lock_gesture_summary">Desativar gestos na tela durante o jogo</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Bloquear eventos em tela cheia</string>
-    <string name="suppress_fullscreen_intent_summary">Impedir que eventos em tela cheia apareçam durante o jogo</string>
     <!-- Per app settings -->
     <string name="per_app_title">Configurar jogo</string>
     <string name="per_app_mode_title">Modo preferencial</string>
     <string name="per_app_angle_title">Usar ANGLE (experimental)</string>
     <string name="per_app_unregister">Remover %1$s da biblioteca</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Desativar depuração USB</string>
-    <string name="adb_disabled_summary">Desativar temporariamente a depuração USB durante o jogo</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Modo de chamada</string>
     <string name="in_game_calls_no_action">Nenhuma ação</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Modo de notificação Danmaku</string>
     <string name="danmaku_notification_mode_summary">Mostrar notificações como balões de comentários durante o jogo</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Nível de opacidade do menu de opções</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Carregamento Bypass</string>
     <string name="bypass_charge_enabled_summary">Habilite o carregamento por bypass durante os jogos</string>

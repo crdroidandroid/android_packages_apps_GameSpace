@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Gest blokady</string>
     <string name="lock_gesture_summary">Wyłączaj gesty ekranu w grze</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Zablokuj wydarzenie na pełnym ekranie</string>
-    <string name="suppress_fullscreen_intent_summary">Zapobiegaj pojawianiu się wydarzeń na pełnym ekranie, takich jak połączenia przychodzące podczas grania</string>
     <!-- Per app settings -->
     <string name="per_app_title">Skonfiguruj grę</string>
     <string name="per_app_mode_title">Preferowany tryb</string>
     <string name="per_app_angle_title">Sterownik grafiki</string>
     <string name="per_app_unregister">Usuń %1$s z biblioteki</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Wyłącz debugowanie USB</string>
-    <string name="adb_disabled_summary">Tymczasowe wyłączenie debugowania USB ADB podczas gry</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Tryb połączeń</string>
     <string name="in_game_calls_no_action">Brak akcji</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Tryb powiadomień Danmaku</string>
     <string name="danmaku_notification_mode_summary">Wyświetlaj powiadomienie jako Danmaku w postaci wypunktowanych komentarzy, gdy gra jest aktywna</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Poziom przezroczystości nakładki menu</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Pomijaj ładowanie</string>
     <string name="bypass_charge_enabled_summary">Włącz pomijanie ładowania podczas grania w gry</string>

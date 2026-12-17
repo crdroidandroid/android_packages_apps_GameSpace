@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Kunci gestur</string>
     <string name="lock_gesture_summary">Nonaktifkan gestur layar saat bermain game</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Blokir acara layar penuh</string>
-    <string name="suppress_fullscreen_intent_summary">Cegah acara layar penuh seperti panggilan masuk muncul saat dalam game</string>
     <!-- Per app settings -->
     <string name="per_app_title">Konfigurasi game</string>
     <string name="per_app_mode_title">Mode pilihan</string>
     <string name="per_app_angle_title">Gunakan ANGLE (eksperimental)</string>
     <string name="per_app_unregister">Hapus %1$s dari pustaka</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Nonaktifkan USB debugging</string>
-    <string name="adb_disabled_summary">Nonaktifkan sementara proses debug USB ADB saat di dalam game</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Mode panggilan</string>
     <string name="in_game_calls_no_action">Tidak ada tindakan</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Mode Pemberitahuan Danmaku</string>
     <string name="danmaku_notification_mode_summary">Tampilkan notifikasi sebagai danmaku alias komentar bullet saat permainan aktif</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Tingkat opasitas hamparan menu</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Pengisian Bypass</string>
     <string name="bypass_charge_enabled_summary">Aktifkan pengisian daya bypass saat bermain game</string>

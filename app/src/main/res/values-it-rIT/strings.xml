@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Blocca gesto</string>
     <string name="lock_gesture_summary">Disable screen gestures while in-game</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Blocca evento a schermo intero</string>
-    <string name="suppress_fullscreen_intent_summary">Evitare che vengano visualizzati eventi a schermo intero come le chiamate in arrivo durante il gioco</string>
     <!-- Per app settings -->
     <string name="per_app_title">Configura gioco</string>
     <string name="per_app_mode_title">Modalità preferita</string>
     <string name="per_app_angle_title">Usa nuova interfaccia (sperimentale)</string>
     <string name="per_app_unregister">Rimuovi %1$s dalla libreria</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Disabilita debug USB</string>
-    <string name="adb_disabled_summary">Disabilita temporaneamente il debug ADB USB durante il gioco</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Modalità chiamata</string>
     <string name="in_game_calls_no_action">Nessuna azione</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Modalità notifica Danmaku</string>
     <string name="danmaku_notification_mode_summary">Mostra la notifica come Danmaku, ovvero i commenti sui proiettili, mentre il gioco è attivo</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Livello di opacità menù sovrapposizione</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Bypass charging</string>
     <string name="bypass_charge_enabled_summary">Enable bypass charging while playing games</string>

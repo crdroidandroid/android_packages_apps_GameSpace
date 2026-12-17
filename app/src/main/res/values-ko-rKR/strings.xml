@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">제스처 잠금</string>
     <string name="lock_gesture_summary">게임 중 화면 제스처 비활성화</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">전체 화면 이벤트 방지</string>
-    <string name="suppress_fullscreen_intent_summary">걸려오는 전화 등 전체 화면 이벤트가 열리는 것을 방지합니다.</string>
     <!-- Per app settings -->
     <string name="per_app_title">게임 구성 설정</string>
     <string name="per_app_mode_title">선호 모드</string>
     <string name="per_app_angle_title">ANGLE 사용(실험적)</string>
     <string name="per_app_unregister">라이브러리에서 %1$s 제거</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">USB 디버깅 사용 안함</string>
-    <string name="adb_disabled_summary">게임 중 USB ADB 디버깅 일시 비활성화</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">전화 모드</string>
     <string name="in_game_calls_no_action">작업 없음</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">탄막 알림 모드</string>
     <string name="danmaku_notification_mode_summary">게임 중일 때 알림을 탄막처럼 작게 표시</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">오버레이 메뉴 불투명도</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">바이패스 충전</string>
     <string name="bypass_charge_enabled_summary">게임 플레이 중 바이패스 충전 활성화</string>

@@ -38,8 +38,6 @@
     <string name="lock_gesture_summary">Disable screen gestures while in-game</string>
 
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Block fullscreen event</string>
-    <string name="suppress_fullscreen_intent_summary">Prevent fullscreen events like incoming calls from appearing while in-game</string>
 
     <!-- Per app settings -->
     <string name="per_app_title">Configure Game</string>
@@ -50,8 +48,6 @@
     <string name="per_app_angle_native">Native</string>
 
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Disable USB debugging</string>
-    <string name="adb_disabled_summary">Temporary disable USB ADB debugging while in-game</string>
 
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">In-game call</string>
@@ -73,7 +69,6 @@
     <string name="danmaku_notification_mode_summary">Show notification as danmaku aka bullet comments while game is active</string>
 
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Overlay menu opacity level</string>
 
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Bypass charging</string>

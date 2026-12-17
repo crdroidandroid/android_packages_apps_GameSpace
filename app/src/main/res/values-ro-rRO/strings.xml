@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Blochează gesturile</string>
     <string name="lock_gesture_summary">Dezactivează gesturile ecranului în timpul jocului</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Blocare eveniment pe tot ecranul</string>
-    <string name="suppress_fullscreen_intent_summary">Împiedică apariția evenimentelor pe tot ecranul, cum ar fi apelurile primite în timpul jocului</string>
     <!-- Per app settings -->
     <string name="per_app_title">Configurare joc</string>
     <string name="per_app_mode_title">Mod preferat</string>
     <string name="per_app_angle_title">Utilizează ANGLE (experimental)</string>
     <string name="per_app_unregister">Elimină %1$s din bibliotecă</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Dezactivează depanarea USB</string>
-    <string name="adb_disabled_summary">Dezactivați temporar depanarea USB ADB în timpul jocului</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Mod apel</string>
     <string name="in_game_calls_no_action">Nicio acțiune</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Mod notificări Danmaku</string>
     <string name="danmaku_notification_mode_summary">Arată notificarea ca și comentariile de tip glonț aka glonț cât timp jocul este activ</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Opacitate pentru meniul suprapus</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Ignoră încărcarea</string>
     <string name="bypass_charge_enabled_summary">Activare încărcare bypass în timpul jocului</string>

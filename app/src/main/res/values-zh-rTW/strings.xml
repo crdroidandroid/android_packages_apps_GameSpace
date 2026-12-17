@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">鎖定手勢</string>
     <string name="lock_gesture_summary">遊戲時停用螢幕手勢</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">封鎖全螢幕活動</string>
-    <string name="suppress_fullscreen_intent_summary">防止如電話等的應用程式彈出全螢幕畫面</string>
     <!-- Per app settings -->
     <string name="per_app_title">遊戲選項</string>
     <string name="per_app_mode_title">偏好模式</string>
     <string name="per_app_angle_title">使用 ANGLE （實驗性功能）</string>
     <string name="per_app_unregister">從遊戲庫中移除 %1$s</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">停用 USB 偵錯</string>
-    <string name="adb_disabled_summary">在遊戲中暫時停用 USB ADB 偵錯</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">通話模式</string>
     <string name="in_game_calls_no_action">不採取動作</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">彈幕通知模式</string>
     <string name="danmaku_notification_mode_summary">遊戲中以彈幕形式顯示通知。</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">不透明度</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">旁路充電</string>
     <string name="bypass_charge_enabled_summary">遊戲時啟用旁路充電</string>

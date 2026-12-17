@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Gesten deaktivieren</string>
     <string name="lock_gesture_summary">Gesten während des Spiels deaktivieren</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Vollbild-Ereignis blockieren</string>
-    <string name="suppress_fullscreen_intent_summary">Vollbild-Ereignisse wie eingehende Anrufe während des Spiels verhindern</string>
     <!-- Per app settings -->
     <string name="per_app_title">Spiel konfigurieren</string>
     <string name="per_app_mode_title">Bevorzugter Modus</string>
     <string name="per_app_angle_title">ANGLE benutzen (experimentell)</string>
     <string name="per_app_unregister">%1$s aus der Bibliothek entfernen</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">USB-Debugging deaktivieren</string>
-    <string name="adb_disabled_summary">USB-ADB-Debugging vorübergehend während des Spiels deaktivieren</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Anruf-Modus</string>
     <string name="in_game_calls_no_action">Keine Aktion</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Benachrichtigungsmodus „Danmaku“</string>
     <string name="danmaku_notification_mode_summary">Bei aktivem Spiel Benachrichtigungen als „Bullet-Kommentare“ aka „Danmaku“ anzeigen</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Transparenz des Overlay-Menüs</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Direktstromversorgung</string>
     <string name="bypass_charge_enabled_summary">Direktstromversorgung bei der Verwendung von Spielen aktivieren</string>

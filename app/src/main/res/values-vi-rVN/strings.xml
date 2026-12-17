@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Khóa cử chỉ</string>
     <string name="lock_gesture_summary">Tắt cử chỉ màn hình khi đang trong trò chơi </string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Chặn sự kiện toàn màn hình</string>
-    <string name="suppress_fullscreen_intent_summary">Ngăn các sự kiện toàn màn hình như cuộc gọi đến xuất hiện khi ở trong trò chơi</string>
     <!-- Per app settings -->
     <string name="per_app_title">Định cấu hình trò chơi</string>
     <string name="per_app_mode_title">Chế độ ưu tiên</string>
     <string name="per_app_angle_title">Sử dụng ANGLE (thử nghiệm)</string>
     <string name="per_app_unregister">Xóa %1$s khỏi thư viện</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Tắt gỡ lỗi USB</string>
-    <string name="adb_disabled_summary">Tạm thời vô hiệu hóa gỡ lỗi USB ADB khi ở trong trò chơi</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Chế độ cuộc gọi</string>
     <string name="in_game_calls_no_action">Không làm gì</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Chế độ thông báo hiện đại</string>
     <string name="danmaku_notification_mode_summary">Hiển thị thông báo hiện đại hay còn gọi là nhận xét về dấu đầu dòng khi trò chơi đang hoạt động</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Độ mờ bảng điều khiển nổi</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Bỏ qua sạc</string>
     <string name="bypass_charge_enabled_summary">Bật chế độ ngắt sạc khi đang chơi</string>

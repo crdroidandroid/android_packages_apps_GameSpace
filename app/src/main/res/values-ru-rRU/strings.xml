@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Блокировать жесты</string>
     <string name="lock_gesture_summary">Отключить экранные жесты во время игры</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Блокировать полноэкранные события</string>
-    <string name="suppress_fullscreen_intent_summary">Предотвращать появление полноэкранных уведомлений, таких как входящие вызовы, во время игры</string>
     <!-- Per app settings -->
     <string name="per_app_title">Настроить игру</string>
     <string name="per_app_mode_title">Предпочтительный режим</string>
     <string name="per_app_angle_title">Графический драйвер</string>
     <string name="per_app_unregister">Удалить %1$s из библиотеки</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Отключить отладку по USB</string>
-    <string name="adb_disabled_summary">Временно отключить отладку USB ADB во время игры</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Внутриигровые звонки</string>
     <string name="in_game_calls_no_action">Без действия</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Режим бегущих уведомлений Danmaku</string>
     <string name="danmaku_notification_mode_summary">Показывать уведомление в виде прозрачных комментариев, пока игра активна</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Уровень прозрачности панели</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Обходная зарядка</string>
     <string name="bypass_charge_enabled_summary">Включить обходную зарядку во время игры</string>

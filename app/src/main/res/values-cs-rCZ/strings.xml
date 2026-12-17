@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Zakázat gesta</string>
     <string name="lock_gesture_summary">Disable screen gestures while in-game</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Blokovat událost na celou obrazovku</string>
-    <string name="suppress_fullscreen_intent_summary">Zabránit zobrazení příchozích hovorů v režimu celé obrazovky během hry</string>
     <!-- Per app settings -->
     <string name="per_app_title">Konfigurace hry</string>
     <string name="per_app_mode_title">Preferovaný režim</string>
     <string name="per_app_angle_title">Použít ANGLE (experimentální)</string>
     <string name="per_app_unregister">Odebrat %1$s z knihovny</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Zakázat ladění USB</string>
-    <string name="adb_disabled_summary">Dočasné vypnutí ladění USB ADB během hry</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Režim volání</string>
     <string name="in_game_calls_no_action">Žádná akce</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Režim upozornění Danmaku</string>
     <string name="danmaku_notification_mode_summary">Zobrazit oznámení jako odrážku pro danmaku akci, pokud je hra aktivní</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Úroveň průhlednosti překrytí menu</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Bypass charging</string>
     <string name="bypass_charge_enabled_summary">Enable bypass charging while playing games</string>

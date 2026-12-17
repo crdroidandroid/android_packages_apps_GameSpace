@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">ジェスチャーをロック</string>
     <string name="lock_gesture_summary">ゲーム中の画面ジェスチャーを無効にする</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">全画面表示イベントをブロック</string>
-    <string name="suppress_fullscreen_intent_summary">ゲーム中は着信通話のような全画面イベントが表示されないようにする</string>
     <!-- Per app settings -->
     <string name="per_app_title">ゲーム設定</string>
     <string name="per_app_mode_title">優先モード</string>
     <string name="per_app_angle_title">ANGLE を使用 (実験的)</string>
     <string name="per_app_unregister">%1$s をライブラリから削除</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">USB デバッグを無効化</string>
-    <string name="adb_disabled_summary">ゲーム中に USB ADB デバッグを一時的に無効化</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">着信モード</string>
     <string name="in_game_calls_no_action">なし</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">弾幕通知モード</string>
     <string name="danmaku_notification_mode_summary">ゲーム中に弾幕コメントとして通知を表示する</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">オーバーレイメニューの不透明度</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">バイパス充電</string>
     <string name="bypass_charge_enabled_summary">ゲーム中にバイパス充電を有効にする</string>

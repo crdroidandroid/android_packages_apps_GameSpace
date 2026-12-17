@@ -29,16 +29,12 @@
     <string name="lock_gesture_title">Жест блокування</string>
     <string name="lock_gesture_summary">Вимкнути жести в грі</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Блокувати повноекранні сповіщення</string>
-    <string name="suppress_fullscreen_intent_summary">Запобігає появі повноекранних сповіщень, таких як вхідні дзвінки, під час гри</string>
     <!-- Per app settings -->
     <string name="per_app_title">Налаштувати гру</string>
     <string name="per_app_mode_title">Переважний режим</string>
     <string name="per_app_angle_title">Використовувати ANGLE (експериментально)</string>
     <string name="per_app_unregister">Видалити %1$s з бібліотеки</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Вимкнути налагодження USB</string>
-    <string name="adb_disabled_summary">Тимчасово вимкнути налагодження USB USB під час гри</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Режим виклику</string>
     <string name="in_game_calls_no_action">Немає дій</string>
@@ -50,7 +46,6 @@
     <string name="danmaku_notification_mode_title">Режим сповіщень Danmaku</string>
     <string name="danmaku_notification_mode_summary">Показувати сповіщення як Danmaku aka bullet коментарями під час гри активними</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Рівень непрозорості меню ігрового режиму</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Пряме живлення телефону</string>
     <string name="bypass_charge_enabled_summary">Увімкнути обхід зарядки під час гри</string>
