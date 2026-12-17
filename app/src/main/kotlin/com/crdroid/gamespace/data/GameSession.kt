@@ -75,6 +75,10 @@ class GameSession @Inject constructor(
             saved.pulseBassHaptics = systemSettings.pulseBassHaptics
             systemSettings.pulseBassHaptics = 0
         }
+        if (appSettings.noDoubleTapToSleep) {
+            saved.doubleTapToSleep = systemSettings.doubleTapToSleep
+            systemSettings.doubleTapToSleep = false
+        }
         if (appSettings.highTouchPollingRate) {
             saved.highTouchPollingRate = systemSettings.highTouchPollingRate
             systemSettings.highTouchPollingRate = true
@@ -104,6 +108,7 @@ class GameSession @Inject constructor(
         orig.headsup?.let { systemSettings.headsup = it }
         orig.ringerMode?.let { audioManager.ringerModeInternal = it }
         orig.pulseBassHaptics?.let { systemSettings.pulseBassHaptics = it }
+        orig.doubleTapToSleep?.let { systemSettings.doubleTapToSleep = it }
         orig.highTouchPollingRate?.let { systemSettings.highTouchPollingRate = it }
         orig.fastChargeMode?.let { systemSettings.fastChargeMode = it }
         orig.autoOutdoorMode?.let { systemSettings.autoOutdoorMode = it }

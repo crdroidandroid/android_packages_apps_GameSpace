@@ -174,6 +174,19 @@ class SystemSettings @Inject constructor(
             )
         }
 
+    var doubleTapToSleep
+        get() =
+            LineageSettings.System.getIntForUser(
+                resolver, LineageSettings.System.DOUBLE_TAP_SLEEP_GESTURE, 1,
+                UserHandle.USER_CURRENT
+            ) == 1
+        set(value) {
+            LineageSettings.System.putIntForUser(
+                resolver, LineageSettings.System.DOUBLE_TAP_SLEEP_GESTURE,
+                value.toInt(), UserHandle.USER_CURRENT
+            )
+        }
+
     var pulseBassHaptics
         get() =
             Settings.Secure.getIntForUser(

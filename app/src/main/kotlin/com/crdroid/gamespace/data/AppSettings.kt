@@ -174,6 +174,10 @@ class AppSettings @Inject constructor(private val context: Context) {
         get() = db.getBoolean(KEY_HIGH_TOUCH_POLLING_RATE, false)
         set(it) = db.edit().putBoolean(KEY_HIGH_TOUCH_POLLING_RATE, it).apply()
 
+    var noDoubleTapToSleep
+        get() = db.getBoolean(KEY_DOUBLE_TAP_SLEEP_DISABLE, true)
+        set(it) = db.edit().putBoolean(KEY_DOUBLE_TAP_SLEEP_DISABLE, it).apply()
+
     var noPulseBassHaptics
         get() = db.getBoolean(KEY_PULSE_BASS_DISABLE, true)
         set(it) = db.edit().putBoolean(KEY_PULSE_BASS_DISABLE, it).apply()
@@ -218,6 +222,7 @@ class AppSettings @Inject constructor(private val context: Context) {
         const val KEY_ICON_IDLE_ALPHA = "gamespace_icon_idle_alpha"
         const val KEY_AUTO_DND = "gamespace_auto_dnd"
         const val KEY_PULSE_BASS_DISABLE = "gamespace_pulse_bass_haptics_disabled"
+        const val KEY_DOUBLE_TAP_SLEEP_DISABLE = "gamespace_double_tap_sleep_disabled"
         const val KEY_HIGH_TOUCH_POLLING_RATE = "gamespace_high_touch_polling_rate"
         const val KEY_FAST_CHARGE_ENABLED = "gamespace_fast_charge_enabled"
         const val KEY_AUTO_OUTDOOR_MODE_DISABLE = "gamespace_auto_outdoor_mode_disabled"

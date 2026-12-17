@@ -26,6 +26,7 @@ data class SessionState(
     var headsup: Boolean? = null,
     var ringerMode: Int? = null,
     var pulseBassHaptics: Int? = null,
+    var doubleTapToSleep: Boolean? = null,
     var highTouchPollingRate: Boolean? = null,
     var fastChargeMode: Int? = null,
     var autoOutdoorMode: Boolean? = null,
