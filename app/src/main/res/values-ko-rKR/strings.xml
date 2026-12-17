@@ -9,6 +9,8 @@
     <string name="settings_title">게임 스페이스</string>
     <string name="app_selector_label">게임 선택</string>
     <string name="in_game_preferences_title">인게임 옵션</string>
+    <string name="calls_notifications_title">Calls &amp; notifications</string>
+    <string name="gestures_overlay_title">Gestures &amp; overlay</string>
     <string name="game_list_title">라이브러리</string>
     <string name="app_search_title">검색</string>
     <string name="add_game">게임 추가</string>
@@ -36,6 +38,8 @@
     <string name="per_app_mode_title">선호 모드</string>
     <string name="per_app_angle_title">ANGLE 사용(실험적)</string>
     <string name="per_app_unregister">라이브러리에서 %1$s 제거</string>
+    <string name="per_app_angle_default">Default</string>
+    <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
     <string name="adb_disabled_title">USB 디버깅 사용 안함</string>
     <string name="adb_disabled_summary">게임 중 USB ADB 디버깅 일시 비활성화</string>
@@ -45,6 +49,8 @@
     <string name="in_game_calls_auto_answer">자동으로 받기</string>
     <string name="in_game_calls_auto_reject">자동으로 거부</string>
     <string name="in_game_calls_received_number">%1$s 번호에서 오는 전화 받기</string>
+    <string name="in_game_call_incoming">Incoming call</string>
+    <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">%1$s 번호에서 오는 전화 거부</string>
     <!-- Danmaku Notification Mode -->
     <string name="danmaku_notification_mode_title">탄막 알림 모드</string>
@@ -75,8 +81,25 @@
     <!-- Game Panel -->
     <string name="save">저장</string>
     <string name="panel_options">패널 옵션</string>
+    <string name="game_profiles">프로필</string>
     <string name="brightness_slider">밝기 조절 슬라이더</string>
     <string name="fps_graph">FPS 그래프</string>
+    <string name="fps_idle">Idle</string>
+    <string name="fps_stability">Stability %1$d%%</string>
+    <string name="latency_ms">%1$d ms</string>
+    <string name="music_controls">Music Controls</string>
+    <string name="music_nothing_playing">Nothing playing</string>
+    <string name="music_tap_to_play">Tap play to resume</string>
+    <string name="crosshair">Crosshair</string>
+    <string name="crosshair_style">Style</string>
+    <string name="crosshair_color">Color</string>
+    <string name="crosshair_size">Size</string>
+    <string name="crosshair_opacity">Opacity</string>
+    <string name="crosshair_offset_x">Horizontal offset</string>
+    <string name="crosshair_offset_y">Vertical offset</string>
+    <string name="crosshair_reset_position">Reset position</string>
+    <string name="crosshair_value_dp">%1$d dp</string>
+    <string name="crosshair_value_percent">%1$d%%</string>
     <string name="selected_tiles">선택된 타일</string>
     <string name="available_tiles">사용 가능한 타일</string>
     <string name="drag_tiles_here">타일을 여기에 드래그하세요</string>
@@ -88,6 +111,7 @@
     <string name="tile_wifi">와이파이</string>
     <string name="tile_dnd">방해 금지 모드</string>
     <string name="tile_fps_info">FPS 정보</string>
+    <string name="tile_crosshair">Crosshair</string>
     <string name="tile_auto_rotate">자동회전</string>
     <string name="tile_boost_memory">메모리 부스트</string>
     <string name="tile_settings">설정</string>
@@ -136,6 +160,10 @@
     <string name="cd_reject">거절</string>
     <string name="cd_accept">승인</string>
     <string name="cd_caller_photo">발신자 사진</string>
+    <string name="cd_previous_track">Previous track</string>
+    <string name="cd_next_track">Next track</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
     <string name="cd_dismiss">무시</string>
     <string name="cd_edit_tiles">타일 편집</string>
     <string name="cd_collapse">접기</string>
@@ -145,6 +173,35 @@
     <string name="game_memory_management_title">스마트 메모리 관리</string>
     <string name="game_memory_management_summary">게임 실행 시 백그라운드 앱을 자동으로 종료합니다</string>
     <string name="game_cache_management_title">캐시 관리</string>
+    <string name="game_cache_management_summary_low_storage">Clear large game caches on launch when storage is low</string>
+    <string name="auto_outdoor_mode_disabled_title">Disable automatic outdoor mode</string>
+    <string name="auto_outdoor_mode_disabled_summary">Don\'t boost brightness and saturation in bright sunlight while gaming</string>
+    <string name="fast_charge_enabled_title">Fast charge while gaming</string>
+    <string name="fast_charge_enabled_summary">Keep fast charging on while playing with the charger plugged in</string>
+    <string name="fast_charge_enabled_warning_title">Enable fast charge while gaming?</string>
+    <string name="fast_charge_enabled_warning_message">Fast charging while gaming makes the battery hotter and wears it faster. Turning it off during games reduces this.</string>
+    <string name="fast_charge_enabled_warning_confirm">Enable anyway</string>
+    <string name="high_touch_polling_rate_title">High touch polling rate</string>
+    <string name="high_touch_polling_rate_summary">Use high touch polling rate while gaming</string>
+    <string name="session_summary_setting_title">Session summary</string>
+    <string name="session_summary_setting_summary">Show play time, FPS, battery and temperature after each game</string>
+    <string name="session_summary_channel">Session summary</string>
+    <string name="session_summary_title">%1$s session</string>
+    <string name="session_summary_played">Played %1$s</string>
+    <string name="session_summary_fps">Avg %1$d FPS (min %2$d, max %3$d)</string>
+    <string name="session_summary_stability">Frame stability: %1$d%%</string>
+    <string name="session_summary_battery">Battery used: %1$d%%</string>
+    <string name="session_summary_temperature">Peak temperature: %1$d°C</string>
+    <string name="heat_warning_title">Heat warning</string>
+    <string name="heat_warning_summary">Warn when the device gets hot while gaming</string>
+    <string name="heat_warning_temp_title">Warning temperature</string>
+    <string name="heat_warning_temp_entry">%1$d°C</string>
+    <string name="heat_battery_mode_title">Switch to Battery mode when hot</string>
+    <string name="heat_battery_mode_summary">Only for the current session</string>
+    <string name="heat_warning_toast">Device is getting hot (%1$d°C)</string>
+    <string name="heat_warning_battery_mode">Device is getting hot (%1$d°C). Switched to Battery mode</string>
+    <string name="game_memory_freed">Freed %1$s of memory</string>
+    <string name="game_memory_optimal">System in optimal condition</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">게임 자동 감지</string>
     <string name="auto_game_detect_summary">개발자가 게임으로 분류한 앱을 자동으로 추가</string>
