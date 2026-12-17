@@ -45,6 +45,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -233,8 +234,8 @@ fun GamePanelCard(
             .width(PanelWidth)
             .heightIn(max = resolvedMaxHeight),
         shape = PanelShape,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shadowElevation = 6.dp,
+        color = LocalOverlayColors.current.panel,
+        border = BorderStroke(1.dp, LocalOverlayColors.current.edge),
     ) {
         AnimatedContent(
             targetState = editing,
@@ -428,7 +429,7 @@ private fun StatusChip(icon: Painter, text: String, highlighted: Boolean = false
         color = when {
             alert -> colors.errorContainer
             highlighted -> colors.secondaryContainer
-            else -> colors.surfaceContainerHighest
+            else -> LocalOverlayColors.current.surfaceEffect1
         },
         contentColor = when {
             alert -> colors.onErrorContainer
@@ -549,7 +550,7 @@ fun TileButton(tile: TileAction, modifier: Modifier = Modifier) {
     val isPressed by interactionSource.collectIsPressedAsState()
 
     val background by animateColorAsState(
-        if (isEnabled) colors.primary else colors.surfaceContainerHighest,
+        if (isEnabled) colors.primary else LocalOverlayColors.current.surfaceEffect1,
         label = "tile_color",
     )
     val content by animateColorAsState(
@@ -603,7 +604,7 @@ fun TileButton(tile: TileAction, modifier: Modifier = Modifier) {
         Text(
             text = tile.label,
             style = MaterialTheme.typography.labelSmall,
-            color = colors.onSurfaceVariant,
+            color = colors.onSurface.copy(alpha = 0.9f),
             textAlign = TextAlign.Center,
             maxLines = 1,
             modifier = Modifier
@@ -659,7 +660,7 @@ fun BrightnessSlider(interactor: BrightnessInteractor) {
     val sliderColors = SliderDefaults.colors(
         thumbColor = colors.primary,
         activeTrackColor = colors.primary,
-        inactiveTrackColor = colors.surfaceContainerHighest,
+        inactiveTrackColor = LocalOverlayColors.current.surfaceEffect1,
         activeTickColor = colors.onPrimary,
         inactiveTickColor = colors.onSurface,
     )
@@ -755,7 +756,7 @@ fun BrightnessSlider(interactor: BrightnessInteractor) {
 private fun AutoBrightnessButton(auto: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val background by animateColorAsState(
-        if (auto) colors.primary else colors.surfaceContainerHighest,
+        if (auto) colors.primary else LocalOverlayColors.current.surfaceEffect1,
         label = "auto_brightness_color",
     )
     val corner by animateDpAsState(
@@ -813,7 +814,7 @@ fun FpsGraph(
         modifier = modifier
             .fillMaxWidth()
             .clip(SectionShape)
-            .background(colors.surfaceContainerHighest)
+            .background(LocalOverlayColors.current.surfaceEffect1)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -906,7 +907,7 @@ fun MusicControlsCard(controller: MusicController, modifier: Modifier = Modifier
         modifier = modifier
             .fillMaxWidth()
             .clip(SectionShape)
-            .background(colors.surfaceContainerHighest)
+            .background(LocalOverlayColors.current.surfaceEffect1)
             .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -1008,7 +1009,7 @@ fun CrosshairCard(appSettings: AppSettings, modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .clip(SectionShape)
-            .background(colors.surfaceContainerHighest)
+            .background(LocalOverlayColors.current.surfaceEffect1)
             .animateContentSize(),
     ) {
         Row(
@@ -1054,7 +1055,7 @@ fun CrosshairCard(appSettings: AppSettings, modifier: Modifier = Modifier) {
                                 .weight(1f)
                                 .height(48.dp)
                                 .clip(RoundedCornerShape(if (selected) 24.dp else 12.dp))
-                                .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
+                                .background(if (selected) colors.primaryContainer else LocalOverlayColors.current.surfaceEffect2)
                                 .clickable {
                                     style = index
                                     appSettings.crosshairStyle = index
@@ -1200,7 +1201,7 @@ fun GameModeSelector(
         GameMode.entries.forEach { mode ->
             val isSelected = mode == selectedMode
             val background by animateColorAsState(
-                if (isSelected) colors.secondaryContainer else colors.surfaceContainerHighest,
+                if (isSelected) colors.secondaryContainer else LocalOverlayColors.current.surfaceEffect1,
                 label = "mode_color",
             )
             val corner by animateDpAsState(
@@ -1245,7 +1246,7 @@ private fun QuickStartAppStrip(apps: List<AppInfo>, onLaunched: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .background(LocalOverlayColors.current.surfaceEffect1)
             .horizontalScroll(rememberScrollState())
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -1341,7 +1342,7 @@ fun TileEditPanel(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(SectionShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .background(LocalOverlayColors.current.surfaceEffect1)
                     .padding(horizontal = 14.dp, vertical = 4.dp)
             ) {
                 SettingToggleRow(
@@ -1525,7 +1526,7 @@ private fun EditPlaceholder(text: String) {
             .fillMaxWidth()
             .height(80.dp)
             .clip(SectionShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+            .background(LocalOverlayColors.current.surfaceEffect1),
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -1554,7 +1555,7 @@ fun EditorGameTile(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(if (isAdded) colors.primaryContainer else colors.surfaceContainerHighest)
+                    .background(if (isAdded) colors.primaryContainer else LocalOverlayColors.current.surfaceEffect1)
                     .clickable { onAction() },
                 contentAlignment = Alignment.Center,
             ) {

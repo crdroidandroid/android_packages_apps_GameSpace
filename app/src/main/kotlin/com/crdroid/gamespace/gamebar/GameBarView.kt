@@ -266,7 +266,7 @@ private fun PillTab(
                 .pointerInput(onTap) { detectTapGestures(onTap = { onTap() }) }
                 .border(1.dp, colors.primary.copy(alpha = 0.5f), CircleShape)
                 .clip(CircleShape)
-                .background(colors.surfaceContainerHigh.copy(alpha = 0.9f)),
+                .background(LocalOverlayColors.current.panel),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -297,7 +297,7 @@ private fun PillTab(
                     .alpha(idleAlpha)
                     .border(0.5.dp, colors.outlineVariant, notchShape)
                     .clip(notchShape)
-                    .background(colors.surfaceContainerHigh.copy(alpha = 0.9f)),
+                    .background(LocalOverlayColors.current.panel),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -334,7 +334,8 @@ private fun VerticalPill(
             )
             .width(PILL_WIDTH_DP.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.95f))
+            .background(LocalOverlayColors.current.panel)
+            .border(1.dp, LocalOverlayColors.current.edge, CircleShape)
             .padding(vertical = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -376,7 +377,7 @@ private fun PillButton(
 ) {
     val colors = MaterialTheme.colorScheme
     val container by animateColorAsState(
-        if (checked) colors.primary else colors.surfaceContainerHighest,
+        if (checked) colors.primary else LocalOverlayColors.current.surfaceEffect1,
         label = "pill_button_color",
     )
     val corner by animateDpAsState(
