@@ -335,6 +335,7 @@ private fun OverlaySettings(viewModel: SettingsViewModel, prefs: SharedPreferenc
     val idleAlpha by prefs.observe(AppSettings.KEY_ICON_IDLE_ALPHA) {
         getInt(AppSettings.KEY_ICON_IDLE_ALPHA, 25)
     }
+    val overlayStyle by prefs.stringState(AppSettings.KEY_OVERLAY_STYLE, "0")
     var showQuickStart by rememberSaveable { mutableStateOf(false) }
 
     PreferenceGroup(title = stringResource(R.string.gestures_overlay_title)) {
@@ -365,6 +366,15 @@ private fun OverlaySettings(viewModel: SettingsViewModel, prefs: SharedPreferenc
                 step = 5,
                 format = { "$it%" },
                 onValueChange = { prefs.edit { putInt(AppSettings.KEY_ICON_IDLE_ALPHA, it) } },
+            )
+        }
+        item {
+            ListPreference(
+                title = stringResource(R.string.overlay_style_title),
+                icon = R.drawable.materialsymbols_ic_palette_rounded_filled,
+                options = options(R.array.overlay_style_entries, R.array.overlay_style_values),
+                value = overlayStyle,
+                onValueChange = { prefs.edit { putString(AppSettings.KEY_OVERLAY_STYLE, it) } },
             )
         }
         item {

@@ -209,6 +209,7 @@ class AppSettings @Inject constructor(private val context: Context) {
         const val KEY_CROSSHAIR_OFFSET_Y = "crosshair_offset_y"
         const val KEY_QUICK_START_APPS = "quick_start_apps"
         const val KEY_CALL_OVERLAY_ENABLED = "call_overlay_enabled"
+        const val KEY_OVERLAY_STYLE = "gamespace_overlay_style"
         const val KEY_ICON_IDLE_ALPHA = "gamespace_icon_idle_alpha"
         const val KEY_AUTO_DND = "gamespace_auto_dnd"
         const val KEY_PULSE_BASS_DISABLE = "gamespace_pulse_bass_haptics_disabled"

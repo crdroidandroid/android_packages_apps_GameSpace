@@ -31,6 +31,18 @@
         <item>@string/ringer_mode_no_change</item>
     </string-array>
 
+    <string-array name="overlay_style_entries" translatable="false">
+        <item>@string/overlay_style_default</item>
+        <item>@string/overlay_style_glass</item>
+        <item>@string/overlay_style_tinted</item>
+    </string-array>
+
+    <string-array name="overlay_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
     <string-array name="game_mode_names" translatable="false">
         <item>@string/game_mode_unsupported</item>
         <item>@string/game_mode_balanced</item>

@@ -168,6 +168,10 @@
 
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Icon idle opacity</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
 
     <!-- Auto DND -->
     <string name="auto_dnd_title">Auto Do Not Disturb</string>
