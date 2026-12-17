@@ -156,6 +156,8 @@ class TileRepository @Inject constructor(
     val isBrightnessVisible: MutableState<Boolean> = mutableStateOf(appSettings.brightnessEnabled)
     val isFpsGraphVisible: MutableState<Boolean> = mutableStateOf(appSettings.fpsGraphEnabled)
     val isMusicControlsVisible: MutableState<Boolean> = mutableStateOf(appSettings.musicControlsEnabled)
+    val isBoostMemoryVisible: MutableState<Boolean> = mutableStateOf(appSettings.boostMemoryEnabled)
+    val isProfilesVisible: MutableState<Boolean> = mutableStateOf(appSettings.profilesEnabled)
     val isCrosshairEnabled: MutableState<Boolean> = mutableStateOf(appSettings.crosshairEnabled)
     fun init(platform: AxPlatformClient) {
         this.platform = platform
@@ -203,6 +205,16 @@ class TileRepository @Inject constructor(
         appSettings.musicControlsEnabled = enabled
     }
 
+    fun setBoostMemoryEnabled(enabled: Boolean) {
+        isBoostMemoryVisible.value = enabled
+        appSettings.boostMemoryEnabled = enabled
+    }
+
+    fun setProfilesEnabled(enabled: Boolean) {
+        isProfilesVisible.value = enabled
+        appSettings.profilesEnabled = enabled
+    }
+
     private fun saveTileOrder() {
         appSettings.tileOrder = _tileOrder
     }
@@ -216,7 +228,7 @@ class TileRepository @Inject constructor(
         }
     }
 
-    private fun clearBackgroundProcesses() {
+    fun boostMemory() {
         val game = ThreeFingerStateService.gamePackage
         if (optimizationManager.clearBackgroundProcesses(game)) {
             Toast.makeText(context, context.getString(R.string.game_memory_boosted), Toast.LENGTH_SHORT).show()
@@ -490,17 +502,6 @@ class TileRepository @Inject constructor(
                 icon = R.drawable.ic_qs_tile_fps_info,
                 state = mutableStateOf(appSettings.showFps),
                 setter = { appSettings.showFps = it }
-            )
-        )
-
-        add(
-            FixedActionTile(
-                id = "boost_memory",
-                label = context.getString(R.string.tile_boost_memory),
-                icon = R.drawable.materialsymbols_ic_speed_rounded_filled,
-                action = {
-                    clearBackgroundProcesses()
-                }
             )
         )
 

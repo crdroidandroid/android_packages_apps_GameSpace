@@ -99,6 +99,7 @@
     <!-- Game Panel -->
     <string name="save">Save</string>
     <string name="panel_options">Panel Options</string>
+    <string name="game_profiles">Profiles</string>
     <string name="brightness_slider">Brightness Slider</string>
     <string name="fps_graph">FPS Graph</string>
     <string name="music_controls">Music Controls</string>

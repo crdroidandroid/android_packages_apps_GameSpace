@@ -180,7 +180,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 private const val TAG = "GamePanelCard"
 private const val TILE_COLUMNS = 4
 private const val TILE_ROWS = 2
-private const val BOOST_TILE_ID = "boost_memory"
 
 private val PanelWidth = 320.dp
 private val PanelShape = RoundedCornerShape(28.dp)
@@ -300,11 +299,15 @@ private fun PanelDashboard(
         if (apps.isNotEmpty()) {
             QuickStartAppStrip(apps, onDismiss)
         }
-        tileRepository.tiles.firstOrNull { it.id == BOOST_TILE_ID }?.let { BoostButton(it) }
+        if (tileRepository.isBoostMemoryVisible.value) {
+            BoostButton(tileRepository::boostMemory)
+        }
         if (tileRepository.isFpsGraphVisible.value) {
             FpsGraph(interactor = fpsInteractor)
         }
-        GameModeSelector(selectedMode, onModeChange)
+        if (tileRepository.isProfilesVisible.value) {
+            GameModeSelector(selectedMode, onModeChange)
+        }
         if (tileRepository.isBrightnessVisible.value) {
             BrightnessSlider(interactor)
         }
@@ -421,18 +424,22 @@ private fun StatusChip(icon: Painter, text: String, highlighted: Boolean = false
 }
 
 @Composable
-private fun BoostButton(tile: TileAction) {
+private fun BoostButton(onClick: () -> Unit) {
     FilledTonalButton(
-        onClick = tile::toggle,
+        onClick = onClick,
         shapes = ButtonDefaults.shapes(),
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 40.dp),
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
-        Icon(painterResource(tile.icon), contentDescription = null, modifier = Modifier.size(18.dp))
+        Icon(
+            painterResource(R.drawable.materialsymbols_ic_speed_rounded_filled),
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+        )
         Spacer(Modifier.width(8.dp))
-        Text(tile.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.tile_boost_memory), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -441,7 +448,7 @@ private fun TileGrid(tileRepository: TileRepository) {
     val tiles = tileRepository.tiles
     val pages by remember(tiles) {
         derivedStateOf {
-            tiles.filterNot { it.id == BOOST_TILE_ID }.chunked(TILE_COLUMNS * TILE_ROWS)
+            tiles.chunked(TILE_COLUMNS * TILE_ROWS)
         }
     }
     if (pages.isEmpty()) return
@@ -1294,14 +1301,24 @@ fun TileEditPanel(
                     .padding(horizontal = 14.dp, vertical = 4.dp)
             ) {
                 SettingToggleRow(
-                    title = stringResource(R.string.brightness_slider),
-                    checked = tileRepository.isBrightnessVisible.value,
-                    onCheckedChange = { tileRepository.setBrightnessEnabled(it) }
+                    title = stringResource(R.string.tile_boost_memory),
+                    checked = tileRepository.isBoostMemoryVisible.value,
+                    onCheckedChange = { tileRepository.setBoostMemoryEnabled(it) }
                 )
                 SettingToggleRow(
                     title = stringResource(R.string.fps_graph),
                     checked = tileRepository.isFpsGraphVisible.value,
                     onCheckedChange = { tileRepository.setFpsGraphEnabled(it) }
+                )
+                SettingToggleRow(
+                    title = stringResource(R.string.game_profiles),
+                    checked = tileRepository.isProfilesVisible.value,
+                    onCheckedChange = { tileRepository.setProfilesEnabled(it) }
+                )
+                SettingToggleRow(
+                    title = stringResource(R.string.brightness_slider),
+                    checked = tileRepository.isBrightnessVisible.value,
+                    onCheckedChange = { tileRepository.setBrightnessEnabled(it) }
                 )
                 SettingToggleRow(
                     title = stringResource(R.string.music_controls),

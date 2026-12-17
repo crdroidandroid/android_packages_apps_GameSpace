@@ -83,6 +83,14 @@ class AppSettings @Inject constructor(private val context: Context) {
         get() = db.getBoolean(KEY_MUSIC_CONTROLS_ENABLED, true)
         set(value) = db.edit().putBoolean(KEY_MUSIC_CONTROLS_ENABLED, value).apply()
 
+    var boostMemoryEnabled: Boolean
+        get() = db.getBoolean(KEY_BOOST_MEMORY_ENABLED, true)
+        set(value) = db.edit().putBoolean(KEY_BOOST_MEMORY_ENABLED, value).apply()
+
+    var profilesEnabled: Boolean
+        get() = db.getBoolean(KEY_PROFILES_ENABLED, true)
+        set(value) = db.edit().putBoolean(KEY_PROFILES_ENABLED, value).apply()
+
     var crosshairEnabled: Boolean
         get() = db.getBoolean(KEY_CROSSHAIR_ENABLED, false)
         set(value) = db.edit().putBoolean(KEY_CROSSHAIR_ENABLED, value).apply()
@@ -157,6 +165,8 @@ class AppSettings @Inject constructor(private val context: Context) {
         const val KEY_BRIGHTNESS_ENABLED = "brightness_enabled"
         const val KEY_FPS_GRAPH_ENABLED = "fps_graph_enabled"
         const val KEY_MUSIC_CONTROLS_ENABLED = "music_controls_enabled"
+        const val KEY_BOOST_MEMORY_ENABLED = "boost_memory_enabled"
+        const val KEY_PROFILES_ENABLED = "profiles_enabled"
         const val KEY_CROSSHAIR_PREFIX = "crosshair_"
         const val KEY_CROSSHAIR_ENABLED = "crosshair_enabled"
         const val KEY_CROSSHAIR_STYLE = "crosshair_style"
