@@ -18,6 +18,7 @@ package com.crdroid.gamespace.gamebar.tiles
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.ServiceManager
 import android.os.SystemProperties
 import android.provider.Settings
 import androidx.compose.runtime.Composable
@@ -37,6 +38,7 @@ import com.crdroid.gamespace.gamebar.ThreeFingerStateService
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.concurrent.thread
+import vendor.lineage.powershare.IPowerShare
 
 interface TileAction {
     val id: String
@@ -153,6 +155,9 @@ class TileRepository @Inject constructor(
     private val _tiles = mutableStateListOf<TileAction>()
     val tiles: SnapshotStateList<TileAction> get() = _tiles
 
+    private var powerShare: IPowerShare? = null
+    private val powerShareState = mutableStateOf(false)
+
     val isBrightnessVisible: MutableState<Boolean> = mutableStateOf(appSettings.brightnessEnabled)
     val isFpsGraphVisible: MutableState<Boolean> = mutableStateOf(appSettings.fpsGraphEnabled)
     val isMusicControlsVisible: MutableState<Boolean> = mutableStateOf(appSettings.musicControlsEnabled)
@@ -179,6 +184,7 @@ class TileRepository @Inject constructor(
     }
 
     fun refreshPlatformStates() {
+        refreshPowerShare()
         if (!::platform.isInitialized) return
         platformTiles.forEach { tile ->
             val state = platform.getState(tile.id)
@@ -259,6 +265,20 @@ class TileRepository @Inject constructor(
         tile.labelState.value = fallbackLabel
         platformTiles.add(tile)
         return tile
+    }
+
+    // Same check as SystemUI's PowerShare tile: the HAL throws when missing or broken
+    private fun powerShareHal(): IPowerShare? = runCatching {
+        val hal = IPowerShare.Stub.asInterface(
+            ServiceManager.getService(IPowerShare.DESCRIPTOR + "/default")
+        ) ?: return null
+        hal.isEnabled
+        hal
+    }.getOrNull()
+
+    private fun refreshPowerShare() {
+        val hal = powerShare ?: return
+        powerShareState.value = runCatching { hal.isEnabled }.getOrDefault(false)
     }
 
     private fun buildDefaultTiles(): List<TileAction> = buildList {
@@ -413,11 +433,20 @@ class TileRepository @Inject constructor(
             R.drawable.ic_qs_tile_reader,
             context.getString(R.string.tile_reading_mode),
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_POWER_SHARE,
-            R.drawable.ic_qs_tile_powershare,
-            context.getString(R.string.tile_power_share),
-        ))
+        powerShareHal()?.let { hal ->
+            powerShare = hal
+            refreshPowerShare()
+            add(ToggleableTile(
+                id = AxPlatformClient.FEATURE_POWER_SHARE,
+                label = context.getString(R.string.tile_power_share),
+                icon = R.drawable.ic_qs_tile_powershare,
+                state = powerShareState,
+                setter = { enabled ->
+                    runCatching { hal.setEnabled(enabled) }
+                    refreshPowerShare()
+                }
+            ))
+        }
         add(platformTile(
             AxPlatformClient.FEATURE_CAFFEINE,
             R.drawable.ic_qs_tile_caffeine,

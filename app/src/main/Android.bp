@@ -38,6 +38,7 @@ android_app {
         "ax_platform_hooks",
         "PlatformComposeSceneTransitionLayout",
         "commonutils",
+        "vendor.lineage.powershare-V1-java",
     ],
 
     kotlincflags: [
