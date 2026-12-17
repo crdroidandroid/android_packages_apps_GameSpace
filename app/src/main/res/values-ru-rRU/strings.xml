@@ -114,7 +114,6 @@
     <string name="tile_mic_privacy">Микрофон</string>
     <string name="tile_work_profile">Рабочий профиль</string>
     <string name="tile_usb_tether">Подключение по USB</string>
-    <string name="tile_dream">Заставка</string>
     <string name="tile_reading_mode">Режим чтения</string>
     <string name="tile_power_share">Реверсивная зарядка</string>
     <string name="tile_caffeine">Не гасить экран</string>

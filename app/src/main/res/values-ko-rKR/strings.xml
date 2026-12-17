@@ -114,7 +114,6 @@
     <string name="tile_mic_privacy">마이크로폰</string>
     <string name="tile_work_profile">직장 프로필</string>
     <string name="tile_usb_tether">USB 테더링</string>
-    <string name="tile_dream">화면 보호기</string>
     <string name="tile_reading_mode">읽기 모드</string>
     <string name="tile_power_share">무선 배터리 공유</string>
     <string name="tile_caffeine">화면 꺼짐 방지</string>

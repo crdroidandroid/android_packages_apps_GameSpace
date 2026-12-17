@@ -114,7 +114,6 @@
     <string name="tile_mic_privacy">Microphone</string>
     <string name="tile_work_profile">Profil de travail</string>
     <string name="tile_usb_tether">Partage de connexion USB</string>
-    <string name="tile_dream">Écran de veille</string>
     <string name="tile_reading_mode">Mode lecture</string>
     <string name="tile_power_share">Partage de puissance</string>
     <string name="tile_caffeine">Caféine</string>

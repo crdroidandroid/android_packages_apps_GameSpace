@@ -424,11 +424,6 @@ class TileRepository @Inject constructor(
             context.getString(R.string.tile_usb_tether),
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_DREAM,
-            R.drawable.ic_qs_tile_screen_saver,
-            context.getString(R.string.tile_dream),
-        ))
-        add(platformTile(
             AxPlatformClient.FEATURE_READING_MODE,
             R.drawable.ic_qs_tile_reader,
             context.getString(R.string.tile_reading_mode),

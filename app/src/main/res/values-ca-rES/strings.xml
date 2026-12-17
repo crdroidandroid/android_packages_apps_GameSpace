@@ -110,7 +110,6 @@
     <string name="tile_mic_privacy">Microphone</string>
     <string name="tile_work_profile">Work Profile</string>
     <string name="tile_usb_tether">USB Tethering</string>
-    <string name="tile_dream">Screen Saver</string>
     <string name="tile_reading_mode">Reading Mode</string>
     <string name="tile_power_share">Power Share</string>
     <string name="tile_caffeine">Caffeine</string>

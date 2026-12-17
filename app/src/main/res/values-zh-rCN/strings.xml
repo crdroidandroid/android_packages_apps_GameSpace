@@ -114,7 +114,6 @@
     <string name="tile_mic_privacy">麦克风</string>
     <string name="tile_work_profile">工作资料</string>
     <string name="tile_usb_tether">USB 网络共享</string>
-    <string name="tile_dream">屏幕保护程序</string>
     <string name="tile_reading_mode">阅读模式</string>
     <string name="tile_power_share">电源共享</string>
     <string name="tile_caffeine">保持亮屏</string>
