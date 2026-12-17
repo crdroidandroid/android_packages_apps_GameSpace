@@ -199,6 +199,8 @@
     <string name="game_memory_management_summary">Automatically clear background apps when launching games</string>
     <string name="game_cache_management_title">Cache Management</string>
     <string name="game_cache_management_summary_low_storage">Clear large game caches on launch when storage is low</string>
+    <string name="auto_outdoor_mode_disabled_title">Disable automatic outdoor mode</string>
+    <string name="auto_outdoor_mode_disabled_summary">Don\'t boost brightness and saturation in bright sunlight while gaming</string>
     <string name="fast_charge_enabled_title">Fast charge while gaming</string>
     <string name="fast_charge_enabled_summary">Keep fast charging on while playing with the charger plugged in</string>
     <string name="fast_charge_enabled_warning_title">Enable fast charge while gaming?</string>

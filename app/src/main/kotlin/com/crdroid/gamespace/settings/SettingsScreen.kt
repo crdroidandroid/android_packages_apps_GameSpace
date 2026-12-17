@@ -115,6 +115,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
     val sessionSummary by prefs.booleanState(AppSettings.KEY_SESSION_SUMMARY, true)
     val highTouchPolling by prefs.booleanState(AppSettings.KEY_HIGH_TOUCH_POLLING_RATE, false)
     val fastCharge by prefs.booleanState(AppSettings.KEY_FAST_CHARGE_ENABLED, false)
+    val noAutoOutdoor by prefs.booleanState(AppSettings.KEY_AUTO_OUTDOOR_MODE_DISABLE, true)
     var showFastChargeWarning by rememberSaveable { mutableStateOf(false) }
     val heatWarning by prefs.booleanState(AppSettings.KEY_HEAT_WARNING, true)
     val heatTemp by prefs.observe(AppSettings.KEY_HEAT_WARNING_TEMP) {
@@ -137,6 +138,17 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                 checked = noAutoBrightness,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_AUTO_BRIGHTNESS_DISABLE, it) } },
             )
+        }
+        if (viewModel.outdoorModeSupported) {
+            item {
+                SwitchPreference(
+                    title = stringResource(R.string.auto_outdoor_mode_disabled_title),
+                    summary = stringResource(R.string.auto_outdoor_mode_disabled_summary),
+                    icon = R.drawable.materialsymbols_ic_wb_sunny_rounded_filled,
+                    checked = noAutoOutdoor,
+                    onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_AUTO_OUTDOOR_MODE_DISABLE, it) } },
+                )
+            }
         }
         item {
             SwitchPreference(

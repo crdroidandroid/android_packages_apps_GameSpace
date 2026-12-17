@@ -22,6 +22,7 @@ import android.os.PowerManager
 import android.os.UserHandle
 import android.provider.Settings
 import com.crdroid.gamespace.utils.GameModeUtils
+import lineageos.hardware.LiveDisplayManager
 import lineageos.health.HealthInterface
 import lineageos.providers.LineageSettings
 import vendor.lineage.health.FastChargeMode
@@ -89,6 +90,19 @@ class SystemSettings @Inject constructor(
                 resolver, LineageSettings.System.HIGH_TOUCH_POLLING_RATE_ENABLE,
                 if (value) 1 else 0, UserHandle.USER_CURRENT
             )
+        }
+
+    private val liveDisplay by lazy { runCatching { LiveDisplayManager.getInstance(context) }.getOrNull() }
+
+    val isOutdoorModeSupported: Boolean
+        get() = runCatching {
+            liveDisplay?.config?.hasFeature(LiveDisplayManager.MODE_OUTDOOR) == true
+        }.getOrDefault(false)
+
+    var autoOutdoorMode: Boolean
+        get() = runCatching { liveDisplay?.isAutomaticOutdoorModeEnabled == true }.getOrDefault(false)
+        set(value) {
+            runCatching { liveDisplay?.setAutomaticOutdoorModeEnabled(value) }
         }
 
     private val health by lazy { runCatching { HealthInterface.getInstance(context) }.getOrNull() }

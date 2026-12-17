@@ -158,6 +158,10 @@ class AppSettings @Inject constructor(private val context: Context) {
         get() = db.getBoolean(KEY_STAY_AWAKE, false)
         set(value) = db.edit().putBoolean(KEY_STAY_AWAKE, value).apply()
 
+    var noAutoOutdoorMode
+        get() = db.getBoolean(KEY_AUTO_OUTDOOR_MODE_DISABLE, true)
+        set(it) = db.edit().putBoolean(KEY_AUTO_OUTDOOR_MODE_DISABLE, it).apply()
+
     var fastChargeEnabled
         get() = db.getBoolean(KEY_FAST_CHARGE_ENABLED, false)
         set(it) = db.edit().putBoolean(KEY_FAST_CHARGE_ENABLED, it).apply()
@@ -210,5 +214,6 @@ class AppSettings @Inject constructor(private val context: Context) {
         const val KEY_PULSE_BASS_DISABLE = "gamespace_pulse_bass_haptics_disabled"
         const val KEY_HIGH_TOUCH_POLLING_RATE = "gamespace_high_touch_polling_rate"
         const val KEY_FAST_CHARGE_ENABLED = "gamespace_fast_charge_enabled"
+        const val KEY_AUTO_OUTDOOR_MODE_DISABLE = "gamespace_auto_outdoor_mode_disabled"
     }
 }

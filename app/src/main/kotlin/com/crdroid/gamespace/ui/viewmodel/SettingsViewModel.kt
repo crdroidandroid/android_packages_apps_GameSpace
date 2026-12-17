@@ -79,6 +79,8 @@ class SettingsViewModel @Inject constructor(
 
     val fastChargeSupported = systemSettings.isFastChargeSupported
 
+    val outdoorModeSupported = systemSettings.isOutdoorModeSupported
+
     val highTouchPollingSupported = runCatching {
         LineageHardwareManager.getInstance(context)
             .isSupported(LineageHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)

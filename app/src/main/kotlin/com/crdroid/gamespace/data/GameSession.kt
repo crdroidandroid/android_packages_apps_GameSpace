@@ -79,6 +79,10 @@ class GameSession @Inject constructor(
             saved.highTouchPollingRate = systemSettings.highTouchPollingRate
             systemSettings.highTouchPollingRate = true
         }
+        if (appSettings.noAutoOutdoorMode && systemSettings.isOutdoorModeSupported) {
+            saved.autoOutdoorMode = systemSettings.autoOutdoorMode
+            systemSettings.autoOutdoorMode = false
+        }
         if (systemSettings.isFastChargeSupported) {
             val current = systemSettings.fastChargeMode
             saved.fastChargeMode = current
@@ -102,6 +106,7 @@ class GameSession @Inject constructor(
         orig.pulseBassHaptics?.let { systemSettings.pulseBassHaptics = it }
         orig.highTouchPollingRate?.let { systemSettings.highTouchPollingRate = it }
         orig.fastChargeMode?.let { systemSettings.fastChargeMode = it }
+        orig.autoOutdoorMode?.let { systemSettings.autoOutdoorMode = it }
         state = null
     }
 
