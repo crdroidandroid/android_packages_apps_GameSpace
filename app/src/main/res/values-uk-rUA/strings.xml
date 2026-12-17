@@ -149,7 +149,6 @@
     <string name="game_memory_management_summary">Автоматично очищати фонові програми під час запуску ігор</string>
     <string name="game_cache_management_title">Керування кешем</string>
     <string name="game_cache_management_summary">Оптимізуйте кеш гри для швидкого завантаження часу</string>
-    <string name="game_memory_boosted">Пам\'ять прискорено</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Автовизначення гри</string>
     <string name="auto_game_detect_summary">Автоматично додавати додатки, позначені як ігри їх розробником</string>

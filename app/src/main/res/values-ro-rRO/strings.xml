@@ -149,7 +149,6 @@
     <string name="game_memory_management_summary">Șterge automat aplicațiile de fundal la lansarea jocurilor</string>
     <string name="game_cache_management_title">Gestionare cache</string>
     <string name="game_cache_management_summary">Optimizează cache-ul jocului pentru o încărcare mai rapidă</string>
-    <string name="game_memory_boosted">Memorie amplificată</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Detectare automată a jocurilor</string>
     <string name="auto_game_detect_summary">Adaugă automat aplicațiile marcate ca jocuri de către dezvoltatorul lor</string>

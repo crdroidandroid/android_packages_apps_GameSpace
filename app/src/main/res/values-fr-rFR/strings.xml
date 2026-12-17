@@ -149,7 +149,6 @@
     <string name="game_memory_management_summary">Effacer automatiquement les applications en arrière-plan lors du lancement de jeux</string>
     <string name="game_cache_management_title">Gestion des caches</string>
     <string name="game_cache_management_summary">Optimiser le cache du jeu pour accélérer les temps de chargement</string>
-    <string name="game_memory_boosted">Mémoire boostée</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Détection automatique du jeu</string>
     <string name="auto_game_detect_summary">Ajouter automatiquement les applications marquées comme jeux par leur développeur</string>

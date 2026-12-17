@@ -149,7 +149,6 @@
     <string name="game_memory_management_summary">Borrar automáticamente las aplicaciones en segundo plano al iniciar juegos</string>
     <string name="game_cache_management_title">Administración de caché</string>
     <string name="game_cache_management_summary">Optimizar la caché del juego para tiempos de carga más rápidos</string>
-    <string name="game_memory_boosted">Memoria optimizada</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Detección automática de juegos</string>
     <string name="auto_game_detect_summary">Añadir automáticamente aplicaciones marcadas como juegos por su desarrollador</string>

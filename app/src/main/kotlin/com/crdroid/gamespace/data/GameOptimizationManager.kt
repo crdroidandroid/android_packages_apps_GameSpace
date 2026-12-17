@@ -10,8 +10,13 @@ import android.app.ActivityManager
 import android.app.usage.StorageStatsManager
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Handler
+import android.os.Looper
 import android.os.UserHandle
+import android.text.format.Formatter
 import android.util.Log
+import android.widget.Toast
+import com.crdroid.gamespace.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -35,26 +40,39 @@ class GameOptimizationManager @Inject constructor(
 
     fun optimizeGameLaunch(packageName: String) {
         if (isMemoryManagementEnabled) {
-            clearBackgroundProcesses(packageName)
+            boostMemory(packageName)
         }
         if (isCacheManagementEnabled) {
             optimizeGameCache(packageName)
         }
     }
 
-    fun clearBackgroundProcesses(exclude: String? = null): Boolean {
-        val activityManager = context.getSystemService(ActivityManager::class.java)
-        val runningApps = activityManager.runningAppProcesses ?: return false
-        var killed = false
-        runningApps.forEach { info ->
-            if (info.importance >= ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED &&
-                info.pkgList?.contains(exclude) != true
-            ) {
-                info.pkgList?.forEach { activityManager.killBackgroundProcesses(it) }
-                killed = true
-            }
+    fun boostMemory(exclude: String?) {
+        val freed = clearBackgroundProcesses(exclude)
+        val message = if (freed > 0) {
+            context.getString(R.string.game_memory_freed, Formatter.formatShortFileSize(context, freed))
+        } else {
+            context.getString(R.string.game_memory_optimal)
         }
-        return killed
+        Handler(Looper.getMainLooper()).post {
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun clearBackgroundProcesses(exclude: String?): Long {
+        val activityManager = context.getSystemService(ActivityManager::class.java)
+        val targets = activityManager.runningAppProcesses.orEmpty().filter { info ->
+            info.importance >= ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED &&
+                info.pkgList?.contains(exclude) != true
+        }
+        if (targets.isEmpty()) return 0L
+        val pssKb = runCatching {
+            activityManager.getProcessMemoryInfo(targets.map { it.pid }.toIntArray())
+                .sumOf { it.totalPss.toLong() }
+        }.getOrDefault(0L)
+        targets.flatMap { it.pkgList.orEmpty().asList() }.distinct()
+            .forEach { activityManager.killBackgroundProcesses(it) }
+        return pssKb * 1024
     }
 
     private fun optimizeGameCache(packageName: String) {

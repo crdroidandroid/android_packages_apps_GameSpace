@@ -149,7 +149,6 @@
     <string name="game_memory_management_summary">啟動遊戲時自動清理背景應用程式</string>
     <string name="game_cache_management_title">快取管理</string>
     <string name="game_cache_management_summary">優化遊戲快取以縮短載入時間</string>
-    <string name="game_memory_boosted">記憶體已加速</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">遊戲自動偵測</string>
     <string name="auto_game_detect_summary">自動新增開發者標記為遊戲的應用程式</string>

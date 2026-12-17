@@ -20,7 +20,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.SystemProperties
 import android.provider.Settings
-import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
@@ -37,6 +36,7 @@ import com.crdroid.gamespace.gamebar.RefreshRateLock
 import com.crdroid.gamespace.gamebar.ThreeFingerStateService
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.concurrent.thread
 
 interface TileAction {
     val id: String
@@ -230,9 +230,7 @@ class TileRepository @Inject constructor(
 
     fun boostMemory() {
         val game = ThreeFingerStateService.gamePackage
-        if (optimizationManager.clearBackgroundProcesses(game)) {
-            Toast.makeText(context, context.getString(R.string.game_memory_boosted), Toast.LENGTH_SHORT).show()
-        }
+        thread(name = "BoostMemory") { optimizationManager.boostMemory(game) }
     }
 
     fun updateTileSelection(selectedIds: List<String>) {

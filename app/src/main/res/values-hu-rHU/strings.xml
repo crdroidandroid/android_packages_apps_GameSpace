@@ -149,7 +149,6 @@
     <string name="game_memory_management_summary">Játék indításakor automatikusan leállítja a háttérben futó alkalmazásokat</string>
     <string name="game_cache_management_title">Gyorsítótár kezelő</string>
     <string name="game_cache_management_summary">Optimalizálja a játék gyorsítótárát a gyorsabb betöltésért</string>
-    <string name="game_memory_boosted">Memóriagyorsítás</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Automatikus játékészlelés</string>
     <string name="auto_game_detect_summary">A fejlesztő által játékként megjelölt alkalmazások automatikus hozzáadása</string>
