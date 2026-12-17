@@ -105,6 +105,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -173,7 +174,9 @@ import com.crdroid.gamespace.ui.theme.GameSpaceTonalIconButton
 import com.crdroid.gamespace.utils.GameModeUtils
 import java.util.Date
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -189,6 +192,8 @@ private val TileCellHeight = 76.dp
 private val SliderButtonSize = 52.dp
 private val SliderThumbGap = 6.dp
 private const val HAPTIC_SEGMENTS = 50
+private const val LATENCY_INTERVAL_MS = 2000L
+private const val HIGH_LATENCY_MS = 150
 
 @Composable
 fun GamePanelCard(
@@ -369,6 +374,13 @@ private fun PanelHeader(
 @Composable
 private fun PanelStatus(mode: GameMode, hotTempC: Int?) {
     val battery = rememberBatteryInfo()
+    val context = LocalContext.current
+    val latencyMs by produceState<Int?>(null) {
+        while (true) {
+            value = withContext(Dispatchers.IO) { LatencyProbe.measureMs(context) }
+            delay(LATENCY_INTERVAL_MS)
+        }
+    }
     val batteryIcon = when {
         battery.charging -> R.drawable.materialsymbols_ic_battery_charging_full_rounded_filled
         battery.level >= 90 -> R.drawable.materialsymbols_ic_battery_android_full_rounded_filled
@@ -392,6 +404,13 @@ private fun PanelStatus(mode: GameMode, hotTempC: Int?) {
             "${battery.temperatureC.roundToInt()}°",
             alert = hotTempC != null && battery.temperatureC >= hotTempC,
         )
+        latencyMs?.let {
+            StatusChip(
+                painterResource(R.drawable.materialsymbols_ic_network_ping_rounded_filled),
+                stringResource(R.string.latency_ms, it),
+                alert = it >= HIGH_LATENCY_MS,
+            )
+        }
         StatusChip(
             rememberVectorPainter(mode.icon),
             stringResource(mode.label),

@@ -103,6 +103,7 @@
     <string name="brightness_slider">Brightness Slider</string>
     <string name="fps_graph">FPS Graph</string>
     <string name="fps_idle">Idle</string>
+    <string name="latency_ms">%1$d ms</string>
     <string name="music_controls">Music Controls</string>
     <string name="music_nothing_playing">Nothing playing</string>
     <string name="music_tap_to_play">Tap play to resume</string>
