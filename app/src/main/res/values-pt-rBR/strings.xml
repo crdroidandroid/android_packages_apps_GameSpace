@@ -148,7 +148,6 @@
     <string name="game_memory_management_title">Gerenciamento inteligente de memória</string>
     <string name="game_memory_management_summary">Limpe automaticamente aplicativos em segundo plano ao iniciar jogos</string>
     <string name="game_cache_management_title">Gerenciamento de Cache</string>
-    <string name="game_cache_management_summary">Otimize o cache do jogo para tempos de carregamento mais rápidos</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Detecção automática de jogo</string>
     <string name="auto_game_detect_summary">Adicionar automaticamente aplicativos marcados como jogos pelo desenvolvedor</string>

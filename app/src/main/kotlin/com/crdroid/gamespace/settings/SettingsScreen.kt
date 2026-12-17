@@ -97,7 +97,7 @@ private fun OptimizationSettings(viewModel: SettingsViewModel) {
         item {
             SwitchPreference(
                 title = stringResource(R.string.game_cache_management_title),
-                summary = stringResource(R.string.game_cache_management_summary),
+                summary = stringResource(R.string.game_cache_management_summary_low_storage),
                 icon = R.drawable.materialsymbols_ic_cleaning_services_rounded_filled,
                 checked = cache,
                 onCheckedChange = viewModel::setCacheManagement,

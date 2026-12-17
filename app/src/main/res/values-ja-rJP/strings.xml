@@ -149,7 +149,6 @@
     <string name="game_memory_management_title">スマートメモリ管理</string>
     <string name="game_memory_management_summary">ゲーム起動時にバックグラウンドアプリを自動的に消去する</string>
     <string name="game_cache_management_title">キャッシュ管理</string>
-    <string name="game_cache_management_summary">読み込み時間を短縮するためにゲームキャッシュを最適化</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">自動ゲーム検出</string>
     <string name="auto_game_detect_summary">開発者によってゲームとしてマークされたアプリを自動的に追加</string>

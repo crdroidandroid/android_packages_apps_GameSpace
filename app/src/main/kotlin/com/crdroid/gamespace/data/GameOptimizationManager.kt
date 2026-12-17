@@ -10,9 +10,11 @@ import android.app.ActivityManager
 import android.app.usage.StorageStatsManager
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
+import android.os.storage.StorageManager
 import android.text.format.Formatter
 import android.util.Log
 import android.widget.Toast
@@ -35,7 +37,7 @@ class GameOptimizationManager @Inject constructor(
         set(value) = prefs.edit().putBoolean(KEY_MEMORY_MANAGEMENT, value).apply()
 
     var isCacheManagementEnabled: Boolean
-        get() = prefs.getBoolean(KEY_CACHE_MANAGEMENT, true)
+        get() = prefs.getBoolean(KEY_CACHE_MANAGEMENT, false)
         set(value) = prefs.edit().putBoolean(KEY_CACHE_MANAGEMENT, value).apply()
 
     fun optimizeGameLaunch(packageName: String) {
@@ -75,8 +77,12 @@ class GameOptimizationManager @Inject constructor(
         return pssKb * 1024
     }
 
+    // Clearing also drops shader and code caches, so only do it when storage is actually low
     private fun optimizeGameCache(packageName: String) {
         try {
+            val dataDir = Environment.getDataDirectory()
+            val lowBytes = context.getSystemService(StorageManager::class.java).getStorageLowBytes(dataDir)
+            if (dataDir.usableSpace >= lowBytes) return
             val pm = context.packageManager
             val userId = ActivityManager.getCurrentUser()
             val appInfo = pm.getApplicationInfoAsUser(packageName, 0, userId)

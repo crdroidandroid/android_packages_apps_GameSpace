@@ -148,7 +148,6 @@
     <string name="game_memory_management_title">مدیریت هوشمند حافظه</string>
     <string name="game_memory_management_summary">پاکسازی خودکار برنامه‌های پس‌زمینه هنگام اجرای بازی‌ها</string>
     <string name="game_cache_management_title">مدیریت حافظه پنهان</string>
-    <string name="game_cache_management_summary">بهینه‌سازی کش بازی برای زمان بارگذاری سریع‌تر</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">شناسایی خودکار بازی</string>
     <string name="auto_game_detect_summary">افزودن خودکار برنامه‌هایی که توسط توسعه‌دهنده به عنوان بازی علامت‌گذاری شده‌اند</string>
