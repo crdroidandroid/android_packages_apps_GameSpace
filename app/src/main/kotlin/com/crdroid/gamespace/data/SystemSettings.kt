@@ -22,6 +22,7 @@ import android.os.PowerManager
 import android.os.UserHandle
 import android.provider.Settings
 import com.crdroid.gamespace.utils.GameModeUtils
+import lineageos.providers.LineageSettings
 import javax.inject.Inject
 
 class SystemSettings @Inject constructor(
@@ -72,6 +73,18 @@ class SystemSettings @Inject constructor(
         set(value) {
             Settings.System.putIntForUser(
                 resolver, Settings.System.STATUS_BAR_BRIGHTNESS_CONTROL,
+                if (value) 1 else 0, UserHandle.USER_CURRENT
+            )
+        }
+
+    var highTouchPollingRate
+        get() = LineageSettings.System.getIntForUser(
+            resolver, LineageSettings.System.HIGH_TOUCH_POLLING_RATE_ENABLE, 0,
+            UserHandle.USER_CURRENT
+        ) == 1
+        set(value) {
+            LineageSettings.System.putIntForUser(
+                resolver, LineageSettings.System.HIGH_TOUCH_POLLING_RATE_ENABLE,
                 if (value) 1 else 0, UserHandle.USER_CURRENT
             )
         }

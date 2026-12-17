@@ -199,6 +199,8 @@
     <string name="game_memory_management_summary">Automatically clear background apps when launching games</string>
     <string name="game_cache_management_title">Cache Management</string>
     <string name="game_cache_management_summary_low_storage">Clear large game caches on launch when storage is low</string>
+    <string name="high_touch_polling_rate_title">High touch polling rate</string>
+    <string name="high_touch_polling_rate_summary">Use high touch polling rate while gaming</string>
     <string name="session_summary_setting_title">Session summary</string>
     <string name="session_summary_setting_summary">Show play time, FPS, battery and temperature after each game</string>
     <string name="session_summary_channel">Session summary</string>

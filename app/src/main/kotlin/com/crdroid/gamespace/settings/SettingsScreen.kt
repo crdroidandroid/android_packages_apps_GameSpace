@@ -113,6 +113,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
     val refreshRate by prefs.stringState(AppSettings.KEY_REFRESH_RATE_LOCK, "0")
     val noPulseHaptics by prefs.booleanState(AppSettings.KEY_PULSE_BASS_DISABLE, true)
     val sessionSummary by prefs.booleanState(AppSettings.KEY_SESSION_SUMMARY, true)
+    val highTouchPolling by prefs.booleanState(AppSettings.KEY_HIGH_TOUCH_POLLING_RATE, false)
     val heatWarning by prefs.booleanState(AppSettings.KEY_HEAT_WARNING, true)
     val heatTemp by prefs.observe(AppSettings.KEY_HEAT_WARNING_TEMP) {
         getInt(AppSettings.KEY_HEAT_WARNING_TEMP, AppSettings.DEFAULT_HEAT_WARNING_TEMP)
@@ -174,6 +175,17 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                     icon = R.drawable.materialsymbols_ic_vibration_rounded_filled,
                     checked = noPulseHaptics,
                     onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_PULSE_BASS_DISABLE, it) } },
+                )
+            }
+        }
+        if (viewModel.highTouchPollingSupported) {
+            item {
+                SwitchPreference(
+                    title = stringResource(R.string.high_touch_polling_rate_title),
+                    summary = stringResource(R.string.high_touch_polling_rate_summary),
+                    icon = R.drawable.materialsymbols_ic_touch_app_rounded_filled,
+                    checked = highTouchPolling,
+                    onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_HIGH_TOUCH_POLLING_RATE, it) } },
                 )
             }
         }
