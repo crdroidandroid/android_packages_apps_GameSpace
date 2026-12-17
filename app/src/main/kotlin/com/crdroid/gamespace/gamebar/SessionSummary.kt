@@ -68,6 +68,9 @@ class SessionSummary(private val context: Context) {
                     R.string.session_summary_fps,
                     it.avg.roundToInt(), it.min.roundToInt(), it.max.roundToInt(),
                 ))
+                it.stability?.let { stability ->
+                    add(context.getString(R.string.session_summary_stability, stability))
+                }
             }
             if (!charged && startLevel >= 0 && endLevel >= 0) {
                 add(context.getString(R.string.session_summary_battery, (startLevel - endLevel).coerceAtLeast(0)))

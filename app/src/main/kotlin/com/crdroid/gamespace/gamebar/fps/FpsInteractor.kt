@@ -33,7 +33,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-data class FpsStats(val avg: Float, val min: Float, val max: Float)
+data class FpsStats(val avg: Float, val min: Float, val max: Float, val stability: Int?)
 
 @Singleton
 class FpsInteractor @Inject constructor(context: Context) {
@@ -63,6 +63,7 @@ class FpsInteractor @Inject constructor(context: Context) {
     private var sessionCount = 0
     private var sessionMin = Float.MAX_VALUE
     private var sessionMax = 0f
+    private val sessionHist = IntArray(FpsStability.MAX_FPS + 1)
 
     // SurfaceFlinger reports to only one callback per task, so the bar and the graph share this one
     private val fpsCallback = object : TaskFpsCallback() {
@@ -125,6 +126,7 @@ class FpsInteractor @Inject constructor(context: Context) {
         sessionCount++
         sessionMin = minOf(sessionMin, fps)
         sessionMax = maxOf(sessionMax, fps)
+        FpsStability.add(sessionHist, fps)
     }
 
     @Synchronized
@@ -133,12 +135,16 @@ class FpsInteractor @Inject constructor(context: Context) {
         sessionCount = 0
         sessionMin = Float.MAX_VALUE
         sessionMax = 0f
+        sessionHist.fill(0)
     }
 
     @Synchronized
     private fun sessionStats(): FpsStats? {
         if (sessionCount == 0) return null
-        return FpsStats((sessionSum / sessionCount).toFloat(), sessionMin, sessionMax)
+        return FpsStats(
+            (sessionSum / sessionCount).toFloat(), sessionMin, sessionMax,
+            FpsStability.percent(sessionHist),
+        )
     }
 
     @Synchronized

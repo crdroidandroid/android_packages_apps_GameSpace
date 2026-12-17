@@ -103,6 +103,7 @@
     <string name="brightness_slider">Brightness Slider</string>
     <string name="fps_graph">FPS Graph</string>
     <string name="fps_idle">Idle</string>
+    <string name="fps_stability">Stability %1$d%%</string>
     <string name="latency_ms">%1$d ms</string>
     <string name="music_controls">Music Controls</string>
     <string name="music_nothing_playing">Nothing playing</string>
@@ -214,6 +215,7 @@
     <string name="session_summary_title">%1$s session</string>
     <string name="session_summary_played">Played %1$s</string>
     <string name="session_summary_fps">Avg %1$d FPS (min %2$d, max %3$d)</string>
+    <string name="session_summary_stability">Frame stability: %1$d%%</string>
     <string name="session_summary_battery">Battery used: %1$d%%</string>
     <string name="session_summary_temperature">Peak temperature: %1$d°C</string>
     <string name="heat_warning_title">Heat warning</string>

@@ -160,6 +160,7 @@ import com.crdroid.gamespace.data.AppSettings
 import com.crdroid.gamespace.data.SystemSettings
 import com.crdroid.gamespace.gamebar.brightness.BrightnessInteractor
 import com.crdroid.gamespace.gamebar.fps.FpsInteractor
+import com.crdroid.gamespace.gamebar.fps.FpsStability
 import com.crdroid.gamespace.gamebar.tiles.DragTileData
 import com.crdroid.gamespace.gamebar.tiles.DragType
 import com.crdroid.gamespace.gamebar.tiles.TileAction
@@ -796,6 +797,7 @@ fun FpsGraph(
     val avgFps = if (fpsHistory.isEmpty()) 0f else fpsHistory.average().toFloat()
     val maxFpsSeen = fpsHistory.maxOrNull() ?: 0f
     val currentFps = fpsHistory.lastOrNull()
+    val stability = remember(fpsHistory) { FpsStability.percent(FpsStability.histogram(fpsHistory)) }
     val isIdle = currentFps != null && currentFps <= 0f
     val lineColor = when {
         avgFps <= 0f -> colors.outline
@@ -834,12 +836,23 @@ fun FpsGraph(
                 )
             }
             Spacer(Modifier.weight(1f))
-            Text(
-                text = stringResource(R.string.fps_stats, minFps.toInt(), avgFps.toInt(), maxFpsSeen.toInt()),
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.onSurfaceVariant,
+            Column(
+                horizontalAlignment = Alignment.End,
                 modifier = Modifier.padding(bottom = 3.dp),
-            )
+            ) {
+                stability?.let {
+                    Text(
+                        text = stringResource(R.string.fps_stability, it),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.fps_stats, minFps.toInt(), avgFps.toInt(), maxFpsSeen.toInt()),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.onSurfaceVariant,
+                )
+            }
         }
         Canvas(
             modifier = Modifier
