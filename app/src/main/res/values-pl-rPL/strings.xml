@@ -102,7 +102,6 @@
     <string name="tile_hotspot">Punkt dostępu</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">Podświetlanie nocne</string>
-    <string name="tile_aod">Ekran zawsze włączony</string>
     <string name="tile_data_saver">Oszczędzanie danych</string>
     <string name="tile_color_inversion">Odwrócenie kolorów</string>
     <string name="tile_color_correction">Korekcja kolorów</string>

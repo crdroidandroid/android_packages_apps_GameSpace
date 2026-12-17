@@ -102,7 +102,6 @@
     <string name="tile_hotspot">Точка доступу</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">Нічник</string>
-    <string name="tile_aod">Завжди Активний Дисплей (AOD)</string>
     <string name="tile_data_saver">Заощадження трафіку</string>
     <string name="tile_color_inversion">Інверсія кольорів</string>
     <string name="tile_color_correction">Корекція кольорів</string>

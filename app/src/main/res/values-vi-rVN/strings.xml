@@ -102,7 +102,6 @@
     <string name="tile_hotspot">Điểm phát sóng</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">Ánh sáng ban đêm</string>
-    <string name="tile_aod">Màn hình luôn bật</string>
     <string name="tile_data_saver">Trình tiết kiệm dữ liệu</string>
     <string name="tile_color_inversion">Đảo ngược màu</string>
     <string name="tile_color_correction">Chỉnh màu sắc</string>

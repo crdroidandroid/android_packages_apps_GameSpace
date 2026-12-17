@@ -102,7 +102,6 @@
     <string name="tile_hotspot">無線基地台</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">小夜燈</string>
-    <string name="tile_aod">Always On Display</string>
     <string name="tile_data_saver">數據節省模式</string>
     <string name="tile_color_inversion">色彩反轉</string>
     <string name="tile_color_correction">色彩校正</string>

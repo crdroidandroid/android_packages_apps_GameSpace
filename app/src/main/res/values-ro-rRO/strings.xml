@@ -102,7 +102,6 @@
     <string name="tile_hotspot">Punct de acces</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">Lumină de noapte</string>
-    <string name="tile_aod">Afișare permanentă</string>
     <string name="tile_data_saver">Economizor de date</string>
     <string name="tile_color_inversion">Inversare culoare</string>
     <string name="tile_color_correction">Corecție culoare</string>

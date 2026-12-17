@@ -102,7 +102,6 @@
     <string name="tile_hotspot">نقطة اتصال</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">الإضاءة الليلية</string>
-    <string name="tile_aod">الشاشة الدائمة</string>
     <string name="tile_data_saver">توفير البيانات</string>
     <string name="tile_color_inversion">عكس الألوان</string>
     <string name="tile_color_correction">تصحيح الألوان</string>

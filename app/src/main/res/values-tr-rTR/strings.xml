@@ -102,7 +102,6 @@
     <string name="tile_hotspot">Erişim noktası</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">Gece Işığı</string>
-    <string name="tile_aod">Her zaman açık ekran</string>
     <string name="tile_data_saver">Veri tasarrufu</string>
     <string name="tile_color_inversion">Renkleri Tersine Çevir</string>
     <string name="tile_color_correction">Renk Düzeltme</string>

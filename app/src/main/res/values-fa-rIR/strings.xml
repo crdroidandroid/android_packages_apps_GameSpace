@@ -102,7 +102,6 @@
     <string name="tile_hotspot">نقطه اتصال</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">نور شب</string>
-    <string name="tile_aod">صفحه نمایش همیشه روشن</string>
     <string name="tile_data_saver">صرفه‌جویی داده</string>
     <string name="tile_color_inversion">وارونگی رنگ</string>
     <string name="tile_color_correction">اصلاح رنگ</string>

@@ -102,7 +102,6 @@
     <string name="tile_hotspot">핫스팟</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">야간 조명</string>
-    <string name="tile_aod">Always On Display</string>
     <string name="tile_data_saver">데이터 절약 모드</string>
     <string name="tile_color_inversion">색상 반전</string>
     <string name="tile_color_correction">색상 보정</string>

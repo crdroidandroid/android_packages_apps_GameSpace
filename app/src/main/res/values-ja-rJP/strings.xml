@@ -103,7 +103,6 @@
     <string name="tile_hotspot">ホットスポット</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">夜間モード</string>
-    <string name="tile_aod">常時表示ディスプレイ (AOD)</string>
     <string name="tile_data_saver">データセーバー</string>
     <string name="tile_color_inversion">色反転</string>
     <string name="tile_color_correction">色補正</string>

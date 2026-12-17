@@ -102,7 +102,6 @@
     <string name="tile_hotspot">Hotspot</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">Nachtlicht</string>
-    <string name="tile_aod">AOD</string>
     <string name="tile_data_saver">Datensparmodus</string>
     <string name="tile_color_inversion">Farbumkehr</string>
     <string name="tile_color_correction">Farbkorrektur</string>

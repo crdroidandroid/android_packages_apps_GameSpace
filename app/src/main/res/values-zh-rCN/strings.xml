@@ -102,7 +102,6 @@
     <string name="tile_hotspot">热点</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">夜间光效</string>
-    <string name="tile_aod">息屏显示</string>
     <string name="tile_data_saver">流量节省模式</string>
     <string name="tile_color_inversion">颜色反转</string>
     <string name="tile_color_correction">色彩校正</string>

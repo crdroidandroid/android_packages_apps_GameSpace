@@ -359,11 +359,6 @@ class TileRepository @Inject constructor(
             context.getString(R.string.tile_night_light),
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_AOD,
-            R.drawable.ic_qs_tile_aod,
-            context.getString(R.string.tile_aod),
-        ))
-        add(platformTile(
             AxPlatformClient.FEATURE_DATA_SAVER,
             R.drawable.ic_qs_tile_data_saver,
             context.getString(R.string.tile_data_saver),

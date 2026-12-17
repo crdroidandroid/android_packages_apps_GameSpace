@@ -102,7 +102,6 @@
     <string name="tile_hotspot">Point d\'accès</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">Éclairage nocturne</string>
-    <string name="tile_aod">Toujours affiché</string>
     <string name="tile_data_saver">Économiseur de données</string>
     <string name="tile_color_inversion">Inversion des couleurs</string>
     <string name="tile_color_correction">Correction des couleurs</string>

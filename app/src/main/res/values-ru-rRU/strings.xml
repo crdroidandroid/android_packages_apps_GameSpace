@@ -102,7 +102,6 @@
     <string name="tile_hotspot">Точка доступа</string>
     <string name="tile_nfc">NFC</string>
     <string name="tile_night_light">Ночной свет</string>
-    <string name="tile_aod">Постоянно активный дисплей</string>
     <string name="tile_data_saver">Экономия данных</string>
     <string name="tile_color_inversion">Инверсия цвета</string>
     <string name="tile_color_correction">Цветокоррекция</string>
