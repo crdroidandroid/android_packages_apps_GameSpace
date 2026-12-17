@@ -199,6 +199,11 @@
     <string name="game_memory_management_summary">Automatically clear background apps when launching games</string>
     <string name="game_cache_management_title">Cache Management</string>
     <string name="game_cache_management_summary_low_storage">Clear large game caches on launch when storage is low</string>
+    <string name="fast_charge_enabled_title">Fast charge while gaming</string>
+    <string name="fast_charge_enabled_summary">Keep fast charging on while playing with the charger plugged in</string>
+    <string name="fast_charge_enabled_warning_title">Enable fast charge while gaming?</string>
+    <string name="fast_charge_enabled_warning_message">Fast charging while gaming makes the battery hotter and wears it faster. Turning it off during games reduces this.</string>
+    <string name="fast_charge_enabled_warning_confirm">Enable anyway</string>
     <string name="high_touch_polling_rate_title">High touch polling rate</string>
     <string name="high_touch_polling_rate_summary">Use high touch polling rate while gaming</string>
     <string name="session_summary_setting_title">Session summary</string>

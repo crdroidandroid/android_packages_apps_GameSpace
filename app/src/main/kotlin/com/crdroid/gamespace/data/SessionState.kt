@@ -27,4 +27,5 @@ data class SessionState(
     var ringerMode: Int? = null,
     var pulseBassHaptics: Int? = null,
     var highTouchPollingRate: Boolean? = null,
+    var fastChargeMode: Int? = null,
 )

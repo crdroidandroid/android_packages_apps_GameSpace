@@ -77,6 +77,8 @@ class SettingsViewModel @Inject constructor(
     val bypassChargeSupported = Build.MANUFACTURER.equals("Google", ignoreCase = true) ||
             SystemProperties.getBoolean("persist.sys.battery_bypass_supported", false)
 
+    val fastChargeSupported = systemSettings.isFastChargeSupported
+
     val highTouchPollingSupported = runCatching {
         LineageHardwareManager.getInstance(context)
             .isSupported(LineageHardwareManager.FEATURE_HIGH_TOUCH_POLLING_RATE)

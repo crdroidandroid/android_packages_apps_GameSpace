@@ -22,7 +22,9 @@ import android.os.PowerManager
 import android.os.UserHandle
 import android.provider.Settings
 import com.crdroid.gamespace.utils.GameModeUtils
+import lineageos.health.HealthInterface
 import lineageos.providers.LineageSettings
+import vendor.lineage.health.FastChargeMode
 import javax.inject.Inject
 
 class SystemSettings @Inject constructor(
@@ -87,6 +89,18 @@ class SystemSettings @Inject constructor(
                 resolver, LineageSettings.System.HIGH_TOUCH_POLLING_RATE_ENABLE,
                 if (value) 1 else 0, UserHandle.USER_CURRENT
             )
+        }
+
+    private val health by lazy { runCatching { HealthInterface.getInstance(context) }.getOrNull() }
+
+    val isFastChargeSupported: Boolean
+        get() = runCatching { health?.isFastChargeSupported == true }.getOrDefault(false)
+
+    var fastChargeMode: Int
+        get() = runCatching { health?.fastChargeMode }.getOrNull()
+            ?.takeIf { it != 0 } ?: FastChargeMode.NONE
+        set(value) {
+            runCatching { health?.setFastChargeMode(value) }
         }
 
     var bypassChargeEnabled

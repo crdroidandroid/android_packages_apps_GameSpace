@@ -21,6 +21,7 @@ import android.content.Context
 import android.media.AudioManager
 import com.google.gson.Gson
 import javax.inject.Inject
+import vendor.lineage.health.FastChargeMode
 
 class GameSession @Inject constructor(
     private val context: Context,
@@ -78,6 +79,15 @@ class GameSession @Inject constructor(
             saved.highTouchPollingRate = systemSettings.highTouchPollingRate
             systemSettings.highTouchPollingRate = true
         }
+        if (systemSettings.isFastChargeSupported) {
+            val current = systemSettings.fastChargeMode
+            saved.fastChargeMode = current
+            systemSettings.fastChargeMode = when {
+                !appSettings.fastChargeEnabled -> FastChargeMode.NONE
+                current == FastChargeMode.NONE -> FastChargeMode.FAST_CHARGE
+                else -> current
+            }
+        }
         state = saved
         systemSettings.stayAwake = appSettings.stayAwake
     }
@@ -91,6 +101,7 @@ class GameSession @Inject constructor(
         orig.ringerMode?.let { audioManager.ringerModeInternal = it }
         orig.pulseBassHaptics?.let { systemSettings.pulseBassHaptics = it }
         orig.highTouchPollingRate?.let { systemSettings.highTouchPollingRate = it }
+        orig.fastChargeMode?.let { systemSettings.fastChargeMode = it }
         state = null
     }
 

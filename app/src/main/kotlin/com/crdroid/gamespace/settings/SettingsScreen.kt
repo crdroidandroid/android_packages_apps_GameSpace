@@ -114,6 +114,8 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
     val noPulseHaptics by prefs.booleanState(AppSettings.KEY_PULSE_BASS_DISABLE, true)
     val sessionSummary by prefs.booleanState(AppSettings.KEY_SESSION_SUMMARY, true)
     val highTouchPolling by prefs.booleanState(AppSettings.KEY_HIGH_TOUCH_POLLING_RATE, false)
+    val fastCharge by prefs.booleanState(AppSettings.KEY_FAST_CHARGE_ENABLED, false)
+    var showFastChargeWarning by rememberSaveable { mutableStateOf(false) }
     val heatWarning by prefs.booleanState(AppSettings.KEY_HEAT_WARNING, true)
     val heatTemp by prefs.observe(AppSettings.KEY_HEAT_WARNING_TEMP) {
         getInt(AppSettings.KEY_HEAT_WARNING_TEMP, AppSettings.DEFAULT_HEAT_WARNING_TEMP)
@@ -164,6 +166,23 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                     icon = R.drawable.materialsymbols_ic_battery_charging_full_rounded_filled,
                     checked = bypassCharge,
                     onCheckedChange = viewModel::setBypassCharge,
+                )
+            }
+        }
+        if (viewModel.fastChargeSupported) {
+            item {
+                SwitchPreference(
+                    title = stringResource(R.string.fast_charge_enabled_title),
+                    summary = stringResource(R.string.fast_charge_enabled_summary),
+                    icon = R.drawable.materialsymbols_ic_bolt_rounded_filled,
+                    checked = fastCharge,
+                    onCheckedChange = {
+                        if (it) {
+                            showFastChargeWarning = true
+                        } else {
+                            prefs.edit { putBoolean(AppSettings.KEY_FAST_CHARGE_ENABLED, false) }
+                        }
+                    },
                 )
             }
         }
@@ -228,6 +247,15 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                 enabled = heatWarning,
             )
         }
+    }
+    if (showFastChargeWarning) {
+        FastChargeWarningDialog(
+            onDismiss = { showFastChargeWarning = false },
+            onConfirm = {
+                showFastChargeWarning = false
+                prefs.edit { putBoolean(AppSettings.KEY_FAST_CHARGE_ENABLED, true) }
+            },
+        )
     }
 }
 
@@ -353,6 +381,25 @@ private fun OverlaySettings(viewModel: SettingsViewModel, prefs: SharedPreferenc
             },
         )
     }
+}
+
+@Composable
+private fun FastChargeWarningDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        icon = { GameSpaceIcon(R.drawable.materialsymbols_ic_battery_alert_rounded_filled, contentDescription = null) },
+        title = { Text(stringResource(R.string.fast_charge_enabled_warning_title)) },
+        text = { Text(stringResource(R.string.fast_charge_enabled_warning_message)) },
+        confirmButton = {
+            GameSpaceTextButton(onClick = onConfirm) {
+                Text(stringResource(R.string.fast_charge_enabled_warning_confirm))
+            }
+        },
+        dismissButton = {
+            GameSpaceTextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+        },
+    )
 }
 
 @Composable
