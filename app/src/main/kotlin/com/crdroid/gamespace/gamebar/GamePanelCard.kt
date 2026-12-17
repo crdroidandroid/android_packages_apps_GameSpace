@@ -771,6 +771,7 @@ fun FpsGraph(
     val avgFps = if (fpsHistory.isEmpty()) 0f else fpsHistory.average().toFloat()
     val maxFpsSeen = fpsHistory.maxOrNull() ?: 0f
     val currentFps = fpsHistory.lastOrNull()
+    val isIdle = currentFps != null && currentFps <= 0f
     val lineColor = when {
         avgFps <= 0f -> colors.outline
         avgFps >= clampedMaxFps * 0.9f -> colors.primary
@@ -791,17 +792,22 @@ fun FpsGraph(
     ) {
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
-                text = currentFps?.roundToInt()?.toString() ?: "—",
+                text = when {
+                    isIdle -> stringResource(R.string.fps_idle)
+                    else -> currentFps?.roundToInt()?.toString() ?: "—"
+                },
                 style = MaterialTheme.typography.headlineSmall,
-                color = lineColor,
+                color = if (isIdle) colors.onSurfaceVariant else lineColor,
             )
-            Spacer(Modifier.width(4.dp))
-            Text(
-                text = "FPS",
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 3.dp),
-            )
+            if (!isIdle) {
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    text = "FPS",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 3.dp),
+                )
+            }
             Spacer(Modifier.weight(1f))
             Text(
                 text = stringResource(R.string.fps_stats, minFps.toInt(), avgFps.toInt(), maxFpsSeen.toInt()),
