@@ -115,7 +115,6 @@
     <string name="tile_usb_tether">Tethering USB</string>
     <string name="tile_reading_mode">Tryb czytania</string>
     <string name="tile_power_share">Udostępnianie energii</string>
-    <string name="tile_caffeine">Kofeina</string>
     <string name="tile_vpn">VPN</string>
     <string name="tile_cast">Prześlij ekran</string>
     <string name="tile_profiles">Profile</string>

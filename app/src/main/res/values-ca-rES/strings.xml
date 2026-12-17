@@ -111,7 +111,6 @@
     <string name="tile_usb_tether">USB Tethering</string>
     <string name="tile_reading_mode">Reading Mode</string>
     <string name="tile_power_share">Power Share</string>
-    <string name="tile_caffeine">Caffeine</string>
     <string name="tile_vpn">VPN</string>
     <string name="tile_cast">Cast</string>
     <string name="tile_profiles">Profiles</string>

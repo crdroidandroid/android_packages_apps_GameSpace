@@ -438,11 +438,6 @@ class TileRepository @Inject constructor(
             ))
         }
         add(platformTile(
-            AxPlatformClient.FEATURE_CAFFEINE,
-            R.drawable.ic_qs_tile_caffeine,
-            context.getString(R.string.tile_caffeine),
-        ))
-        add(platformTile(
             AxPlatformClient.FEATURE_VPN,
             R.drawable.ic_qs_tile_vpn,
             context.getString(R.string.tile_vpn),

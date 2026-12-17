@@ -115,7 +115,6 @@
     <string name="tile_usb_tether">USB 網路共用</string>
     <string name="tile_reading_mode">阅读模式</string>
     <string name="tile_power_share">省電</string>
-    <string name="tile_caffeine">屏幕常亮</string>
     <string name="tile_vpn">VPN</string>
     <string name="tile_cast">投射</string>
     <string name="tile_profiles">設定檔</string>

@@ -115,7 +115,6 @@
     <string name="tile_usb_tether">USB-модем</string>
     <string name="tile_reading_mode">Режим читання</string>
     <string name="tile_power_share">Розповсюдження Сили</string>
-    <string name="tile_caffeine">Кофеїн</string>
     <string name="tile_vpn">Увімкнути VPN</string>
     <string name="tile_cast">Транслювати</string>
     <string name="tile_profiles">Профіль</string>
