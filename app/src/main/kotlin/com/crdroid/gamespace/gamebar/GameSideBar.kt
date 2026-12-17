@@ -235,6 +235,7 @@ class GameSidebar(
 
     fun onGameLeave() {
         mapperController.onGameLeave()
+        stopScreenRecord()
         platform.removeListener(recordingListener)
         stopFpsTracking()
         shouldClose = true
@@ -459,6 +460,14 @@ class GameSidebar(
                     maxHeight = panelMaxHeight,
                 )
             }
+        }
+    }
+
+    private fun stopScreenRecord() {
+        val feature = AxPlatformClient.FEATURE_SCREEN_RECORD
+        when {
+            platform.isFeatureStarting(feature) -> platform.toggle(feature)
+            platform.isFeatureActive(feature) -> platform.setEnabled(feature, false)
         }
     }
 
