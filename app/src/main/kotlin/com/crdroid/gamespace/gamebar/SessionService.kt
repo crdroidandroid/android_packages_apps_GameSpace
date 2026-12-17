@@ -30,7 +30,6 @@ import android.os.IBinder
 import android.os.Looper
 import android.util.Log
 import android.view.WindowManager
-import com.android.axion.platform.AxPlatformClient
 import com.crdroid.gamespace.data.AppSettings
 import com.crdroid.gamespace.data.GameOptimizationManager
 import com.crdroid.gamespace.data.GameSession
@@ -79,7 +78,6 @@ class SessionService : Hilt_SessionService() {
     private lateinit var gameManager: GameManager
     private lateinit var sidebar: GameSidebar
     private lateinit var mapperController: MapperController
-    private lateinit var platform: AxPlatformClient
     private lateinit var refreshRateLock: RefreshRateLock
     private lateinit var crosshairController: CrosshairController
     private lateinit var sessionSummary: SessionSummary
@@ -95,13 +93,10 @@ class SessionService : Hilt_SessionService() {
         PreferenceManager.getDefaultSharedPreferences(this)
             .registerOnSharedPreferenceChangeListener(preferenceListener)
 
-        platform = AxPlatformClient.getInstance()
-        platform.init(this)
-
         gameManager = getSystemService(Context.GAME_SERVICE) as GameManager
         gameModeUtils.bind(gameManager)
 
-        tileRepository.init(platform)
+        tileRepository.init()
 
         val windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         val mainHandler = Handler(Looper.getMainLooper())
@@ -134,7 +129,6 @@ class SessionService : Hilt_SessionService() {
             gameModeUtils = gameModeUtils,
             settings = settings,
             tileRepository = tileRepository,
-            platform = platform,
             mapperController = mapperController,
         )
         sidebar.onCreate()

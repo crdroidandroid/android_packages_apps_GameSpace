@@ -23,7 +23,6 @@ import android.content.pm.PackageManager
 import android.hardware.SensorPrivacyManager
 import android.hardware.display.ColorDisplayManager
 import android.net.TetheringManager
-import android.os.Bundle
 import android.os.ServiceManager
 import android.os.SystemProperties
 import android.os.UserManager
@@ -37,7 +36,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import com.android.axion.platform.AxPlatformClient
 import com.crdroid.gamespace.R
 import com.crdroid.gamespace.data.AppSettings
 import com.crdroid.gamespace.data.GameOptimizationManager
@@ -95,7 +93,7 @@ class PlatformTile(
     override val icon: Int,
     override val iconOff: Int,
     private val feature: String,
-    private val platform: AxPlatformClient,
+    private val toggles: SystemToggles,
 ) : TileAction {
     val activeState = mutableStateOf(false)
     val labelState = mutableStateOf("")
@@ -105,13 +103,7 @@ class PlatformTile(
     @Composable override fun observeEnabled(): State<Boolean> = rememberUpdatedState(activeState.value)
 
     override fun toggle() {
-        platform.toggle(feature)
-    }
-
-    fun updateFromState(state: Bundle) {
-        activeState.value = state.getBoolean("active", false)
-        val newLabel = AxPlatformClient.getLabel(state)
-        if (!newLabel.isNullOrBlank()) labelState.value = newLabel
+        toggles.toggle(feature)
     }
 }
 
@@ -144,20 +136,10 @@ class TileRepository @Inject constructor(
     private val session: GameSession,
     private val optimizationManager: GameOptimizationManager,
 ) {
-    private lateinit var platform: AxPlatformClient
+    private val toggles = SystemToggles(context)
 
     private lateinit var defaultTiles: List<TileAction>
     private val platformTiles = mutableListOf<PlatformTile>()
-
-    private val platformListener = object : AxPlatformClient.Listener() {
-        override fun onFeatureChanged(feature: String, active: Boolean) {
-            platformTiles.find { it.id == feature }?.activeState?.value = active
-        }
-
-        override fun onStateChanged(key: String, state: Bundle) {
-            platformTiles.find { it.id == key }?.updateFromState(state)
-        }
-    }
 
     var onRefreshRateLockChanged: ((Int) -> Unit)? = null
 
@@ -178,12 +160,10 @@ class TileRepository @Inject constructor(
     val isBoostMemoryVisible: MutableState<Boolean> = mutableStateOf(appSettings.boostMemoryEnabled)
     val isProfilesVisible: MutableState<Boolean> = mutableStateOf(appSettings.profilesEnabled)
     val isCrosshairEnabled: MutableState<Boolean> = mutableStateOf(appSettings.crosshairEnabled)
-    fun init(platform: AxPlatformClient) {
-        this.platform = platform
-
+    fun init() {
         defaultTiles = buildDefaultTiles()
 
-        platform.addListener(platformListener)
+        toggles.register { refreshPlatformStates() }
 
         refreshPlatformStates()
 
@@ -199,15 +179,19 @@ class TileRepository @Inject constructor(
 
     fun refreshPlatformStates() {
         refreshPowerShare()
-        if (!::platform.isInitialized) return
         platformTiles.forEach { tile ->
-            val state = platform.getState(tile.id)
-            if (!state.isEmpty) tile.updateFromState(state)
+            tile.activeState.value = toggles.isActive(tile.id)
         }
     }
 
+    fun stopScreenRecord() = toggles.stopScreenRecord()
+
+    var onScreenshot: (() -> Unit)? = null
+
+    fun takeScreenshot(onDone: () -> Unit) = toggles.takeScreenshot(onDone)
+
     fun dispose() {
-        platform.removeListener(platformListener)
+        toggles.unregister()
     }
 
     fun setBrightnessEnabled(enabled: Boolean) {
@@ -295,7 +279,7 @@ class TileRepository @Inject constructor(
             icon = iconRes,
             iconOff = iconOffRes,
             feature = feature,
-            platform = platform,
+            toggles = toggles,
         )
         tile.labelState.value = fallbackLabel
         platformTiles.add(tile)
@@ -326,72 +310,72 @@ class TileRepository @Inject constructor(
         platformTiles.clear()
 
         add(platformTile(
-            AxPlatformClient.FEATURE_WIFI,
+            Feature.WIFI,
             R.drawable.ic_qs_tile_wifi,
             context.getString(R.string.tile_wifi),
             iconOffRes = R.drawable.ic_qs_tile_wifi_off,
         ))
         if (context.getSystemService(BluetoothManager::class.java)?.adapter != null) {
             add(platformTile(
-                AxPlatformClient.FEATURE_BLUETOOTH,
+                Feature.BLUETOOTH,
                 R.drawable.ic_qs_tile_bluetooth,
                 context.getString(R.string.tile_bluetooth),
                 iconOffRes = R.drawable.ic_qs_tile_bluetooth_off,
             ))
         }
         add(platformTile(
-            AxPlatformClient.FEATURE_ZEN,
+            Feature.ZEN,
             R.drawable.ic_qs_tile_dnd,
             context.getString(R.string.tile_dnd),
             iconOffRes = R.drawable.ic_qs_tile_dnd_off,
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_ROTATION,
+            Feature.ROTATION,
             R.drawable.ic_qs_tile_auto_rotate,
             context.getString(R.string.tile_auto_rotate),
             iconOffRes = R.drawable.ic_qs_tile_auto_rotate_off,
         ))
         if (context.getSystemService(TelephonyManager::class.java)?.isDataCapable == true) {
             add(platformTile(
-                AxPlatformClient.FEATURE_MOBILE_DATA,
+                Feature.MOBILE_DATA,
                 R.drawable.ic_qs_tile_mobile_data,
                 context.getString(R.string.tile_mobile_data),
                 iconOffRes = R.drawable.ic_qs_tile_mobile_data_off,
             ))
         }
         add(platformTile(
-            AxPlatformClient.FEATURE_AIRPLANE_MODE,
+            Feature.AIRPLANE_MODE,
             R.drawable.ic_qs_tile_airplane,
             context.getString(R.string.tile_airplane_mode),
         ))
         if (pm.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
             add(platformTile(
-                AxPlatformClient.FEATURE_FLASHLIGHT,
+                Feature.FLASHLIGHT,
                 R.drawable.ic_qs_tile_flashlight,
                 context.getString(R.string.tile_flashlight),
                 iconOffRes = R.drawable.ic_qs_tile_flashlight_off,
             ))
         }
         add(platformTile(
-            AxPlatformClient.FEATURE_DARK_MODE,
+            Feature.DARK_MODE,
             R.drawable.ic_qs_tile_dark_mode,
             context.getString(R.string.tile_dark_mode),
             iconOffRes = R.drawable.ic_qs_tile_dark_mode_off,
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_LOCATION,
+            Feature.LOCATION,
             R.drawable.ic_qs_tile_location,
             context.getString(R.string.tile_location),
             iconOffRes = R.drawable.ic_qs_tile_location_off,
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_BATTERY_SAVER,
+            Feature.BATTERY_SAVER,
             R.drawable.ic_qs_tile_battery_saver,
             context.getString(R.string.tile_battery_saver),
         ))
         if (tetheringSupported && isHotspotSupported()) {
             add(platformTile(
-                AxPlatformClient.FEATURE_HOTSPOT,
+                Feature.HOTSPOT,
                 R.drawable.ic_qs_tile_hotspot,
                 context.getString(R.string.tile_hotspot),
                 iconOffRes = R.drawable.ic_qs_tile_hotspot_off,
@@ -399,38 +383,38 @@ class TileRepository @Inject constructor(
         }
         if (pm.hasSystemFeature(PackageManager.FEATURE_NFC)) {
             add(platformTile(
-                AxPlatformClient.FEATURE_NFC,
+                Feature.NFC,
                 R.drawable.ic_qs_tile_nfc,
                 context.getString(R.string.tile_nfc),
             ))
         }
         if (ColorDisplayManager.isNightDisplayAvailable(context)) {
             add(platformTile(
-                AxPlatformClient.FEATURE_NIGHT_LIGHT,
+                Feature.NIGHT_LIGHT,
                 R.drawable.ic_qs_tile_night_light,
                 context.getString(R.string.tile_night_light),
             ))
         }
         add(platformTile(
-            AxPlatformClient.FEATURE_DATA_SAVER,
+            Feature.DATA_SAVER,
             R.drawable.ic_qs_tile_data_saver,
             context.getString(R.string.tile_data_saver),
             iconOffRes = R.drawable.ic_qs_tile_data_saver_off,
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_COLOR_INVERSION,
+            Feature.COLOR_INVERSION,
             R.drawable.ic_qs_tile_color_inversion,
             context.getString(R.string.tile_color_inversion),
             iconOffRes = R.drawable.ic_qs_tile_color_inversion_off,
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_COLOR_CORRECTION,
+            Feature.COLOR_CORRECTION,
             R.drawable.ic_qs_tile_color_correction,
             context.getString(R.string.tile_color_correction),
         ))
         if (ColorDisplayManager.isReduceBrightColorsAvailable(context)) {
             add(platformTile(
-                AxPlatformClient.FEATURE_REDUCE_BRIGHTNESS,
+                Feature.REDUCE_BRIGHTNESS,
                 R.drawable.ic_qs_tile_reduce_brightness,
                 context.getString(R.string.tile_reduce_brightness),
                 iconOffRes = R.drawable.ic_qs_tile_reduce_brightness_off,
@@ -438,24 +422,24 @@ class TileRepository @Inject constructor(
         }
         if (SystemProperties.getBoolean(SUPPORT_ONE_HANDED_MODE, false)) {
             add(platformTile(
-                AxPlatformClient.FEATURE_ONE_HANDED_MODE,
+                Feature.ONE_HANDED_MODE,
                 R.drawable.ic_qs_tile_one_handed,
                 context.getString(R.string.tile_one_handed),
             ))
         }
         add(platformTile(
-            AxPlatformClient.FEATURE_HEADS_UP,
+            Feature.HEADS_UP,
             R.drawable.ic_qs_tile_heads_up,
             context.getString(R.string.tile_heads_up),
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_AUTO_SYNC,
+            Feature.AUTO_SYNC,
             R.drawable.ic_qs_tile_sync,
             context.getString(R.string.tile_auto_sync),
         ))
         if (supportsPrivacyToggle(SensorPrivacyManager.Sensors.CAMERA, "camera_toggle_enabled")) {
             add(platformTile(
-                AxPlatformClient.FEATURE_CAMERA_PRIVACY,
+                Feature.CAMERA_PRIVACY,
                 R.drawable.ic_qs_tile_camera_access,
                 context.getString(R.string.tile_camera_privacy),
                 iconOffRes = R.drawable.ic_qs_tile_camera_access_off,
@@ -463,7 +447,7 @@ class TileRepository @Inject constructor(
         }
         if (supportsPrivacyToggle(SensorPrivacyManager.Sensors.MICROPHONE, "mic_toggle_enabled")) {
             add(platformTile(
-                AxPlatformClient.FEATURE_MIC_PRIVACY,
+                Feature.MIC_PRIVACY,
                 R.drawable.ic_qs_tile_mic_access,
                 context.getString(R.string.tile_mic_privacy),
                 iconOffRes = R.drawable.ic_qs_tile_mic_access_off,
@@ -471,14 +455,14 @@ class TileRepository @Inject constructor(
         }
         if (hasManagedProfile()) {
             add(platformTile(
-                AxPlatformClient.FEATURE_WORK_PROFILE,
+                Feature.WORK_PROFILE,
                 R.drawable.ic_qs_tile_work_mode,
                 context.getString(R.string.tile_work_profile),
             ))
         }
         if (tetheringSupported) {
             add(platformTile(
-                AxPlatformClient.FEATURE_USB_TETHER,
+                Feature.USB_TETHER,
                 R.drawable.ic_qs_tile_usb_tether,
                 context.getString(R.string.tile_usb_tether),
             ))
@@ -488,7 +472,7 @@ class TileRepository @Inject constructor(
                     .isSupported(LineageHardwareManager.FEATURE_READING_ENHANCEMENT)
             }.getOrDefault(false)) {
             add(platformTile(
-                AxPlatformClient.FEATURE_READING_MODE,
+                Feature.READING_MODE,
                 R.drawable.ic_qs_tile_reader,
                 context.getString(R.string.tile_reading_mode),
             ))
@@ -497,7 +481,7 @@ class TileRepository @Inject constructor(
             powerShare = hal
             refreshPowerShare()
             add(ToggleableTile(
-                id = AxPlatformClient.FEATURE_POWER_SHARE,
+                id = Feature.POWER_SHARE,
                 label = context.getString(R.string.tile_power_share),
                 icon = R.drawable.ic_qs_tile_powershare,
                 state = powerShareState,
@@ -508,37 +492,38 @@ class TileRepository @Inject constructor(
             ))
         }
         add(platformTile(
-            AxPlatformClient.FEATURE_VPN,
+            Feature.VPN,
             R.drawable.ic_qs_tile_vpn,
             context.getString(R.string.tile_vpn),
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_CAST,
+            Feature.CAST,
             R.drawable.ic_qs_tile_cast,
             context.getString(R.string.tile_cast),
             iconOffRes = R.drawable.ic_qs_tile_cast_off,
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_PROFILES,
+            Feature.PROFILES,
             R.drawable.ic_qs_tile_profiles,
             context.getString(R.string.tile_profiles),
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_SMART_PIXELS,
+            Feature.SMART_PIXELS,
             R.drawable.ic_qs_tile_smart_pixels,
             context.getString(R.string.tile_smart_pixels),
             iconOffRes = R.drawable.ic_qs_tile_smart_pixels_off,
         ))
         add(platformTile(
-            AxPlatformClient.FEATURE_SCREEN_RECORD,
+            Feature.SCREEN_RECORD,
             R.drawable.ic_qs_tile_screen_record,
             context.getString(R.string.tile_screen_record),
             iconOffRes = R.drawable.ic_qs_tile_screen_record_off,
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_SCREENSHOT,
-            R.drawable.ic_qs_tile_screenshot,
-            context.getString(R.string.tile_screenshot),
+        add(FixedActionTile(
+            id = Feature.SCREENSHOT,
+            label = context.getString(R.string.tile_screenshot),
+            icon = R.drawable.ic_qs_tile_screenshot,
+            action = { onScreenshot?.invoke() },
         ))
 
         add(

@@ -35,7 +35,6 @@ android_app {
         "kotlinx-coroutines-core",
         "androidx.lifecycle_lifecycle-runtime-ktx",
         "com.composables_icons-material-symbols-rounded-filled-android",
-        "ax_platform_hooks",
         "PlatformComposeSceneTransitionLayout",
         "commonutils",
         "vendor.lineage.powershare-V1-java",

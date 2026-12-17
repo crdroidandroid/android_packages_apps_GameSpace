@@ -23,7 +23,6 @@ import android.content.*
 import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.graphics.Rect
-import android.os.Bundle
 import android.os.Handler
 import android.os.Process
 import android.os.UserHandle
@@ -51,7 +50,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.*
-import com.android.axion.platform.AxPlatformClient
 import com.crdroid.gamespace.BuildFlags
 import com.crdroid.gamespace.R
 import com.crdroid.gamespace.data.AppSettings
@@ -77,7 +75,6 @@ class GameSidebar(
     private val gameModeUtils: GameModeUtils,
     private val settings: SystemSettings,
     private val tileRepository: TileRepository,
-    private val platform: AxPlatformClient,
     private val mapperController: MapperController,
 ) {
     private val gameBarLayoutParam = createGameBarLayoutParam()
@@ -87,6 +84,7 @@ class GameSidebar(
     private var safeHeight = 0
     private var safeArea = 0
     private var shouldClose = false
+    private var screenshotPending = false
     private var panelShowing = false
 
     private lateinit var gameBarView: ComposeView
@@ -128,10 +126,6 @@ class GameSidebar(
                 handler.postDelayed(fpsIdle, FPS_IDLE_TIMEOUT_MS)
             }
         }
-    }
-
-    private val recordingListener = object : AxPlatformClient.Listener() {
-        override fun onStateChanged(key: String, state: Bundle) {}
     }
 
     fun onCreate() {
@@ -210,6 +204,10 @@ class GameSidebar(
 
         updateScreenMetrics()
         danmakuService.init()
+        tileRepository.onScreenshot = {
+            screenshotPending = true
+            requestDismissPanel()
+        }
     }
 
     fun onGameStart(packageName: String) {
@@ -217,7 +215,6 @@ class GameSidebar(
         if (BuildFlags.MAPPER_ENABLED) {
             mapperController.onGameStart(packageName)
         }
-        platform.addListener(recordingListener)
         handler.post {
             if (!::gameBarView.isInitialized) return@post
             runCatching {
@@ -232,10 +229,10 @@ class GameSidebar(
 
     fun onGameLeave() {
         mapperController.onGameLeave()
-        stopScreenRecord()
-        platform.removeListener(recordingListener)
+        tileRepository.stopScreenRecord()
         stopFpsTracking()
         shouldClose = true
+        screenshotPending = false
         setGestureLock(false)
         handler.removeCallbacksAndMessages(null)
         forceRemovePanel()
@@ -314,11 +311,20 @@ class GameSidebar(
             Process.setProcessGroup(Process.myPid(), Process.THREAD_GROUP_BACKGROUND)
         }
 
-        if (!shouldClose) {
-            gameBarView.visibility = View.VISIBLE
-            syncFpsState()
-            scheduleIdle()
+        if (shouldClose) return
+        if (screenshotPending) {
+            screenshotPending = false
+            tileRepository.takeScreenshot { restoreCircle() }
+        } else {
+            restoreCircle()
         }
+    }
+
+    private fun restoreCircle() {
+        if (shouldClose || panelShowing) return
+        gameBarView.visibility = View.VISIBLE
+        syncFpsState()
+        scheduleIdle()
     }
 
     private fun forceRemovePanel() {
@@ -454,14 +460,6 @@ class GameSidebar(
                     maxHeight = panelMaxHeight,
                 )
             }
-        }
-    }
-
-    private fun stopScreenRecord() {
-        val feature = AxPlatformClient.FEATURE_SCREEN_RECORD
-        when {
-            platform.isFeatureStarting(feature) -> platform.toggle(feature)
-            platform.isFeatureActive(feature) -> platform.setEnabled(feature, false)
         }
     }
 
