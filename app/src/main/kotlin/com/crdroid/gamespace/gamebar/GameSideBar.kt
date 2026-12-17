@@ -115,12 +115,18 @@ class GameSidebar(
     private var pillExpanded = false
     private val pillExpandedState = mutableStateOf(false)
     private val barTopState = mutableIntStateOf(0)
+    private val fpsIdle = Runnable { fpsTextState.value = FPS_IDLE_TEXT }
     private val fpsListener: (Float) -> Unit = { fps ->
         if (::gameBarView.isInitialized && gameBarView.isAttachedToWindow) {
-            val formatted = DecimalFormat("#").apply {
+            val formatted = if (fps < 0.5f) FPS_IDLE_TEXT else DecimalFormat("#").apply {
                 roundingMode = RoundingMode.HALF_EVEN
             }.format(fps)
-            handler.post { fpsTextState.value = formatted }
+            handler.post {
+                fpsTextState.value = formatted
+                // SurfaceFlinger stops reporting once nothing is drawn
+                handler.removeCallbacks(fpsIdle)
+                handler.postDelayed(fpsIdle, FPS_IDLE_TIMEOUT_MS)
+            }
         }
     }
 
@@ -490,12 +496,14 @@ class GameSidebar(
     private fun updateFpsTracking() {
         stopFpsTracking()
         if (showFpsState.value) {
+            fpsTextState.value = FPS_IDLE_TEXT
             fpsInteractor.setFpsListener(fpsListener)
         }
     }
 
     private fun stopFpsTracking() {
         fpsInteractor.setFpsListener(null)
+        handler.removeCallbacks(fpsIdle)
     }
 
     private fun updateScreenMetrics() {
@@ -597,5 +605,7 @@ class GameSidebar(
 
     companion object {
         private const val IDLE_TIMEOUT_MS = 3000L
+        private const val FPS_IDLE_TIMEOUT_MS = 1500L
+        private const val FPS_IDLE_TEXT = "—"
     }
 }
