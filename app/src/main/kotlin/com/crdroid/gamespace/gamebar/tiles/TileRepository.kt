@@ -15,13 +15,21 @@
  */
 package com.crdroid.gamespace.gamebar.tiles
 
+import android.app.ActivityManager
+import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.SensorPrivacyManager
+import android.hardware.display.ColorDisplayManager
+import android.net.TetheringManager
 import android.os.Bundle
 import android.os.ServiceManager
 import android.os.SystemProperties
+import android.os.UserManager
+import android.provider.DeviceConfig
 import android.provider.Settings
+import android.telephony.TelephonyManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
@@ -39,10 +47,12 @@ import com.crdroid.gamespace.gamebar.ThreeFingerStateService
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.concurrent.thread
+import lineageos.hardware.LineageHardwareManager
 import vendor.lineage.powershare.IPowerShare
 
 // Same check as SystemUI's one-handed mode tile
 private const val SUPPORT_ONE_HANDED_MODE = "ro.support_one_handed_mode"
+private const val SYSTEMUI_PACKAGE = "com.android.systemui"
 
 interface TileAction {
     val id: String
@@ -253,6 +263,27 @@ class TileRepository @Inject constructor(
         saveTileOrder()
     }
 
+    private fun isHotspotSupported(): Boolean = try {
+        val sysui = context.packageManager.getResourcesForApplication(SYSTEMUI_PACKAGE)
+        val showId = sysui.getIdentifier("config_show_wifi_tethering", "bool", SYSTEMUI_PACKAGE)
+        (showId == 0 || sysui.getBoolean(showId)) &&
+            context.getSystemService(TetheringManager::class.java)
+                .tetherableWifiRegexs.isNotEmpty() &&
+            context.getSystemService(UserManager::class.java).isAdminUser
+    } catch (e: Exception) {
+        false
+    }
+
+    private fun supportsPrivacyToggle(sensor: Int, flag: String): Boolean =
+        context.getSystemService(SensorPrivacyManager::class.java)
+            ?.supportsSensorToggle(sensor) == true &&
+            DeviceConfig.getBoolean(DeviceConfig.NAMESPACE_PRIVACY, flag, true)
+
+    private fun hasManagedProfile(): Boolean =
+        context.getSystemService(UserManager::class.java)
+            .getEnabledProfiles(ActivityManager.getCurrentUser())
+            .any { it.isManagedProfile }
+
     private fun platformTile(
         feature: String,
         iconRes: Int,
@@ -286,6 +317,12 @@ class TileRepository @Inject constructor(
     }
 
     private fun buildDefaultTiles(): List<TileAction> = buildList {
+        val pm = context.packageManager
+        val tetheringSupported = try {
+            context.getSystemService(TetheringManager::class.java)?.isTetheringSupported == true
+        } catch (e: Exception) {
+            false
+        }
         platformTiles.clear()
 
         add(platformTile(
@@ -294,12 +331,14 @@ class TileRepository @Inject constructor(
             context.getString(R.string.tile_wifi),
             iconOffRes = R.drawable.ic_qs_tile_wifi_off,
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_BLUETOOTH,
-            R.drawable.ic_qs_tile_bluetooth,
-            context.getString(R.string.tile_bluetooth),
-            iconOffRes = R.drawable.ic_qs_tile_bluetooth_off,
-        ))
+        if (context.getSystemService(BluetoothManager::class.java)?.adapter != null) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_BLUETOOTH,
+                R.drawable.ic_qs_tile_bluetooth,
+                context.getString(R.string.tile_bluetooth),
+                iconOffRes = R.drawable.ic_qs_tile_bluetooth_off,
+            ))
+        }
         add(platformTile(
             AxPlatformClient.FEATURE_ZEN,
             R.drawable.ic_qs_tile_dnd,
@@ -312,23 +351,27 @@ class TileRepository @Inject constructor(
             context.getString(R.string.tile_auto_rotate),
             iconOffRes = R.drawable.ic_qs_tile_auto_rotate_off,
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_MOBILE_DATA,
-            R.drawable.ic_qs_tile_mobile_data,
-            context.getString(R.string.tile_mobile_data),
-            iconOffRes = R.drawable.ic_qs_tile_mobile_data_off,
-        ))
+        if (context.getSystemService(TelephonyManager::class.java)?.isDataCapable == true) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_MOBILE_DATA,
+                R.drawable.ic_qs_tile_mobile_data,
+                context.getString(R.string.tile_mobile_data),
+                iconOffRes = R.drawable.ic_qs_tile_mobile_data_off,
+            ))
+        }
         add(platformTile(
             AxPlatformClient.FEATURE_AIRPLANE_MODE,
             R.drawable.ic_qs_tile_airplane,
             context.getString(R.string.tile_airplane_mode),
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_FLASHLIGHT,
-            R.drawable.ic_qs_tile_flashlight,
-            context.getString(R.string.tile_flashlight),
-            iconOffRes = R.drawable.ic_qs_tile_flashlight_off,
-        ))
+        if (pm.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_FLASHLIGHT,
+                R.drawable.ic_qs_tile_flashlight,
+                context.getString(R.string.tile_flashlight),
+                iconOffRes = R.drawable.ic_qs_tile_flashlight_off,
+            ))
+        }
         add(platformTile(
             AxPlatformClient.FEATURE_DARK_MODE,
             R.drawable.ic_qs_tile_dark_mode,
@@ -346,24 +389,28 @@ class TileRepository @Inject constructor(
             R.drawable.ic_qs_tile_battery_saver,
             context.getString(R.string.tile_battery_saver),
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_HOTSPOT,
-            R.drawable.ic_qs_tile_hotspot,
-            context.getString(R.string.tile_hotspot),
-            iconOffRes = R.drawable.ic_qs_tile_hotspot_off,
-        ))
-        if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_NFC)) {
+        if (tetheringSupported && isHotspotSupported()) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_HOTSPOT,
+                R.drawable.ic_qs_tile_hotspot,
+                context.getString(R.string.tile_hotspot),
+                iconOffRes = R.drawable.ic_qs_tile_hotspot_off,
+            ))
+        }
+        if (pm.hasSystemFeature(PackageManager.FEATURE_NFC)) {
             add(platformTile(
                 AxPlatformClient.FEATURE_NFC,
                 R.drawable.ic_qs_tile_nfc,
                 context.getString(R.string.tile_nfc),
             ))
         }
-        add(platformTile(
-            AxPlatformClient.FEATURE_NIGHT_LIGHT,
-            R.drawable.ic_qs_tile_night_light,
-            context.getString(R.string.tile_night_light),
-        ))
+        if (ColorDisplayManager.isNightDisplayAvailable(context)) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_NIGHT_LIGHT,
+                R.drawable.ic_qs_tile_night_light,
+                context.getString(R.string.tile_night_light),
+            ))
+        }
         add(platformTile(
             AxPlatformClient.FEATURE_DATA_SAVER,
             R.drawable.ic_qs_tile_data_saver,
@@ -381,12 +428,14 @@ class TileRepository @Inject constructor(
             R.drawable.ic_qs_tile_color_correction,
             context.getString(R.string.tile_color_correction),
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_REDUCE_BRIGHTNESS,
-            R.drawable.ic_qs_tile_reduce_brightness,
-            context.getString(R.string.tile_reduce_brightness),
-            iconOffRes = R.drawable.ic_qs_tile_reduce_brightness_off,
-        ))
+        if (ColorDisplayManager.isReduceBrightColorsAvailable(context)) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_REDUCE_BRIGHTNESS,
+                R.drawable.ic_qs_tile_reduce_brightness,
+                context.getString(R.string.tile_reduce_brightness),
+                iconOffRes = R.drawable.ic_qs_tile_reduce_brightness_off,
+            ))
+        }
         if (SystemProperties.getBoolean(SUPPORT_ONE_HANDED_MODE, false)) {
             add(platformTile(
                 AxPlatformClient.FEATURE_ONE_HANDED_MODE,
@@ -404,33 +453,46 @@ class TileRepository @Inject constructor(
             R.drawable.ic_qs_tile_sync,
             context.getString(R.string.tile_auto_sync),
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_CAMERA_PRIVACY,
-            R.drawable.ic_qs_tile_camera_access,
-            context.getString(R.string.tile_camera_privacy),
-            iconOffRes = R.drawable.ic_qs_tile_camera_access_off,
-        ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_MIC_PRIVACY,
-            R.drawable.ic_qs_tile_mic_access,
-            context.getString(R.string.tile_mic_privacy),
-            iconOffRes = R.drawable.ic_qs_tile_mic_access_off,
-        ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_WORK_PROFILE,
-            R.drawable.ic_qs_tile_work_mode,
-            context.getString(R.string.tile_work_profile),
-        ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_USB_TETHER,
-            R.drawable.ic_qs_tile_usb_tether,
-            context.getString(R.string.tile_usb_tether),
-        ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_READING_MODE,
-            R.drawable.ic_qs_tile_reader,
-            context.getString(R.string.tile_reading_mode),
-        ))
+        if (supportsPrivacyToggle(SensorPrivacyManager.Sensors.CAMERA, "camera_toggle_enabled")) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_CAMERA_PRIVACY,
+                R.drawable.ic_qs_tile_camera_access,
+                context.getString(R.string.tile_camera_privacy),
+                iconOffRes = R.drawable.ic_qs_tile_camera_access_off,
+            ))
+        }
+        if (supportsPrivacyToggle(SensorPrivacyManager.Sensors.MICROPHONE, "mic_toggle_enabled")) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_MIC_PRIVACY,
+                R.drawable.ic_qs_tile_mic_access,
+                context.getString(R.string.tile_mic_privacy),
+                iconOffRes = R.drawable.ic_qs_tile_mic_access_off,
+            ))
+        }
+        if (hasManagedProfile()) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_WORK_PROFILE,
+                R.drawable.ic_qs_tile_work_mode,
+                context.getString(R.string.tile_work_profile),
+            ))
+        }
+        if (tetheringSupported) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_USB_TETHER,
+                R.drawable.ic_qs_tile_usb_tether,
+                context.getString(R.string.tile_usb_tether),
+            ))
+        }
+        if (runCatching {
+                LineageHardwareManager.getInstance(context)
+                    .isSupported(LineageHardwareManager.FEATURE_READING_ENHANCEMENT)
+            }.getOrDefault(false)) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_READING_MODE,
+                R.drawable.ic_qs_tile_reader,
+                context.getString(R.string.tile_reading_mode),
+            ))
+        }
         powerShareHal()?.let { hal ->
             powerShare = hal
             refreshPowerShare()
