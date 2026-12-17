@@ -494,16 +494,6 @@ class TileRepository @Inject constructor(
         )
 
         add(
-            ToggleableTile(
-                id = "fps_info",
-                label = context.getString(R.string.tile_fps_info),
-                icon = R.drawable.ic_qs_tile_fps_info,
-                state = mutableStateOf(appSettings.showFps),
-                setter = { appSettings.showFps = it }
-            )
-        )
-
-        add(
             FixedActionTile(
                 id = "settings",
                 label = context.getString(R.string.tile_settings),
