@@ -82,6 +82,7 @@ class SessionService : Hilt_SessionService() {
     private lateinit var platform: AxPlatformClient
     private lateinit var refreshRateLock: RefreshRateLock
     private lateinit var crosshairController: CrosshairController
+    private lateinit var sessionSummary: SessionSummary
 
     private var dndEnabledByUs = false
     private var previousDndFilter = NotificationManager.INTERRUPTION_FILTER_ALL
@@ -106,6 +107,7 @@ class SessionService : Hilt_SessionService() {
 
         refreshRateLock = RefreshRateLock(this, windowManager)
         crosshairController = CrosshairController(this, windowManager, appSettings)
+        sessionSummary = SessionSummary(this)
         tileRepository.onRefreshRateLockChanged = { rate ->
             if (currentPackage != null) refreshRateLock.apply(rate)
         }
@@ -169,6 +171,7 @@ class SessionService : Hilt_SessionService() {
         ThreeFingerStateService.update(this, packageName)
         
         session.register(packageName)
+        sessionSummary.start(packageName)
         thread(name = "GameOptimization") { optimizationManager.optimizeGameLaunch(packageName) }
         
         applyGameModeConfig(packageName)
@@ -189,7 +192,7 @@ class SessionService : Hilt_SessionService() {
         Log.i(TAG, "Stopping game session")
 
         sidebar.onGameLeave()
-        fpsInteractor.stopSession()
+        sessionSummary.finish(fpsInteractor.stopSession(), appSettings.sessionSummary)
         crosshairController.hide()
         refreshRateLock.release()
         session.unregister()

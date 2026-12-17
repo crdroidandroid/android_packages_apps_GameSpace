@@ -33,6 +33,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+data class FpsStats(val avg: Float, val min: Float, val max: Float)
+
 @Singleton
 class FpsInteractor @Inject constructor(context: Context) {
 
@@ -57,6 +59,11 @@ class FpsInteractor @Inject constructor(context: Context) {
     private var graphActive = false
     private var registeredTaskId = INVALID_TASK_ID
 
+    private var sessionSum = 0.0
+    private var sessionCount = 0
+    private var sessionMin = Float.MAX_VALUE
+    private var sessionMax = 0f
+
     // SurfaceFlinger reports to only one callback per task, so the bar and the graph share this one
     private val fpsCallback = object : TaskFpsCallback() {
         override fun onFpsReported(fps: Float) {
@@ -73,6 +80,7 @@ class FpsInteractor @Inject constructor(context: Context) {
     // Tracks the graph for the whole session so the panel opens with history
     fun startSession(packageName: String, trackGraph: Boolean) {
         gamePackage = packageName
+        resetSessionStats()
         setGraphTracking(trackGraph)
         sessionJob?.cancel()
         // The game task may not exist yet at launch, so keep resolving it
@@ -80,17 +88,18 @@ class FpsInteractor @Inject constructor(context: Context) {
             while (isActive) {
                 delay(SAMPLE_INTERVAL_MS)
                 updateRegistration()
-                if (graphActive) sample()
+                sample()
             }
         }
     }
 
-    fun stopSession() {
+    fun stopSession(): FpsStats? {
         sessionJob?.cancel()
         sessionJob = null
         gamePackage = null
         setGraphTracking(false)
         unregister()
+        return sessionStats()
     }
 
     fun setGraphTracking(enabled: Boolean) {
@@ -101,15 +110,40 @@ class FpsInteractor @Inject constructor(context: Context) {
     }
 
     private fun sample() {
-        _maxFps.value = wm.defaultDisplay?.refreshRate?.takeIf { it > 0f } ?: 60f
         // SurfaceFlinger only reports while compositing, so silence means no new frames
         val fps = latestFps.getAndSet(null) ?: 0f
+        recordSessionFps(fps)
+        if (!graphActive) return
+        _maxFps.value = wm.defaultDisplay?.refreshRate?.takeIf { it > 0f } ?: 60f
         _fpsHistory.update { (it + fps).takeLast(HISTORY_SIZE) }
     }
 
     @Synchronized
+    private fun recordSessionFps(fps: Float) {
+        if (fps <= 0f) return
+        sessionSum += fps
+        sessionCount++
+        sessionMin = minOf(sessionMin, fps)
+        sessionMax = maxOf(sessionMax, fps)
+    }
+
+    @Synchronized
+    private fun resetSessionStats() {
+        sessionSum = 0.0
+        sessionCount = 0
+        sessionMin = Float.MAX_VALUE
+        sessionMax = 0f
+    }
+
+    @Synchronized
+    private fun sessionStats(): FpsStats? {
+        if (sessionCount == 0) return null
+        return FpsStats((sessionSum / sessionCount).toFloat(), sessionMin, sessionMax)
+    }
+
+    @Synchronized
     private fun updateRegistration() {
-        if (!graphActive && fpsListener == null) {
+        if (gamePackage == null) {
             unregister()
             return
         }

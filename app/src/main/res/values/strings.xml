@@ -199,6 +199,14 @@
     <string name="game_memory_management_summary">Automatically clear background apps when launching games</string>
     <string name="game_cache_management_title">Cache Management</string>
     <string name="game_cache_management_summary_low_storage">Clear large game caches on launch when storage is low</string>
+    <string name="session_summary_setting_title">Session summary</string>
+    <string name="session_summary_setting_summary">Show play time, FPS, battery and temperature after each game</string>
+    <string name="session_summary_channel">Session summary</string>
+    <string name="session_summary_title">%1$s session</string>
+    <string name="session_summary_played">Played %1$s</string>
+    <string name="session_summary_fps">Avg %1$d FPS (min %2$d, max %3$d)</string>
+    <string name="session_summary_battery">Battery used: %1$d%%</string>
+    <string name="session_summary_temperature">Peak temperature: %1$d°C</string>
     <string name="game_memory_freed">Freed %1$s of memory</string>
     <string name="game_memory_optimal">System in optimal condition</string>
 

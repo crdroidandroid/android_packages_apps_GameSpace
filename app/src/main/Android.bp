@@ -59,8 +59,17 @@ android_app {
     },
 
     required: [
-        "privapp_whitelist_com.crdroid.gamespace.xml"
+        "default-permissions_com.crdroid.gamespace.xml",
+        "privapp_whitelist_com.crdroid.gamespace.xml",
     ],
+}
+
+prebuilt_etc_xml {
+    name: "default-permissions_com.crdroid.gamespace.xml",
+    src: "default-permissions_com.crdroid.gamespace.xml",
+    system_ext_specific: true,
+    filename_from_src: true,
+    sub_dir: "default-permissions",
 }
 
 prebuilt_etc_xml {

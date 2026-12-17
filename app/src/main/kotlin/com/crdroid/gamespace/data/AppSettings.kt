@@ -139,6 +139,10 @@ class AppSettings @Inject constructor(private val context: Context) {
         get() = db.getBoolean(KEY_LOCK_GESTURE, false)
         set(value) = db.edit().putBoolean(KEY_LOCK_GESTURE, value).apply()
 
+    var sessionSummary: Boolean
+        get() = db.getBoolean(KEY_SESSION_SUMMARY, true)
+        set(value) = db.edit().putBoolean(KEY_SESSION_SUMMARY, value).apply()
+
     var stayAwake
         get() = db.getBoolean(KEY_STAY_AWAKE, false)
         set(value) = db.edit().putBoolean(KEY_STAY_AWAKE, value).apply()
@@ -156,6 +160,7 @@ class AppSettings @Inject constructor(private val context: Context) {
         const val KEY_AUTO_BRIGHTNESS_DISABLE = "gamespace_auto_brightness_disabled"
         const val KEY_3SCREENSHOT_DISABLE = "gamespace_tfgesture_disabled"
         const val KEY_STAY_AWAKE = "gamespace_stay_awake"
+        const val KEY_SESSION_SUMMARY = "gamespace_session_summary"
         const val KEY_DANMAKU_NOTIFICATION_MODE = "gamespace_danmaku_notification_mode"
         const val KEY_CALLS_MODE = "gamespace_calls_mode"
         const val KEY_RINGER_MODE = "gamespace_ringer_mode"

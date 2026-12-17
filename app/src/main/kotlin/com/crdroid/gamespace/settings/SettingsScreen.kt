@@ -112,6 +112,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
     val stayAwake by prefs.booleanState(AppSettings.KEY_STAY_AWAKE, false)
     val refreshRate by prefs.stringState(AppSettings.KEY_REFRESH_RATE_LOCK, "0")
     val noPulseHaptics by prefs.booleanState(AppSettings.KEY_PULSE_BASS_DISABLE, true)
+    val sessionSummary by prefs.booleanState(AppSettings.KEY_SESSION_SUMMARY, true)
     val bypassCharge by viewModel.bypassCharge.collectAsState()
     val noLock = stringResource(R.string.refresh_rate_lock_none)
     val rateOptions = listOf("0" to noLock) + viewModel.refreshRates.map {
@@ -169,6 +170,15 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                     onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_PULSE_BASS_DISABLE, it) } },
                 )
             }
+        }
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.session_summary_setting_title),
+                summary = stringResource(R.string.session_summary_setting_summary),
+                icon = R.drawable.materialsymbols_ic_insights_rounded_filled,
+                checked = sessionSummary,
+                onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_SESSION_SUMMARY, it) } },
+            )
         }
     }
 }
