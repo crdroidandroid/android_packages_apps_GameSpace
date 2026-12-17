@@ -29,6 +29,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -36,10 +37,9 @@ import kotlinx.coroutines.launch
 class FpsInteractor @Inject constructor(context: Context) {
 
     private val wm = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
-    private val taskManager = ActivityTaskManager.getService()
 
     private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    private var sampler: Job? = null
+    private var sessionJob: Job? = null
 
     private val _fpsHistory = MutableStateFlow<List<Float>>(emptyList())
     val fpsHistory: StateFlow<List<Float>> get() = _fpsHistory
@@ -51,7 +51,9 @@ class FpsInteractor @Inject constructor(context: Context) {
 
     @Volatile
     private var fpsListener: ((Float) -> Unit)? = null
+    @Volatile
     private var gamePackage: String? = null
+    @Volatile
     private var graphActive = false
     private var registeredTaskId = INVALID_TASK_ID
 
@@ -72,35 +74,37 @@ class FpsInteractor @Inject constructor(context: Context) {
     fun startSession(packageName: String, trackGraph: Boolean) {
         gamePackage = packageName
         setGraphTracking(trackGraph)
+        sessionJob?.cancel()
+        // The game task may not exist yet at launch, so keep resolving it
+        sessionJob = coroutineScope.launch {
+            while (isActive) {
+                delay(SAMPLE_INTERVAL_MS)
+                updateRegistration()
+                if (graphActive) sample()
+            }
+        }
     }
 
     fun stopSession() {
-        setGraphTracking(false)
+        sessionJob?.cancel()
+        sessionJob = null
         gamePackage = null
-        updateRegistration()
+        setGraphTracking(false)
+        unregister()
     }
 
     fun setGraphTracking(enabled: Boolean) {
-        sampler?.cancel()
-        sampler = null
         graphActive = enabled
         _fpsHistory.value = emptyList()
         latestFps.set(null)
         updateRegistration()
-        if (!enabled) return
-        sampler = coroutineScope.launch {
-            val history = ArrayDeque<Float>(HISTORY_SIZE)
-            while (isActive) {
-                delay(SAMPLE_INTERVAL_MS)
-                updateRegistration()
-                _maxFps.value = wm.defaultDisplay?.refreshRate?.takeIf { it > 0f } ?: 60f
-                // SurfaceFlinger only reports while compositing, so silence means no new frames
-                val fps = latestFps.getAndSet(null) ?: 0f
-                if (history.size >= HISTORY_SIZE) history.removeFirst()
-                history.addLast(fps)
-                _fpsHistory.value = history.toList()
-            }
-        }
+    }
+
+    private fun sample() {
+        _maxFps.value = wm.defaultDisplay?.refreshRate?.takeIf { it > 0f } ?: 60f
+        // SurfaceFlinger only reports while compositing, so silence means no new frames
+        val fps = latestFps.getAndSet(null) ?: 0f
+        _fpsHistory.update { (it + fps).takeLast(HISTORY_SIZE) }
     }
 
     @Synchronized
@@ -119,17 +123,15 @@ class FpsInteractor @Inject constructor(context: Context) {
     }
 
     private fun gameTaskId(): Int? {
-        val pkg = gamePackage
-        if (pkg != null) {
-            runCatching {
-                ActivityTaskManager.getInstance().getTasks(MAX_TASKS).firstOrNull {
-                    it.baseActivity?.packageName == pkg || it.topActivity?.packageName == pkg
-                }?.taskId
-            }.getOrNull()?.let { return it }
-        }
-        return taskManager?.focusedRootTaskInfo?.taskId
+        val pkg = gamePackage ?: return null
+        return runCatching {
+            ActivityTaskManager.getInstance().getTasks(MAX_TASKS).firstOrNull {
+                it.baseActivity?.packageName == pkg || it.topActivity?.packageName == pkg
+            }?.taskId
+        }.getOrNull()
     }
 
+    @Synchronized
     private fun unregister() {
         if (registeredTaskId == INVALID_TASK_ID) return
         runCatching { wm.unregisterTaskFpsCallback(fpsCallback) }
