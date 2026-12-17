@@ -40,6 +40,9 @@ import javax.inject.Singleton
 import kotlin.concurrent.thread
 import vendor.lineage.powershare.IPowerShare
 
+// Same check as SystemUI's one-handed mode tile
+private const val SUPPORT_ONE_HANDED_MODE = "ro.support_one_handed_mode"
+
 interface TileAction {
     val id: String
     val label: String
@@ -381,11 +384,13 @@ class TileRepository @Inject constructor(
             context.getString(R.string.tile_reduce_brightness),
             iconOffRes = R.drawable.ic_qs_tile_reduce_brightness_off,
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_ONE_HANDED_MODE,
-            R.drawable.ic_qs_tile_one_handed,
-            context.getString(R.string.tile_one_handed),
-        ))
+        if (SystemProperties.getBoolean(SUPPORT_ONE_HANDED_MODE, false)) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_ONE_HANDED_MODE,
+                R.drawable.ic_qs_tile_one_handed,
+                context.getString(R.string.tile_one_handed),
+            ))
+        }
         add(platformTile(
             AxPlatformClient.FEATURE_HEADS_UP,
             R.drawable.ic_qs_tile_heads_up,
