@@ -113,6 +113,12 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
     val refreshRate by prefs.stringState(AppSettings.KEY_REFRESH_RATE_LOCK, "0")
     val noPulseHaptics by prefs.booleanState(AppSettings.KEY_PULSE_BASS_DISABLE, true)
     val sessionSummary by prefs.booleanState(AppSettings.KEY_SESSION_SUMMARY, true)
+    val heatWarning by prefs.booleanState(AppSettings.KEY_HEAT_WARNING, true)
+    val heatTemp by prefs.observe(AppSettings.KEY_HEAT_WARNING_TEMP) {
+        getInt(AppSettings.KEY_HEAT_WARNING_TEMP, AppSettings.DEFAULT_HEAT_WARNING_TEMP)
+    }
+    val heatBatteryMode by prefs.booleanState(AppSettings.KEY_HEAT_BATTERY_MODE, false)
+    val context = LocalContext.current
     val bypassCharge by viewModel.bypassCharge.collectAsState()
     val noLock = stringResource(R.string.refresh_rate_lock_none)
     val rateOptions = listOf("0" to noLock) + viewModel.refreshRates.map {
@@ -178,6 +184,36 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                 icon = R.drawable.materialsymbols_ic_insights_rounded_filled,
                 checked = sessionSummary,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_SESSION_SUMMARY, it) } },
+            )
+        }
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.heat_warning_title),
+                summary = stringResource(R.string.heat_warning_summary),
+                icon = R.drawable.materialsymbols_ic_device_thermostat_rounded_filled,
+                checked = heatWarning,
+                onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_HEAT_WARNING, it) } },
+            )
+        }
+        item {
+            SliderPreference(
+                title = stringResource(R.string.heat_warning_temp_title),
+                icon = R.drawable.materialsymbols_ic_thermostat_rounded_filled,
+                value = heatTemp,
+                range = 40..55,
+                format = { context.getString(R.string.heat_warning_temp_entry, it) },
+                onValueChange = { prefs.edit { putInt(AppSettings.KEY_HEAT_WARNING_TEMP, it) } },
+                enabled = heatWarning,
+            )
+        }
+        item {
+            SwitchPreference(
+                title = stringResource(R.string.heat_battery_mode_title),
+                summary = stringResource(R.string.heat_battery_mode_summary),
+                icon = R.drawable.ic_energy_savings_leaf,
+                checked = heatBatteryMode,
+                onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_HEAT_BATTERY_MODE, it) } },
+                enabled = heatWarning,
             )
         }
     }

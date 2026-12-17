@@ -83,6 +83,7 @@ class SessionService : Hilt_SessionService() {
     private lateinit var refreshRateLock: RefreshRateLock
     private lateinit var crosshairController: CrosshairController
     private lateinit var sessionSummary: SessionSummary
+    private lateinit var heatMonitor: HeatMonitor
 
     private var dndEnabledByUs = false
     private var previousDndFilter = NotificationManager.INTERRUPTION_FILTER_ALL
@@ -108,6 +109,7 @@ class SessionService : Hilt_SessionService() {
         refreshRateLock = RefreshRateLock(this, windowManager)
         crosshairController = CrosshairController(this, windowManager, appSettings)
         sessionSummary = SessionSummary(this)
+        heatMonitor = HeatMonitor(this, appSettings, gameModeUtils)
         tileRepository.onRefreshRateLockChanged = { rate ->
             if (currentPackage != null) refreshRateLock.apply(rate)
         }
@@ -175,6 +177,7 @@ class SessionService : Hilt_SessionService() {
         thread(name = "GameOptimization") { optimizationManager.optimizeGameLaunch(packageName) }
         
         applyGameModeConfig(packageName)
+        heatMonitor.start()
         
         applyAutoDnd()
 
@@ -193,6 +196,7 @@ class SessionService : Hilt_SessionService() {
 
         sidebar.onGameLeave()
         sessionSummary.finish(fpsInteractor.stopSession(), appSettings.sessionSummary)
+        heatMonitor.stop()
         crosshairController.hide()
         refreshRateLock.release()
         session.unregister()

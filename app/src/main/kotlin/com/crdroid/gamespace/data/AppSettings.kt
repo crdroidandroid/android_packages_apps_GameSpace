@@ -143,6 +143,17 @@ class AppSettings @Inject constructor(private val context: Context) {
         get() = db.getBoolean(KEY_SESSION_SUMMARY, true)
         set(value) = db.edit().putBoolean(KEY_SESSION_SUMMARY, value).apply()
 
+    var heatWarning: Boolean
+        get() = db.getBoolean(KEY_HEAT_WARNING, true)
+        set(value) = db.edit().putBoolean(KEY_HEAT_WARNING, value).apply()
+
+    val heatWarningTemp: Int
+        get() = db.getInt(KEY_HEAT_WARNING_TEMP, DEFAULT_HEAT_WARNING_TEMP)
+
+    var heatBatteryMode: Boolean
+        get() = db.getBoolean(KEY_HEAT_BATTERY_MODE, false)
+        set(value) = db.edit().putBoolean(KEY_HEAT_BATTERY_MODE, value).apply()
+
     var stayAwake
         get() = db.getBoolean(KEY_STAY_AWAKE, false)
         set(value) = db.edit().putBoolean(KEY_STAY_AWAKE, value).apply()
@@ -161,6 +172,10 @@ class AppSettings @Inject constructor(private val context: Context) {
         const val KEY_3SCREENSHOT_DISABLE = "gamespace_tfgesture_disabled"
         const val KEY_STAY_AWAKE = "gamespace_stay_awake"
         const val KEY_SESSION_SUMMARY = "gamespace_session_summary"
+        const val KEY_HEAT_WARNING = "gamespace_heat_warning"
+        const val KEY_HEAT_WARNING_TEMP = "gamespace_heat_warning_temp"
+        const val KEY_HEAT_BATTERY_MODE = "gamespace_heat_battery_mode"
+        const val DEFAULT_HEAT_WARNING_TEMP = 45
         const val KEY_DANMAKU_NOTIFICATION_MODE = "gamespace_danmaku_notification_mode"
         const val KEY_CALLS_MODE = "gamespace_calls_mode"
         const val KEY_RINGER_MODE = "gamespace_ringer_mode"

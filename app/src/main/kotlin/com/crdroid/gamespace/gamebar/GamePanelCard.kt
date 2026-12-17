@@ -214,9 +214,7 @@ fun GamePanelCard(
             }.getOrNull()
         }
     }
-    var selectedMode by remember {
-        mutableStateOf(fromSystemGameMode(gameModeUtils.activeGame?.mode ?: GameManager.GAME_MODE_STANDARD))
-    }
+    val selectedMode = fromSystemGameMode(gameModeUtils.activeGame?.mode ?: GameManager.GAME_MODE_STANDARD)
     var editing by remember { mutableStateOf(false) }
 
     val resolvedMaxHeight = if (maxHeight != Dp.Unspecified) maxHeight else {
@@ -256,7 +254,6 @@ fun GamePanelCard(
                     apps = apps,
                     selectedMode = selectedMode,
                     onModeChange = { mode ->
-                        selectedMode = mode
                         gameModeUtils.setActiveGameMode(systemSettings, mode.toSystemGameMode())
                     },
                     interactor = interactor,
@@ -295,7 +292,7 @@ private fun PanelDashboard(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         PanelHeader(title, icon, onEdit, onDismiss)
-        PanelStatus(selectedMode)
+        PanelStatus(selectedMode, appSettings.heatWarningTemp.takeIf { appSettings.heatWarning })
         if (apps.isNotEmpty()) {
             QuickStartAppStrip(apps, onDismiss)
         }
@@ -370,7 +367,7 @@ private fun PanelHeader(
 }
 
 @Composable
-private fun PanelStatus(mode: GameMode) {
+private fun PanelStatus(mode: GameMode, hotTempC: Int?) {
     val battery = rememberBatteryInfo()
     val batteryIcon = when {
         battery.charging -> R.drawable.materialsymbols_ic_battery_charging_full_rounded_filled
@@ -393,6 +390,7 @@ private fun PanelStatus(mode: GameMode) {
         StatusChip(
             painterResource(R.drawable.materialsymbols_ic_device_thermostat_rounded_filled),
             "${battery.temperatureC.roundToInt()}°",
+            alert = hotTempC != null && battery.temperatureC >= hotTempC,
         )
         StatusChip(
             rememberVectorPainter(mode.icon),
@@ -403,12 +401,20 @@ private fun PanelStatus(mode: GameMode) {
 }
 
 @Composable
-private fun StatusChip(icon: Painter, text: String, highlighted: Boolean = false) {
+private fun StatusChip(icon: Painter, text: String, highlighted: Boolean = false, alert: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     Surface(
         shape = CircleShape,
-        color = if (highlighted) colors.secondaryContainer else colors.surfaceContainerHighest,
-        contentColor = if (highlighted) colors.onSecondaryContainer else colors.onSurfaceVariant,
+        color = when {
+            alert -> colors.errorContainer
+            highlighted -> colors.secondaryContainer
+            else -> colors.surfaceContainerHighest
+        },
+        contentColor = when {
+            alert -> colors.onErrorContainer
+            highlighted -> colors.onSecondaryContainer
+            else -> colors.onSurfaceVariant
+        },
     ) {
         Row(
             modifier = Modifier
