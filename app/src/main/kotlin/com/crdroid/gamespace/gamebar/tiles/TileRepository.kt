@@ -17,6 +17,7 @@ package com.crdroid.gamespace.gamebar.tiles
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.ServiceManager
 import android.os.SystemProperties
@@ -351,11 +352,13 @@ class TileRepository @Inject constructor(
             context.getString(R.string.tile_hotspot),
             iconOffRes = R.drawable.ic_qs_tile_hotspot_off,
         ))
-        add(platformTile(
-            AxPlatformClient.FEATURE_NFC,
-            R.drawable.ic_qs_tile_nfc,
-            context.getString(R.string.tile_nfc),
-        ))
+        if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_NFC)) {
+            add(platformTile(
+                AxPlatformClient.FEATURE_NFC,
+                R.drawable.ic_qs_tile_nfc,
+                context.getString(R.string.tile_nfc),
+            ))
+        }
         add(platformTile(
             AxPlatformClient.FEATURE_NIGHT_LIGHT,
             R.drawable.ic_qs_tile_night_light,
