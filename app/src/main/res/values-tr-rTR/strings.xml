@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">Hareketi kilitle</string>
     <string name="lock_gesture_summary">Oyun içindeyken ekran hareketlerini devre dışı bırak</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Tam ekran etkinliğini engelle</string>
-    <string name="suppress_fullscreen_intent_summary">Oyun içindeyken gelen aramalar gibi tam ekran etkinliklerinin görünmesini engelleyin</string>
     <!-- Per app settings -->
     <string name="per_app_title">Oyunu yapılandır</string>
     <string name="per_app_mode_title">Tercih edilen mod</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">USB hata ayıklamasını devre dışı bırak</string>
-    <string name="adb_disabled_summary">Oyun sırasında USB ADB hata ayıklamasını geçici olarak devre dışı bırakın</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Çağrı modu</string>
     <string name="in_game_calls_no_action">Eylem yok</string>
     <string name="in_game_calls_auto_answer">Otomatik cevaplama</string>
     <string name="in_game_calls_auto_reject">Otomatik reddet</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">%1$s kullanıcısından gelen arama</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">%1$s kullanıcısından gelen arama</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">Danmaku Bildirim modu</string>
     <string name="danmaku_notification_mode_summary">Oyun aktifken danmaku bullet yorumları olarak bildirim göster</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Arayüz menüsü şeffaflığı</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Baypas şarj</string>
     <string name="bypass_charge_enabled_summary">Oyun oynarken baypas şarjı etkinleştir</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Refresh rate</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Boşta simge opaklığı</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Otomatik Rahatsız Etme Modu</string>
     <string name="auto_dnd_summary">Oyun sırasında otomatik olarak Rahatsız Etme modunu etkinleştir ve çıkınca geri yükle</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Nabız bas titreşimlerini devre dışı bırak</string>
     <string name="pulse_bass_haptics_disabled_summary">Etkinse nabız bas titreşimlerini otomatik olarak devre dışı bırak</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
