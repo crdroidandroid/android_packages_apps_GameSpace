@@ -87,7 +87,7 @@ private fun OptimizationSettings(viewModel: SettingsViewModel) {
             SwitchPreference(
                 title = stringResource(R.string.game_memory_management_title),
                 summary = stringResource(R.string.game_memory_management_summary),
-                icon = R.drawable.materialsymbols_ic_memory_rounded_filled,
+                icon = R.drawable.ic_memory,
                 checked = memory,
                 onCheckedChange = viewModel::setMemoryManagement,
             )
@@ -96,7 +96,7 @@ private fun OptimizationSettings(viewModel: SettingsViewModel) {
             SwitchPreference(
                 title = stringResource(R.string.game_cache_management_title),
                 summary = stringResource(R.string.game_cache_management_summary_low_storage),
-                icon = R.drawable.materialsymbols_ic_cleaning_services_rounded_filled,
+                icon = R.drawable.ic_cleaning_services,
                 checked = cache,
                 onCheckedChange = viewModel::setCacheManagement,
             )
@@ -133,7 +133,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
             SwitchPreference(
                 title = stringResource(R.string.auto_brightness_disabled_title),
                 summary = stringResource(R.string.auto_brightness_disabled_summary),
-                icon = R.drawable.materialsymbols_ic_brightness_auto_rounded_filled,
+                icon = R.drawable.ic_brightness_auto,
                 checked = noAutoBrightness,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_AUTO_BRIGHTNESS_DISABLE, it) } },
             )
@@ -143,7 +143,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                 SwitchPreference(
                     title = stringResource(R.string.auto_outdoor_mode_disabled_title),
                     summary = stringResource(R.string.auto_outdoor_mode_disabled_summary),
-                    icon = R.drawable.materialsymbols_ic_wb_sunny_rounded_filled,
+                    icon = R.drawable.ic_wb_sunny,
                     checked = noAutoOutdoor,
                     onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_AUTO_OUTDOOR_MODE_DISABLE, it) } },
                 )
@@ -153,7 +153,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
             SwitchPreference(
                 title = stringResource(R.string.stay_awake_title),
                 summary = stringResource(R.string.stay_awake_summary),
-                icon = R.drawable.materialsymbols_ic_coffee_rounded_filled,
+                icon = R.drawable.ic_coffee,
                 checked = stayAwake,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_STAY_AWAKE, it) } },
             )
@@ -162,7 +162,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
             item {
                 ListPreference(
                     title = stringResource(R.string.refresh_rate_lock_title),
-                    icon = R.drawable.materialsymbols_ic_60fps_select_rounded_filled,
+                    icon = R.drawable.ic_60fps_select,
                     options = rateOptions,
                     value = refreshRate.takeIf { v -> rateOptions.any { it.first == v } } ?: "0",
                     onValueChange = { prefs.edit { putString(AppSettings.KEY_REFRESH_RATE_LOCK, it) } },
@@ -174,7 +174,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                 SwitchPreference(
                     title = stringResource(R.string.bypass_charge_enabled_title),
                     summary = stringResource(R.string.bypass_charge_enabled_summary),
-                    icon = R.drawable.materialsymbols_ic_battery_charging_full_rounded_filled,
+                    icon = R.drawable.ic_battery_charging_full,
                     checked = bypassCharge,
                     onCheckedChange = viewModel::setBypassCharge,
                 )
@@ -185,7 +185,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                 SwitchPreference(
                     title = stringResource(R.string.fast_charge_enabled_title),
                     summary = stringResource(R.string.fast_charge_enabled_summary),
-                    icon = R.drawable.materialsymbols_ic_bolt_rounded_filled,
+                    icon = R.drawable.ic_bolt,
                     checked = fastCharge,
                     onCheckedChange = {
                         if (it) {
@@ -202,7 +202,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                 SwitchPreference(
                     title = stringResource(R.string.pulse_bass_haptics_disabled_title),
                     summary = stringResource(R.string.pulse_bass_haptics_disabled_summary),
-                    icon = R.drawable.materialsymbols_ic_vibration_rounded_filled,
+                    icon = R.drawable.ic_vibration,
                     checked = noPulseHaptics,
                     onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_PULSE_BASS_DISABLE, it) } },
                 )
@@ -212,7 +212,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
             SwitchPreference(
                 title = stringResource(R.string.double_tap_sleep_disabled_title),
                 summary = stringResource(R.string.double_tap_sleep_disabled_summary),
-                icon = R.drawable.materialsymbols_ic_do_not_touch_rounded_filled,
+                icon = R.drawable.ic_do_not_touch,
                 checked = noDoubleTapSleep,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_DOUBLE_TAP_SLEEP_DISABLE, it) } },
             )
@@ -222,7 +222,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
                 SwitchPreference(
                     title = stringResource(R.string.high_touch_polling_rate_title),
                     summary = stringResource(R.string.high_touch_polling_rate_summary),
-                    icon = R.drawable.materialsymbols_ic_touch_app_rounded_filled,
+                    icon = R.drawable.ic_touch_app,
                     checked = highTouchPolling,
                     onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_HIGH_TOUCH_POLLING_RATE, it) } },
                 )
@@ -232,7 +232,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
             SwitchPreference(
                 title = stringResource(R.string.session_summary_setting_title),
                 summary = stringResource(R.string.session_summary_setting_summary),
-                icon = R.drawable.materialsymbols_ic_insights_rounded_filled,
+                icon = R.drawable.ic_insights,
                 checked = sessionSummary,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_SESSION_SUMMARY, it) } },
             )
@@ -241,7 +241,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
             SwitchPreference(
                 title = stringResource(R.string.heat_warning_title),
                 summary = stringResource(R.string.heat_warning_summary),
-                icon = R.drawable.materialsymbols_ic_device_thermostat_rounded_filled,
+                icon = R.drawable.ic_device_thermostat,
                 checked = heatWarning,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_HEAT_WARNING, it) } },
             )
@@ -249,7 +249,7 @@ private fun InGameSettings(viewModel: SettingsViewModel, prefs: SharedPreference
         item {
             SliderPreference(
                 title = stringResource(R.string.heat_warning_temp_title),
-                icon = R.drawable.materialsymbols_ic_thermostat_rounded_filled,
+                icon = R.drawable.ic_thermostat,
                 value = heatTemp,
                 range = 40..55,
                 format = { context.getString(R.string.heat_warning_temp_entry, it) },
@@ -303,7 +303,7 @@ private fun CallSettings(prefs: SharedPreferences) {
             SwitchPreference(
                 title = stringResource(R.string.auto_dnd_title),
                 summary = stringResource(R.string.auto_dnd_summary),
-                icon = R.drawable.materialsymbols_ic_do_not_disturb_on_rounded_filled,
+                icon = R.drawable.ic_do_not_disturb_on,
                 checked = autoDnd,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_AUTO_DND, it) } },
             )
@@ -311,7 +311,7 @@ private fun CallSettings(prefs: SharedPreferences) {
         item {
             ListPreference(
                 title = stringResource(R.string.ringer_mode_title),
-                icon = R.drawable.materialsymbols_ic_ring_volume_rounded_filled,
+                icon = R.drawable.ic_ring_volume,
                 options = options(R.array.ringer_mode_entries, R.array.ringer_mode_values),
                 value = ringerMode,
                 onValueChange = { prefs.edit { putString(AppSettings.KEY_RINGER_MODE, it) } },
@@ -321,7 +321,7 @@ private fun CallSettings(prefs: SharedPreferences) {
             SwitchPreference(
                 title = stringResource(R.string.call_overlay_enabled_title),
                 summary = stringResource(R.string.call_overlay_enabled_summary),
-                icon = R.drawable.materialsymbols_ic_call_rounded_filled,
+                icon = R.drawable.ic_call,
                 checked = callOverlay,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_CALL_OVERLAY_ENABLED, it) } },
             )
@@ -329,7 +329,7 @@ private fun CallSettings(prefs: SharedPreferences) {
         item {
             ListPreference(
                 title = stringResource(R.string.in_game_calls_title),
-                icon = R.drawable.materialsymbols_ic_phone_callback_rounded_filled,
+                icon = R.drawable.ic_phone_callback,
                 options = options(R.array.in_game_calls_entries, R.array.in_game_calls_values),
                 value = callsMode,
                 onValueChange = { prefs.edit { putString(AppSettings.KEY_CALLS_MODE, it) } },
@@ -338,7 +338,7 @@ private fun CallSettings(prefs: SharedPreferences) {
         item {
             SliderPreference(
                 title = stringResource(R.string.in_game_calls_delay_title),
-                icon = R.drawable.materialsymbols_ic_timer_rounded_filled,
+                icon = R.drawable.ic_timer,
                 value = callsDelay,
                 range = 0..10,
                 format = {
@@ -367,7 +367,7 @@ private fun OverlaySettings(viewModel: SettingsViewModel, prefs: SharedPreferenc
             SwitchPreference(
                 title = stringResource(R.string.three_screenshot_disabled_title),
                 summary = stringResource(R.string.three_screenshot_disabled_summary),
-                icon = R.drawable.materialsymbols_ic_swipe_rounded_filled,
+                icon = R.drawable.ic_swipe,
                 checked = noThreeFinger,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_3SCREENSHOT_DISABLE, it) } },
             )
@@ -376,7 +376,7 @@ private fun OverlaySettings(viewModel: SettingsViewModel, prefs: SharedPreferenc
             SwitchPreference(
                 title = stringResource(R.string.lock_gesture_title),
                 summary = stringResource(R.string.lock_gesture_summary),
-                icon = R.drawable.materialsymbols_ic_gesture_rounded_filled,
+                icon = R.drawable.ic_gesture,
                 checked = lockGesture,
                 onCheckedChange = { prefs.edit { putBoolean(AppSettings.KEY_LOCK_GESTURE, it) } },
             )
@@ -384,7 +384,7 @@ private fun OverlaySettings(viewModel: SettingsViewModel, prefs: SharedPreferenc
         item {
             SliderPreference(
                 title = stringResource(R.string.icon_idle_opacity_title),
-                icon = R.drawable.materialsymbols_ic_opacity_rounded_filled,
+                icon = R.drawable.ic_opacity,
                 value = idleAlpha,
                 range = 5..100,
                 step = 5,
@@ -395,7 +395,7 @@ private fun OverlaySettings(viewModel: SettingsViewModel, prefs: SharedPreferenc
         item {
             ListPreference(
                 title = stringResource(R.string.overlay_style_title),
-                icon = R.drawable.materialsymbols_ic_palette_rounded_filled,
+                icon = R.drawable.ic_palette,
                 options = options(R.array.overlay_style_entries, R.array.overlay_style_values),
                 value = overlayStyle,
                 onValueChange = { prefs.edit { putString(AppSettings.KEY_OVERLAY_STYLE, it) } },
@@ -405,7 +405,7 @@ private fun OverlaySettings(viewModel: SettingsViewModel, prefs: SharedPreferenc
             ClickablePreference(
                 title = stringResource(R.string.quick_start_apps_title),
                 summary = stringResource(R.string.quick_start_apps_summary),
-                icon = R.drawable.materialsymbols_ic_apps_rounded_filled,
+                icon = R.drawable.ic_apps,
                 onClick = {
                     viewModel.loadLauncherApps()
                     showQuickStart = true
@@ -434,7 +434,7 @@ private fun FastChargeWarningDialog(onDismiss: () -> Unit, onConfirm: () -> Unit
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        icon = { GameSpaceIcon(R.drawable.materialsymbols_ic_battery_alert_rounded_filled, contentDescription = null) },
+        icon = { GameSpaceIcon(R.drawable.ic_battery_alert, contentDescription = null) },
         title = { Text(stringResource(R.string.fast_charge_enabled_warning_title)) },
         text = { Text(stringResource(R.string.fast_charge_enabled_warning_message)) },
         confirmButton = {
@@ -459,7 +459,7 @@ private fun QuickStartDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        icon = { GameSpaceIcon(R.drawable.materialsymbols_ic_apps_rounded_filled, contentDescription = null) },
+        icon = { GameSpaceIcon(R.drawable.ic_apps, contentDescription = null) },
         title = { Text(stringResource(R.string.quick_start_apps_title)) },
         text = {
             if (apps == null) {
@@ -517,7 +517,7 @@ private fun LibrarySettings(
                 SwitchPreference(
                     title = stringResource(R.string.auto_game_detect_title),
                     summary = stringResource(R.string.auto_game_detect_summary),
-                    icon = R.drawable.materialsymbols_ic_auto_awesome_rounded_filled,
+                    icon = R.drawable.ic_auto_awesome,
                     checked = autoDetect,
                     onCheckedChange = viewModel::setAutoGameDetect,
                 )

@@ -530,7 +530,7 @@ class TileRepository @Inject constructor(
             ToggleableTile(
                 id = "notification",
                 label = context.getString(R.string.tile_danmaku),
-                icon = R.drawable.materialsymbols_ic_notifications_rounded_filled,
+                icon = R.drawable.ic_notifications,
                 state = mutableStateOf(appSettings.danmakuNotification),
                 setter = {
                     appSettings.danmakuNotification = it
@@ -543,7 +543,7 @@ class TileRepository @Inject constructor(
             ToggleableTile(
                 id = "stay_awake",
                 label = context.getString(R.string.tile_stay_awake),
-                icon = R.drawable.materialsymbols_ic_bedtime_rounded_filled,
+                icon = R.drawable.ic_bedtime,
                 state = mutableStateOf(appSettings.stayAwake),
                 setter = {
                     appSettings.stayAwake = it
@@ -556,7 +556,7 @@ class TileRepository @Inject constructor(
             ToggleableTile(
                 id = "crosshair",
                 label = context.getString(R.string.tile_crosshair),
-                icon = R.drawable.materialsymbols_ic_point_scan_rounded_filled,
+                icon = R.drawable.ic_point_scan,
                 state = isCrosshairEnabled,
                 setter = { appSettings.crosshairEnabled = it }
             )
@@ -566,7 +566,7 @@ class TileRepository @Inject constructor(
             FixedActionTile(
                 id = "settings",
                 label = context.getString(R.string.tile_settings),
-                icon = R.drawable.materialsymbols_ic_settings_rounded_filled,
+                icon = R.drawable.ic_settings,
                 action = {
                     val intent = Intent(Settings.ACTION_SETTINGS).apply {
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK
@@ -581,7 +581,7 @@ class TileRepository @Inject constructor(
             add(
                 RefreshRateTile(
                     id = "refresh_rate_lock",
-                    icon = R.drawable.materialsymbols_ic_60fps_select_rounded_filled,
+                    icon = R.drawable.ic_60fps_select,
                     rates = rates,
                     labelFor = {
                         if (it == 0) context.getString(R.string.tile_refresh_rate_lock)
@@ -604,7 +604,7 @@ class TileRepository @Inject constructor(
                 ToggleableTile(
                     id = "touch_boost",
                     label = context.getString(R.string.tile_touch_boost),
-                    icon = R.drawable.materialsymbols_ic_touch_app_rounded_filled,
+                    icon = R.drawable.ic_touch_app,
                     state = touchBoostState,
                     setter = {
                         val newVal = if (it) 1 else 0

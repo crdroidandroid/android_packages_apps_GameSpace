@@ -402,7 +402,7 @@ fun SwitchPreference(
                             id = if (it) {
                                 R.drawable.ic_check
                             } else {
-                                R.drawable.materialsymbols_ic_close_rounded_filled
+                                R.drawable.ic_close
                             },
                             contentDescription = null,
                             modifier = Modifier.size(SwitchDefaults.IconSize),

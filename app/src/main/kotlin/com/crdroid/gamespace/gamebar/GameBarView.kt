@@ -347,20 +347,20 @@ private fun VerticalPill(
             onClick = onToggleFps,
         )
         PillButton(
-            icon = R.drawable.materialsymbols_ic_dashboard_rounded_filled,
+            icon = R.drawable.ic_dashboard,
             contentDescription = stringResource(R.string.settings_title),
             onClick = onShowPanel,
         )
         PillButton(
-            icon = if (isLocked) R.drawable.materialsymbols_ic_lock_rounded_filled
-            else R.drawable.materialsymbols_ic_lock_open_rounded_filled,
+            icon = if (isLocked) R.drawable.ic_lock
+            else R.drawable.ic_lock_open,
             contentDescription = stringResource(R.string.lock_gesture_title),
             checked = isLocked,
             onClick = onToggleLock,
         )
         if (mapperEnabled) {
             PillButton(
-                icon = R.drawable.materialsymbols_ic_sports_esports_rounded_filled,
+                icon = R.drawable.ic_sports_esports,
                 contentDescription = stringResource(R.string.mapper_map_controls),
                 onClick = onMapControls,
             )

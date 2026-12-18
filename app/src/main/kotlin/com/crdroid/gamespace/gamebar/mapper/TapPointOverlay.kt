@@ -37,11 +37,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -63,6 +58,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -234,7 +230,7 @@ fun TapPointOverlay(
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 ),
             ) {
-                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.mapper_add_point))
+                Icon(painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.mapper_add_point))
             }
 
             if (selectedPointId != -1) {
@@ -248,7 +244,7 @@ fun TapPointOverlay(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
                 ) {
-                    Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.mapper_delete_point))
+                    Icon(painterResource(R.drawable.ic_delete), contentDescription = stringResource(R.string.mapper_delete_point))
                 }
             }
 
@@ -259,7 +255,7 @@ fun TapPointOverlay(
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             ) {
-                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.cancel))
+                Icon(painterResource(R.drawable.ic_close), contentDescription = stringResource(R.string.cancel))
             }
 
             FilledIconButton(
@@ -282,7 +278,7 @@ fun TapPointOverlay(
                     contentColor = MaterialTheme.colorScheme.onPrimary,
                 ),
             ) {
-                Icon(Icons.Default.Check, contentDescription = stringResource(R.string.save))
+                Icon(painterResource(R.drawable.ic_check), contentDescription = stringResource(R.string.save))
             }
         }
     }

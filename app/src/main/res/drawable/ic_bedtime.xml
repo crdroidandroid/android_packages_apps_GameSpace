@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M484,884.78Q399.04,884.78 324.71,852.42Q250.37,820.07 195.15,764.85Q139.93,709.63 107.58,635.29Q75.22,560.96 75.22,476Q75.22,349.2 145.66,245.43Q216.11,141.67 334.72,96.57Q360.78,85.7 384.21,101.11Q407.63,116.52 407.83,144.54Q407.22,227.15 436.62,302.24Q466.02,377.33 524.35,435.65Q582.67,493.98 657.64,523.26Q732.61,552.54 814.98,552.17Q845.04,552.61 860.29,574.58Q875.54,596.54 865.63,622.41Q819.72,741.46 715.86,813.12Q612,884.78 484,884.78Z" />
+</vector>

@@ -100,7 +100,7 @@ class PerAppSettingsActivity : Hilt_PerAppSettingsActivity() {
             item {
                 ListPreference(
                     title = stringResource(R.string.per_app_mode_title),
-                    icon = R.drawable.materialsymbols_ic_speed_rounded_filled,
+                    icon = R.drawable.ic_speed,
                     options = viewModel.gameModeOptions,
                     value = viewModel.preferredMode,
                     onValueChange = viewModel::updatePreferredMode,
@@ -110,7 +110,7 @@ class PerAppSettingsActivity : Hilt_PerAppSettingsActivity() {
                 item {
                     ListPreference(
                         title = stringResource(R.string.per_app_angle_title),
-                        icon = R.drawable.materialsymbols_ic_developer_board_rounded_filled,
+                        icon = R.drawable.ic_developer_board,
                         options = viewModel.angleDriverOptions,
                         value = viewModel.angleDriverChoice,
                         onValueChange = viewModel::updateAngleDriverChoice,
@@ -129,7 +129,7 @@ class PerAppSettingsActivity : Hilt_PerAppSettingsActivity() {
                     titleColor = MaterialTheme.colorScheme.error,
                     leading = {
                         GameSpaceIcon(
-                            R.drawable.materialsymbols_ic_delete_rounded_filled,
+                            R.drawable.ic_delete,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.padding(8.dp),

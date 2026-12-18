@@ -163,7 +163,7 @@ private fun CarouselItemScope.GameCard(
                     modifier = Modifier.size(40.dp),
                 ) {
                     GameSpaceIcon(
-                        R.drawable.materialsymbols_ic_play_arrow_rounded_filled,
+                        R.drawable.ic_play_arrow,
                         contentDescription = stringResource(R.string.launch_game),
                         modifier = Modifier.size(20.dp),
                     )
@@ -192,7 +192,7 @@ private fun CarouselItemScope.AddGameCard(onClick: () -> Unit, modifier: Modifie
             contentAlignment = Alignment.Center,
         ) {
             GameSpaceIcon(
-                R.drawable.materialsymbols_ic_add_rounded_filled,
+                R.drawable.ic_add,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(32.dp),

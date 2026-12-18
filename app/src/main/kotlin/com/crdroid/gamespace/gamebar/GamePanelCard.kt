@@ -30,6 +30,7 @@ import android.os.UserHandle
 import android.text.format.DateFormat
 import android.util.Log
 import android.view.HapticFeedbackConstants
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.collection.LruCache
 import androidx.compose.animation.AnimatedContent
@@ -75,12 +76,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ElectricBolt
-import androidx.compose.material.icons.filled.EnergySavingsLeaf
-import androidx.compose.material.icons.filled.SportsEsports
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -130,8 +125,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -361,12 +354,12 @@ private fun PanelHeader(
             )
         }
         GameSpaceTonalIconButton(
-            icon = R.drawable.materialsymbols_ic_edit_rounded_filled,
+            icon = R.drawable.ic_edit,
             contentDescription = stringResource(R.string.cd_edit_tiles),
             onClick = onEdit,
         )
         GameSpaceTonalIconButton(
-            icon = R.drawable.materialsymbols_ic_close_rounded_filled,
+            icon = R.drawable.ic_close,
             contentDescription = stringResource(R.string.cd_dismiss),
             onClick = onDismiss,
         )
@@ -384,13 +377,13 @@ private fun PanelStatus(mode: GameMode, hotTempC: Int?) {
         }
     }
     val batteryIcon = when {
-        battery.charging -> R.drawable.materialsymbols_ic_battery_charging_full_rounded_filled
-        battery.level >= 90 -> R.drawable.materialsymbols_ic_battery_android_full_rounded_filled
-        battery.level >= 70 -> R.drawable.materialsymbols_ic_battery_android_4_rounded_filled
-        battery.level >= 50 -> R.drawable.materialsymbols_ic_battery_android_3_rounded_filled
-        battery.level >= 30 -> R.drawable.materialsymbols_ic_battery_android_2_rounded_filled
-        battery.level >= 10 -> R.drawable.materialsymbols_ic_battery_android_1_rounded_filled
-        else -> R.drawable.materialsymbols_ic_battery_android_0_rounded_filled
+        battery.charging -> R.drawable.ic_battery_charging_full
+        battery.level >= 90 -> R.drawable.ic_battery_android_full
+        battery.level >= 70 -> R.drawable.ic_battery_android_4
+        battery.level >= 50 -> R.drawable.ic_battery_android_3
+        battery.level >= 30 -> R.drawable.ic_battery_android_2
+        battery.level >= 10 -> R.drawable.ic_battery_android_1
+        else -> R.drawable.ic_battery_android_0
     }
     Row(
         modifier = Modifier
@@ -402,19 +395,19 @@ private fun PanelStatus(mode: GameMode, hotTempC: Int?) {
             StatusChip(painterResource(batteryIcon), "${battery.level}%")
         }
         StatusChip(
-            painterResource(R.drawable.materialsymbols_ic_device_thermostat_rounded_filled),
+            painterResource(R.drawable.ic_device_thermostat),
             "${battery.temperatureC.roundToInt()}°",
             alert = hotTempC != null && battery.temperatureC >= hotTempC,
         )
         latencyMs?.let {
             StatusChip(
-                painterResource(R.drawable.materialsymbols_ic_network_ping_rounded_filled),
+                painterResource(R.drawable.ic_network_ping),
                 stringResource(R.string.latency_ms, it),
                 alert = it >= HIGH_LATENCY_MS,
             )
         }
         StatusChip(
-            rememberVectorPainter(mode.icon),
+            painterResource(mode.icon),
             stringResource(mode.label),
             highlighted = true,
         )
@@ -461,7 +454,7 @@ private fun BoostButton(onClick: () -> Unit) {
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         Icon(
-            painterResource(R.drawable.materialsymbols_ic_speed_rounded_filled),
+            painterResource(R.drawable.ic_speed),
             contentDescription = null,
             modifier = Modifier.size(18.dp),
         )
@@ -667,9 +660,9 @@ fun BrightnessSlider(interactor: BrightnessInteractor) {
     val interactionSource = remember { MutableInteractionSource() }
     val levelIcon = painterResource(
         when {
-            sliderPosition < 0.33f -> R.drawable.materialsymbols_ic_brightness_low_rounded_filled
-            sliderPosition < 0.66f -> R.drawable.materialsymbols_ic_brightness_medium_rounded_filled
-            else -> R.drawable.materialsymbols_ic_brightness_high_rounded_filled
+            sliderPosition < 0.33f -> R.drawable.ic_brightness_low
+            sliderPosition < 0.66f -> R.drawable.ic_brightness_medium
+            else -> R.drawable.ic_brightness_high
         }
     )
 
@@ -774,8 +767,8 @@ private fun AutoBrightnessButton(auto: Boolean, onClick: () -> Unit) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
                 painterResource(
-                    if (auto) R.drawable.materialsymbols_ic_brightness_auto_rounded_filled
-                    else R.drawable.materialsymbols_ic_brightness_7_rounded_filled
+                    if (auto) R.drawable.ic_brightness_auto
+                    else R.drawable.ic_brightness_7
                 ),
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
@@ -929,7 +922,7 @@ fun MusicControlsCard(controller: MusicController, modifier: Modifier = Modifier
                     )
                 } else {
                     GameSpaceIcon(
-                        R.drawable.materialsymbols_ic_music_note_rounded_filled,
+                        R.drawable.ic_music_note,
                         contentDescription = null,
                         tint = colors.onSecondaryContainer,
                         modifier = Modifier.size(24.dp),
@@ -969,20 +962,20 @@ fun MusicControlsCard(controller: MusicController, modifier: Modifier = Modifier
         }
         IconButton(onClick = controller::skipToPrevious, shapes = IconButtonDefaults.shapes()) {
             GameSpaceIcon(
-                R.drawable.materialsymbols_ic_skip_previous_rounded_filled,
+                R.drawable.ic_skip_previous,
                 contentDescription = stringResource(R.string.cd_previous_track),
             )
         }
         FilledIconButton(onClick = controller::togglePlayPause, shapes = IconButtonDefaults.shapes()) {
             GameSpaceIcon(
-                if (isPlaying) R.drawable.materialsymbols_ic_pause_rounded_filled
-                else R.drawable.materialsymbols_ic_play_arrow_rounded_filled,
+                if (isPlaying) R.drawable.ic_pause
+                else R.drawable.ic_play_arrow,
                 contentDescription = stringResource(if (isPlaying) R.string.cd_pause else R.string.cd_play),
             )
         }
         IconButton(onClick = controller::skipToNext, shapes = IconButtonDefaults.shapes()) {
             GameSpaceIcon(
-                R.drawable.materialsymbols_ic_skip_next_rounded_filled,
+                R.drawable.ic_skip_next,
                 contentDescription = stringResource(R.string.cd_next_track),
             )
         }
@@ -1033,7 +1026,7 @@ fun CrosshairCard(appSettings: AppSettings, modifier: Modifier = Modifier) {
                 modifier = Modifier.weight(1f),
             )
             GameSpaceIcon(
-                R.drawable.materialsymbols_ic_expand_more_rounded_filled,
+                R.drawable.ic_expand_more,
                 contentDescription = null,
                 tint = colors.onSurfaceVariant,
                 modifier = Modifier.graphicsLayer { rotationZ = chevron },
@@ -1144,7 +1137,7 @@ fun CrosshairCard(appSettings: AppSettings, modifier: Modifier = Modifier) {
                 modifier = Modifier.align(Alignment.End),
             ) {
                 GameSpaceIcon(
-                    R.drawable.materialsymbols_ic_restart_alt_rounded_filled,
+                    R.drawable.ic_restart_alt,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )
@@ -1227,7 +1220,7 @@ fun GameModeSelector(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                 ) {
-                    Icon(mode.icon, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Icon(painterResource(mode.icon), contentDescription = null, modifier = Modifier.size(20.dp))
                     Text(
                         text = stringResource(mode.label),
                         style = MaterialTheme.typography.labelSmall,
@@ -1577,7 +1570,7 @@ fun EditorGameTile(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    if (isAdded) Icons.Rounded.Remove else Icons.Rounded.Add,
+                    painterResource(if (isAdded) R.drawable.ic_remove else R.drawable.ic_add),
                     contentDescription = null,
                     tint = if (isAdded) colors.onError else colors.onPrimary,
                     modifier = Modifier.size(14.dp),
@@ -1619,7 +1612,7 @@ fun SettingToggleRow(
             onCheckedChange = onCheckedChange,
             thumbContent = {
                 GameSpaceIcon(
-                    if (checked) R.drawable.ic_check else R.drawable.materialsymbols_ic_close_rounded_filled,
+                    if (checked) R.drawable.ic_check else R.drawable.ic_close,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                 )
@@ -1715,10 +1708,10 @@ private fun getPercentage(value: Double, min: Float, max: Float): Double {
     return ((value - min) / (max - min)).coerceIn(0.0, 1.0)
 }
 
-enum class GameMode(@StringRes val label: Int, val icon: ImageVector) {
-    Balanced(R.string.game_mode_balanced, Icons.Filled.SportsEsports),
-    PowerSave(R.string.game_mode_battery, Icons.Filled.EnergySavingsLeaf),
-    Performance(R.string.game_mode_performance, Icons.Filled.ElectricBolt)
+enum class GameMode(@StringRes val label: Int, @DrawableRes val icon: Int) {
+    Balanced(R.string.game_mode_balanced, R.drawable.ic_sports_esports),
+    PowerSave(R.string.game_mode_battery, R.drawable.ic_energy_savings_leaf),
+    Performance(R.string.game_mode_performance, R.drawable.ic_electric_bolt)
 }
 
 fun GameMode.toSystemGameMode(): Int = when (this) {

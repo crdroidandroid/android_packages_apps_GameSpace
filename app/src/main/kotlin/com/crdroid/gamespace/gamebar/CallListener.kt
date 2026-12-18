@@ -41,10 +41,6 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -57,6 +53,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.*
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -477,7 +474,7 @@ fun CallOverlay(
                     .countdownRing { if (auto?.answer == false) autoProgress.value else 0f }
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Close,
+                    painter = painterResource(R.drawable.ic_close),
                     contentDescription = stringResource(R.string.cd_reject),
                     tint = Color.White.copy(alpha = pulseAlpha),
                     modifier = Modifier.size(28.dp)
@@ -504,7 +501,7 @@ fun CallOverlay(
                         .background(Color(0xFF4CAF50))
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Call,
+                        painter = painterResource(R.drawable.ic_call),
                         contentDescription = stringResource(R.string.cd_accept),
                         tint = Color.White.copy(alpha = pulseAlpha),
                         modifier = Modifier.size(28.dp)
@@ -548,7 +545,7 @@ fun CallOverlay(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Filled.KeyboardArrowDown,
+                    painter = painterResource(R.drawable.ic_keyboard_arrow_down),
                     contentDescription = stringResource(R.string.cd_dismiss),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp)

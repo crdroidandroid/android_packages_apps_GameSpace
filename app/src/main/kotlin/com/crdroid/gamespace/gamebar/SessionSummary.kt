@@ -120,7 +120,7 @@ class SessionSummary(private val context: Context) {
             )
         )
         val notification = Notification.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.materialsymbols_ic_sports_esports_rounded_filled)
+            .setSmallIcon(R.drawable.ic_sports_esports)
             .setContentTitle(context.getString(R.string.session_summary_title, title))
             .setContentText(summary)
             .setStyle(Notification.BigTextStyle().bigText(details))

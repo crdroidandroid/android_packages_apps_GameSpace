@@ -66,7 +66,7 @@ class AppSelectorActivity : Hilt_AppSelectorActivity() {
                                 placeholder = { Text(stringResource(R.string.generic_search)) },
                                 leadingIcon = {
                                     GameSpaceIcon(
-                                        R.drawable.materialsymbols_ic_search_rounded_filled,
+                                        R.drawable.ic_search,
                                         contentDescription = null,
                                     )
                                 },
