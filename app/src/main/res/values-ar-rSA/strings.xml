@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">قفل الايماءات</string>
     <string name="lock_gesture_summary">تعطيل إيماءات الشاشة أثناء اللعب</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">منع أحداث الشاشة الكاملة</string>
-    <string name="suppress_fullscreen_intent_summary">منع أحداث ملء الشاشة مثل المكالمات الواردة من الظهور أثناء اللعب</string>
     <!-- Per app settings -->
     <string name="per_app_title">ضبط اللعبة</string>
     <string name="per_app_mode_title">الوضع المفضل</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">تعطيل تصحيح أخطاء USB</string>
-    <string name="adb_disabled_summary">تعطيل مؤقت لوضع تصحيح أخطاء USB أثناء اللعب</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">وضع المكالمة</string>
     <string name="in_game_calls_no_action">بلا إجراء</string>
     <string name="in_game_calls_auto_answer">رد تلقائي</string>
     <string name="in_game_calls_auto_reject">رفض تلقائي</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">مكالمة متلقاة منذ %1$s</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">مكالمة مرفوضة منذ%1$s</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">وضع إشعار Danmaku</string>
     <string name="danmaku_notification_mode_summary">إظهار تنبيه Danmaku كما هو معروف باِسم تعليقات سريعة عندما تكون اللعبة نشطة</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">مستوى شفافية القائمة العائمة</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">تجاوز الشحن</string>
     <string name="bypass_charge_enabled_summary">تفعيل تجاوز الشحن أثناء لعب الألعاب</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Refresh rate</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">عتامة الأيقونة الخمول</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">عدم الإزعاج تلقائياً</string>
     <string name="auto_dnd_summary">تمكين DND تلقائياً أثناء اللعبة والاستعادة عند الانتهاء</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">تعطيل قواعد النبض اللمس</string>
     <string name="pulse_bass_haptics_disabled_summary">تعطيل قواعد النبض تلقائياً في حالة التمكين</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
