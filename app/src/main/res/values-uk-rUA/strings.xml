@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">Жест блокування</string>
     <string name="lock_gesture_summary">Вимкнути жести в грі</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Блокувати повноекранні сповіщення</string>
-    <string name="suppress_fullscreen_intent_summary">Запобігає появі повноекранних сповіщень, таких як вхідні дзвінки, під час гри</string>
     <!-- Per app settings -->
     <string name="per_app_title">Налаштувати гру</string>
     <string name="per_app_mode_title">Переважний режим</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Вимкнути налагодження USB</string>
-    <string name="adb_disabled_summary">Тимчасово вимкнути налагодження USB USB під час гри</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Режим виклику</string>
     <string name="in_game_calls_no_action">Немає дій</string>
     <string name="in_game_calls_auto_answer">Автовідповідач</string>
     <string name="in_game_calls_auto_reject">Відхилити автоматично</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">Отримано дзвінок від %1$s</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">Пропущений дзвінок від %1$s</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">Режим сповіщень Danmaku</string>
     <string name="danmaku_notification_mode_summary">Показувати сповіщення як Danmaku aka bullet коментарями під час гри активними</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Рівень непрозорості меню ігрового режиму</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Пряме живлення телефону</string>
     <string name="bypass_charge_enabled_summary">Увімкнути обхід зарядки під час гри</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Refresh rate</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Непрозорість значка в режимі очікування</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Автоматичний режим «Не турбувати»</string>
     <string name="auto_dnd_summary">Автоматично вмикати режим «Не турбувати» під час гри та відновлювати його після завершення</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Вимкнути пульсуючі бази по тактилі</string>
     <string name="pulse_bass_haptics_disabled_summary">Автоматично відключити пульсацію, якщо ввімкнено</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
