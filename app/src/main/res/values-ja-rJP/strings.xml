@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">ジェスチャーをロック</string>
     <string name="lock_gesture_summary">ゲーム中の画面ジェスチャーを無効にする</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">全画面表示イベントをブロック</string>
-    <string name="suppress_fullscreen_intent_summary">ゲーム中は着信通話のような全画面イベントが表示されないようにする</string>
     <!-- Per app settings -->
     <string name="per_app_title">ゲーム設定</string>
     <string name="per_app_mode_title">優先モード</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">USB デバッグを無効化</string>
-    <string name="adb_disabled_summary">ゲーム中に USB ADB デバッグを一時的に無効化</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">着信モード</string>
     <string name="in_game_calls_no_action">なし</string>
     <string name="in_game_calls_auto_answer">自動応答</string>
     <string name="in_game_calls_auto_reject">自動拒否</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">%1$s からの着信を受信しました</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">%1$s からの着信を拒否しました</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">弾幕通知モード</string>
     <string name="danmaku_notification_mode_summary">ゲーム中に弾幕コメントとして通知を表示する</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">オーバーレイメニューの不透明度</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">バイパス充電</string>
     <string name="bypass_charge_enabled_summary">ゲーム中にバイパス充電を有効にする</string>
@@ -149,6 +149,10 @@
     <string name="tile_refresh_rate_lock">リフレッシュレート</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">アイコンの不透明度</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">自動DND</string>
     <string name="auto_dnd_summary">ゲーム内でDNDを自動的に有効にし、完了時に復元します</string>
@@ -209,4 +213,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">低音ハプティクスを無効</string>
     <string name="pulse_bass_haptics_disabled_summary">有効な場合は自動的に低音ハプティクスを無効にする</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
