@@ -660,9 +660,9 @@ fun BrightnessSlider(interactor: BrightnessInteractor) {
     val interactionSource = remember { MutableInteractionSource() }
     val levelIcon = painterResource(
         when {
-            sliderPosition < 0.33f -> R.drawable.ic_brightness_low
-            sliderPosition < 0.66f -> R.drawable.ic_brightness_medium
-            else -> R.drawable.ic_brightness_high
+            sliderPosition <= 0.2f -> R.drawable.ic_brightness_low
+            sliderPosition >= 0.8f -> R.drawable.ic_brightness_full
+            else -> R.drawable.ic_brightness_medium
         }
     )
 
@@ -767,8 +767,8 @@ private fun AutoBrightnessButton(auto: Boolean, onClick: () -> Unit) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
                 painterResource(
-                    if (auto) R.drawable.ic_brightness_auto
-                    else R.drawable.ic_brightness_7
+                    if (auto) R.drawable.ic_brightness_auto_on
+                    else R.drawable.ic_brightness_auto_off
                 ),
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
