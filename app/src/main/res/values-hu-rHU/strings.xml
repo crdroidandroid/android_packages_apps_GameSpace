@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">Gesztusok gátlása</string>
     <string name="lock_gesture_summary">A képernyőgesztusok letiltása játék közben</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Teljes képernyős mód blokkolása</string>
-    <string name="suppress_fullscreen_intent_summary">Teljes képernyős események, mint például a bejövő hívás megjelenítésének megakadályozása</string>
     <!-- Per app settings -->
     <string name="per_app_title">Játék konfigurálása</string>
     <string name="per_app_mode_title">Preferált mód</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Az USB-hibakeresés tiltása</string>
-    <string name="adb_disabled_summary">Ideiglenesen kikapcsolja az USB ABD debugging-ot játék közben</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Hívás mód</string>
     <string name="in_game_calls_no_action">Nincs művelet</string>
     <string name="in_game_calls_auto_answer">Automata válasz</string>
     <string name="in_game_calls_auto_reject">Automata elutasítás</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">Hívás fogadva %1$s-tól</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">Hívás elutasítva %1$s-tól</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">Danmaku Értesítő mód</string>
     <string name="danmaku_notification_mode_summary">Értesítések danmakuként mutatása, avagy kommentek kilövése játék mód közben</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Átfedés menü átlátszósági szintje</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Bypass-töltés</string>
     <string name="bypass_charge_enabled_summary">Játék közben engedélyezi a Bypass-töltést</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Frissítési gyakoriság</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Ikon átlátszósága tétlen állapotban</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Auto ne zavarjanak mód</string>
     <string name="auto_dnd_summary">Automatikusan engedélyezi a ne zavarjanak módot játék közben, és visszaállíja ha befejezted</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Pulzáló basszus haptikus jelzések letiltása</string>
     <string name="pulse_bass_haptics_disabled_summary">A pulzáló basszus haptikus hangjának automatikus letiltása, ha engedélyezve van</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
