@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">Kunci gestur</string>
     <string name="lock_gesture_summary">Nonaktifkan gestur layar saat bermain game</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Blokir acara layar penuh</string>
-    <string name="suppress_fullscreen_intent_summary">Cegah acara layar penuh seperti panggilan masuk muncul saat dalam game</string>
     <!-- Per app settings -->
     <string name="per_app_title">Konfigurasi game</string>
     <string name="per_app_mode_title">Mode pilihan</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Nonaktifkan USB debugging</string>
-    <string name="adb_disabled_summary">Nonaktifkan sementara proses debug USB ADB saat di dalam game</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Mode panggilan</string>
     <string name="in_game_calls_no_action">Tidak ada tindakan</string>
     <string name="in_game_calls_auto_answer">Jawab otomatis</string>
     <string name="in_game_calls_auto_reject">Tolak otomatis</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">Menerima panggilan dari %1$s</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">Menolak panggilan dari %1$s</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">Mode Pemberitahuan Danmaku</string>
     <string name="danmaku_notification_mode_summary">Tampilkan notifikasi sebagai danmaku alias komentar bullet saat permainan aktif</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Tingkat opasitas hamparan menu</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Pengisian Bypass</string>
     <string name="bypass_charge_enabled_summary">Aktifkan pengisian daya bypass saat bermain game</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Refresh rate</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Opasitas ikon saat tidak aktif</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Mode Jangan Ganggu Otomatis</string>
     <string name="auto_dnd_summary">Secara otomatis mengaktifkan mode Jangan Ganggu (DND) saat bermain game dan menonaktifkannya kembali setelah selesai</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Nonaktifkan denyut haptik bass</string>
     <string name="pulse_bass_haptics_disabled_summary">Secara otomatis menonaktifkan denyut haptik bass jika diaktifkan</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
