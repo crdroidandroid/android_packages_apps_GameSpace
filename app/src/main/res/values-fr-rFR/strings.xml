@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">Gestes de verrouillage</string>
     <string name="lock_gesture_summary">Désactiver les gestes de l\'écran en jeu</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Bloquer les évènements plein écran</string>
-    <string name="suppress_fullscreen_intent_summary">Empêcher les événements plein écran comme montrer les appels entrants</string>
     <!-- Per app settings -->
     <string name="per_app_title">Configurer le jeu</string>
     <string name="per_app_mode_title">Mode préféré</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Désactiver le débogage USB</string>
-    <string name="adb_disabled_summary">Désactiver temporairement le débogage USB ADB pendant le jeu</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Mode d\'appels</string>
     <string name="in_game_calls_no_action">Pas d\'action</string>
     <string name="in_game_calls_auto_answer">Décrochage automatique</string>
     <string name="in_game_calls_auto_reject">Raccrochage automatique</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">Appel reçu de %1$s</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">Appel de %1$s rejeté</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">Mode de notification Danmaku</string>
     <string name="danmaku_notification_mode_summary">Afficher une notification en tant que danmaku (les commentaires flottants) lorsque le jeu est actif</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Niveau d\'opacité du menu de superposition</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Contournement de charge</string>
     <string name="bypass_charge_enabled_summary">Activer le chargement du bypass pendant les parties</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Refresh rate</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Opacité de l\'icône inactive</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Auto Ne pas déranger</string>
     <string name="auto_dnd_summary">Activer automatiquement le DND lorsque vous êtes en jeu et restaurer lorsque vous avez terminé</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Désactiver l\'impulsion tactile des basses</string>
     <string name="pulse_bass_haptics_disabled_summary">Désactiver automatiquement les tactiques de basse-basse si activée</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
