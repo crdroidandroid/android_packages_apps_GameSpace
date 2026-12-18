@@ -8,8 +8,8 @@
 package com.crdroid.gamespace.settings
 
 import android.content.SharedPreferences
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -43,21 +43,19 @@ import androidx.preference.PreferenceManager
 import com.crdroid.gamespace.R
 import com.crdroid.gamespace.data.AppSettings
 import com.crdroid.gamespace.ui.preferences.AppIcon
-import com.crdroid.gamespace.ui.preferences.BasePreference
 import com.crdroid.gamespace.ui.preferences.ClickablePreference
 import com.crdroid.gamespace.ui.preferences.DialogOptionRow
 import com.crdroid.gamespace.ui.preferences.ListPreference
 import com.crdroid.gamespace.ui.preferences.PreferenceGroup
+import com.crdroid.gamespace.ui.preferences.PreferenceGroupTitle
 import com.crdroid.gamespace.ui.preferences.SettingsList
 import com.crdroid.gamespace.ui.preferences.SettingsScaffold
 import com.crdroid.gamespace.ui.preferences.SliderPreference
 import com.crdroid.gamespace.ui.preferences.SwitchPreference
 import com.crdroid.gamespace.ui.theme.GameSpaceIcon
 import com.crdroid.gamespace.ui.theme.GameSpaceTextButton
-import com.crdroid.gamespace.ui.theme.GameSpaceTonalIconButton
 import com.crdroid.gamespace.ui.viewmodel.AppEntry
 import com.crdroid.gamespace.ui.viewmodel.SettingsViewModel
-import com.crdroid.gamespace.utils.GameModeUtils.Companion.describeGameMode
 
 @Composable
 fun SettingsScreen(
@@ -70,11 +68,11 @@ fun SettingsScreen(
     val prefs = remember { PreferenceManager.getDefaultSharedPreferences(context) }
     SettingsScaffold(title = stringResource(R.string.settings_title), onBack = onBack) { padding ->
         SettingsList(padding) {
+            item { LibrarySettings(viewModel, onAddGame, onConfigureGame) }
             item { OptimizationSettings(viewModel) }
             item { InGameSettings(viewModel, prefs) }
             item { CallSettings(prefs) }
             item { OverlaySettings(viewModel, prefs) }
-            item { LibrarySettings(viewModel, onAddGame, onConfigureGame) }
         }
     }
 }
@@ -502,45 +500,26 @@ private fun LibrarySettings(
     onAddGame: () -> Unit,
     onConfigureGame: (String) -> Unit,
 ) {
-    val context = LocalContext.current
     val autoDetect by viewModel.autoGameDetect.collectAsState()
     val games by viewModel.games.collectAsState()
 
-    PreferenceGroup(title = stringResource(R.string.game_list_title)) {
-        item {
-            SwitchPreference(
-                title = stringResource(R.string.auto_game_detect_title),
-                summary = stringResource(R.string.auto_game_detect_summary),
-                icon = R.drawable.materialsymbols_ic_auto_awesome_rounded_filled,
-                checked = autoDetect,
-                onCheckedChange = viewModel::setAutoGameDetect,
-            )
-        }
-        item {
-            ClickablePreference(
-                title = stringResource(R.string.add_game),
-                icon = R.drawable.materialsymbols_ic_library_add_rounded_filled,
-                onClick = onAddGame,
-            )
-        }
-        games.forEach { game ->
+    Column {
+        PreferenceGroupTitle(stringResource(R.string.game_list_title))
+        GameCarousel(
+            games = games,
+            onAddGame = onAddGame,
+            onConfigureGame = onConfigureGame,
+            onLaunchGame = viewModel::launchGame,
+            modifier = Modifier.padding(bottom = 12.dp),
+        )
+        PreferenceGroup {
             item {
-                BasePreference(
-                    title = game.label,
-                    summary = context.describeGameMode(game.mode),
-                    leading = { AppIcon(game.icon) },
-                    modifier = Modifier.clickable { onConfigureGame(game.packageName) },
-                    widget = if (game.launchable) {
-                        {
-                            GameSpaceTonalIconButton(
-                                icon = R.drawable.materialsymbols_ic_play_arrow_rounded_filled,
-                                contentDescription = stringResource(R.string.launch_game),
-                                onClick = { viewModel.launchGame(game.packageName) },
-                            )
-                        }
-                    } else {
-                        null
-                    },
+                SwitchPreference(
+                    title = stringResource(R.string.auto_game_detect_title),
+                    summary = stringResource(R.string.auto_game_detect_summary),
+                    icon = R.drawable.materialsymbols_ic_auto_awesome_rounded_filled,
+                    checked = autoDetect,
+                    onCheckedChange = viewModel::setAutoGameDetect,
                 )
             }
         }

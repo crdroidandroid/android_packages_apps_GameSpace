@@ -15,6 +15,9 @@ import android.os.SystemProperties
 import android.os.UserHandle
 import android.os.Vibrator
 import android.provider.Settings
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.crdroid.gamespace.data.GameOptimizationManager
@@ -25,7 +28,10 @@ import com.crdroid.gamespace.utils.GameModeUtils
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import androidx.palette.graphics.Palette
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -41,10 +47,13 @@ data class AppEntry(
 data class RegisteredGame(
     val packageName: String,
     val label: String,
-    val icon: Drawable?,
+    val icon: ImageBitmap,
+    val color: Int?,
     val mode: Int,
     val launchable: Boolean,
 )
+
+private data class GameArt(val version: Long, val icon: ImageBitmap, val color: Int?)
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
@@ -56,8 +65,12 @@ class SettingsViewModel @Inject constructor(
 
     private val pm = context.packageManager
 
-    private val _games = MutableStateFlow<List<RegisteredGame>>(emptyList())
+    private val _games = MutableStateFlow<List<RegisteredGame>?>(null)
     val games = _games.asStateFlow()
+
+    private val artCache = ConcurrentHashMap<String, GameArt>()
+    private var loadJob: Job? = null
+    private val iconSizePx = (ICON_SIZE_DP * context.resources.displayMetrics.density).toInt()
 
     private val _launcherApps = MutableStateFlow<List<AppEntry>?>(null)
     val launcherApps = _launcherApps.asStateFlow()
@@ -91,19 +104,37 @@ class SettingsViewModel @Inject constructor(
     val refreshRates: List<Int> = RefreshRateLock.availableRates(context)
 
     fun loadGames() {
-        viewModelScope.launch {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
             _games.value = withContext(Dispatchers.IO) {
-                systemSettings.userGames.mapNotNull { game ->
+                val userGames = systemSettings.userGames
+                artCache.keys.retainAll(userGames.map { it.packageName }.toSet())
+                userGames.mapNotNull { game ->
                     val info = appInfo(game.packageName) ?: return@mapNotNull null
+                    val art = gameArt(info)
                     RegisteredGame(
                         packageName = game.packageName,
                         label = info.loadLabel(pm).toString(),
-                        icon = info.loadIcon(pm),
+                        icon = art.icon,
+                        color = art.color,
                         mode = game.mode,
                         launchable = pm.getLaunchIntentForPackage(game.packageName) != null,
                     )
                 }.sortedBy { it.label.lowercase() }
             }
+        }
+    }
+
+    private fun gameArt(info: ApplicationInfo): GameArt {
+        val version = runCatching {
+            pm.getPackageInfo(info.packageName, PackageManager.PackageInfoFlags.of(0)).lastUpdateTime
+        }.getOrDefault(0L)
+        artCache[info.packageName]?.takeIf { it.version == version }?.let { return it }
+        val bitmap = info.loadIcon(pm).toBitmap(iconSizePx, iconSizePx)
+        val palette = Palette.from(bitmap).maximumColorCount(PALETTE_COLORS).generate()
+        val swatch = palette.vibrantSwatch ?: palette.dominantSwatch
+        return GameArt(version, bitmap.asImageBitmap(), swatch?.rgb).also {
+            artCache[info.packageName] = it
         }
     }
 
@@ -186,6 +217,8 @@ class SettingsViewModel @Inject constructor(
 
     companion object {
         private const val KEY_DENIED_LIST = "gamespace_denied_list"
+        private const val ICON_SIZE_DP = 80
+        private const val PALETTE_COLORS = 12
 
         fun queryLauncherApps(pm: PackageManager, exclude: Set<String> = emptySet()): List<AppEntry> {
             val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
