@@ -9,8 +9,8 @@
     <string name="settings_title">游戏空间</string>
     <string name="app_selector_label">选择您的游戏</string>
     <string name="in_game_preferences_title">游戏中选项</string>
-    <string name="calls_notifications_title">Calls &amp; notifications</string>
-    <string name="gestures_overlay_title">Gestures &amp; overlay</string>
+    <string name="calls_notifications_title">通话&amp;通知</string>
+    <string name="gestures_overlay_title">手势&amp;悬浮层</string>
     <string name="game_list_title">游戏列表</string>
     <string name="app_search_title">搜索</string>
     <string name="add_game">添加游戏</string>
@@ -36,22 +36,22 @@
     <string name="per_app_mode_title">首选模式</string>
     <string name="per_app_angle_title">使用 ANGLE 渲染器 (实验性)</string>
     <string name="per_app_unregister">从游戏列表中移除 %1$s</string>
-    <string name="per_app_angle_default">Default</string>
-    <string name="per_app_angle_native">Native</string>
+    <string name="per_app_angle_default">默认</string>
+    <string name="per_app_angle_native">原生</string>
     <!-- Disable ADB debugging -->
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">通话模式</string>
     <string name="in_game_calls_no_action">无操作</string>
     <string name="in_game_calls_auto_answer">自动接听</string>
     <string name="in_game_calls_auto_reject">自动挂断</string>
-    <string name="in_game_calls_delay_title">Auto-handle delay</string>
-    <string name="in_game_calls_delay_entry">%1$d s</string>
-    <string name="in_game_calls_delay_immediately">Immediately</string>
+    <string name="in_game_calls_delay_title">自动处理延迟</string>
+    <string name="in_game_calls_delay_entry">%1$d 秒</string>
+    <string name="in_game_calls_delay_immediately">立即</string>
     <string name="in_game_calls_received_number">收到了来自 %1$s 的来电</string>
-    <string name="in_game_call_answering_in">Answering in %1$d s</string>
-    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
-    <string name="in_game_call_incoming">Incoming call</string>
-    <string name="in_game_call_unknown">Unknown caller</string>
+    <string name="in_game_call_answering_in">%1$d 秒后自动接听</string>
+    <string name="in_game_call_rejecting_in">%1$d 秒后自动拒接</string>
+    <string name="in_game_call_incoming">来电</string>
+    <string name="in_game_call_unknown">未知来电</string>
     <string name="in_game_calls_rejected_number">拒绝了来自 %1$s 的来电</string>
     <!-- Danmaku Notification Mode -->
     <string name="danmaku_notification_mode_title">弹幕通知模式</string>
@@ -84,20 +84,20 @@
     <string name="game_profiles">用户资料</string>
     <string name="brightness_slider">亮度滑块</string>
     <string name="fps_graph">帧率图表</string>
-    <string name="fps_idle">Idle</string>
-    <string name="fps_stability">Stability %1$d%%</string>
-    <string name="latency_ms">%1$d ms</string>
-    <string name="music_controls">Music Controls</string>
-    <string name="music_nothing_playing">Nothing playing</string>
-    <string name="music_tap_to_play">Tap play to resume</string>
-    <string name="crosshair">Crosshair</string>
-    <string name="crosshair_style">Style</string>
-    <string name="crosshair_color">Color</string>
-    <string name="crosshair_size">Size</string>
-    <string name="crosshair_opacity">Opacity</string>
-    <string name="crosshair_offset_x">Horizontal offset</string>
-    <string name="crosshair_offset_y">Vertical offset</string>
-    <string name="crosshair_reset_position">Reset position</string>
+    <string name="fps_idle">空闲</string>
+    <string name="fps_stability">稳定性 %1$d%%</string>
+    <string name="latency_ms">%1$d 毫秒</string>
+    <string name="music_controls">音乐控制</string>
+    <string name="music_nothing_playing">暂无播放内容</string>
+    <string name="music_tap_to_play">点击播放以继续</string>
+    <string name="crosshair">准星</string>
+    <string name="crosshair_style">样式</string>
+    <string name="crosshair_color">颜色</string>
+    <string name="crosshair_size">大小</string>
+    <string name="crosshair_opacity">不透明度</string>
+    <string name="crosshair_offset_x">水平偏移</string>
+    <string name="crosshair_offset_y">垂直偏移</string>
+    <string name="crosshair_reset_position">重置位置</string>
     <string name="crosshair_value_dp">%1$d dp</string>
     <string name="crosshair_value_percent">%1$d%%</string>
     <string name="selected_tiles">已选磁贴</string>
@@ -111,7 +111,7 @@
     <string name="tile_wifi">Wi-Fi</string>
     <string name="tile_dnd">勿扰</string>
     <string name="tile_fps_info">帧率信息</string>
-    <string name="tile_crosshair">Crosshair</string>
+    <string name="tile_crosshair">准星</string>
     <string name="tile_auto_rotate">自动旋转</string>
     <string name="tile_boost_memory">内存增强</string>
     <string name="tile_settings">设置</string>
@@ -148,10 +148,10 @@
     <string name="tile_refresh_rate_lock">刷新率</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">图标闲置透明度</string>
-    <string name="overlay_style_title">Overlay style</string>
-    <string name="overlay_style_default">Default</string>
-    <string name="overlay_style_glass">Glass</string>
-    <string name="overlay_style_tinted">Tinted</string>
+    <string name="overlay_style_title">悬浮样式</string>
+    <string name="overlay_style_default">默认</string>
+    <string name="overlay_style_glass">玻璃</string>
+    <string name="overlay_style_tinted">着色</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">自动勿扰模式</string>
     <string name="auto_dnd_summary">游戏中自动启用勿扰模式，游戏结束后恢复</string>
@@ -164,10 +164,10 @@
     <string name="cd_reject">拒绝</string>
     <string name="cd_accept">同意</string>
     <string name="cd_caller_photo">来电者照片</string>
-    <string name="cd_previous_track">Previous track</string>
-    <string name="cd_next_track">Next track</string>
-    <string name="cd_play">Play</string>
-    <string name="cd_pause">Pause</string>
+    <string name="cd_previous_track">上一曲</string>
+    <string name="cd_next_track">下一曲</string>
+    <string name="cd_play">播放</string>
+    <string name="cd_pause">暂停</string>
     <string name="cd_dismiss">清除</string>
     <string name="cd_edit_tiles">编辑磁贴</string>
     <string name="cd_collapse">收起</string>
@@ -177,8 +177,8 @@
     <string name="game_memory_management_title">智能内存管理</string>
     <string name="game_memory_management_summary">启动游戏时自动清除后台应用</string>
     <string name="game_cache_management_title">缓存管理</string>
-    <string name="game_cache_management_summary_low_storage">Clear large game caches on launch when storage is low</string>
-    <string name="auto_outdoor_mode_disabled_title">Disable automatic outdoor mode</string>
+    <string name="game_cache_management_summary_low_storage">存储空间不足时，启动清理大型游戏缓存</string>
+    <string name="auto_outdoor_mode_disabled_title">关闭自动户外模式</string>
     <string name="auto_outdoor_mode_disabled_summary">Don\'t boost brightness and saturation in bright sunlight while gaming</string>
     <string name="fast_charge_enabled_title">Fast charge while gaming</string>
     <string name="fast_charge_enabled_summary">Keep fast charging on while playing with the charger plugged in</string>
