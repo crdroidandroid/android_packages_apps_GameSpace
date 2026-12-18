@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">锁定手势</string>
     <string name="lock_gesture_summary">游戏中禁用屏幕手势</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">屏蔽全屏事件</string>
-    <string name="suppress_fullscreen_intent_summary">在游戏中阻止全屏事件如来电时显示</string>
     <!-- Per app settings -->
     <string name="per_app_title">配置游戏</string>
     <string name="per_app_mode_title">首选模式</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">禁用 USB 调试</string>
-    <string name="adb_disabled_summary">游戏中暂时禁用 USB ADB 调试</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">通话模式</string>
     <string name="in_game_calls_no_action">无操作</string>
     <string name="in_game_calls_auto_answer">自动接听</string>
     <string name="in_game_calls_auto_reject">自动挂断</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">收到了来自 %1$s 的来电</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">拒绝了来自 %1$s 的来电</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">弹幕通知模式</string>
     <string name="danmaku_notification_mode_summary">游戏中以弹幕的形式显示通知</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">覆盖菜单不透明度级别</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">旁路供电</string>
     <string name="bypass_charge_enabled_summary">游戏时启用旁路供电</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">刷新率</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">图标闲置透明度</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">自动勿扰模式</string>
     <string name="auto_dnd_summary">游戏中自动启用勿扰模式，游戏结束后恢复</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">禁用脉冲低音触觉</string>
     <string name="pulse_bass_haptics_disabled_summary">如果启用，则自动禁用脉冲低音触觉反馈</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
