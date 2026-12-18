@@ -85,10 +85,10 @@
     <string name="brightness_slider">Регулятор яркости</string>
     <string name="fps_graph">График FPS</string>
     <string name="fps_idle">Бездействие</string>
-    <string name="fps_stability">Stability %1$d%%</string>
+    <string name="fps_stability">Стабильность fps: %1$d%%</string>
     <string name="latency_ms">%1$d мс.</string>
-    <string name="music_controls">Music Controls</string>
-    <string name="music_nothing_playing">Nothing playing</string>
+    <string name="music_controls">Управление плеером</string>
+    <string name="music_nothing_playing">Ничего не воспроизводится</string>
     <string name="music_tap_to_play">Tap play to resume</string>
     <string name="crosshair">Crosshair</string>
     <string name="crosshair_style">Стиль</string>
@@ -203,9 +203,9 @@
     <string name="heat_battery_mode_title">Switch to Battery mode when hot</string>
     <string name="heat_battery_mode_summary">Only for the current session</string>
     <string name="heat_warning_toast">Device is getting hot (%1$d°C)</string>
-    <string name="heat_warning_battery_mode">Device is getting hot (%1$d°C). Switched to Battery mode</string>
+    <string name="heat_warning_battery_mode">Устройство нагревается (%1$d °C). Включен режим питания от батареи</string>
     <string name="game_memory_freed">Freed %1$s of memory</string>
-    <string name="game_memory_optimal">System in optimal condition</string>
+    <string name="game_memory_optimal">Система в оптимальном состоянии</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Автоопределение игры</string>
     <string name="auto_game_detect_summary">Автоматически добавлять приложения, отмеченные разработчиками как игры</string>
@@ -213,5 +213,5 @@
     <string name="pulse_bass_haptics_disabled_title">Отключить пульсирующую басовую вибрацию</string>
     <string name="pulse_bass_haptics_disabled_summary">Автоматически отключать пульсирующую басовую вибрацию, если включена</string>
     <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
-    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
+    <string name="double_tap_sleep_disabled_summary">Игнорировать двойное нажатие на строке состояния во время игры</string>
 </resources>
