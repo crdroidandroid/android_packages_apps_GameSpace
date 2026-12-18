@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">제스처 잠금</string>
     <string name="lock_gesture_summary">게임 중 화면 제스처 비활성화</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">전체 화면 이벤트 방지</string>
-    <string name="suppress_fullscreen_intent_summary">걸려오는 전화 등 전체 화면 이벤트가 열리는 것을 방지합니다.</string>
     <!-- Per app settings -->
     <string name="per_app_title">게임 구성 설정</string>
     <string name="per_app_mode_title">선호 모드</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">USB 디버깅 사용 안함</string>
-    <string name="adb_disabled_summary">게임 중 USB ADB 디버깅 일시 비활성화</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">전화 모드</string>
     <string name="in_game_calls_no_action">작업 없음</string>
     <string name="in_game_calls_auto_answer">자동으로 받기</string>
     <string name="in_game_calls_auto_reject">자동으로 거부</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">%1$s 번호에서 오는 전화 받기</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">%1$s 번호에서 오는 전화 거부</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">탄막 알림 모드</string>
     <string name="danmaku_notification_mode_summary">게임 중일 때 알림을 탄막처럼 작게 표시</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">오버레이 메뉴 불투명도</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">바이패스 충전</string>
     <string name="bypass_charge_enabled_summary">게임 플레이 중 바이패스 충전 활성화</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Refresh rate</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">아이콘 유휴 투명도</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">자동 방해 금지 모드</string>
     <string name="auto_dnd_summary">게임 실행 시 방해 금지 모드를 자동으로 켜고 종료 시 복원</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">펄스 베이스 햅틱 비활성화</string>
     <string name="pulse_bass_haptics_disabled_summary">활성화되어 있을 경우 펄스 베이스 햅틱을 자동으로 비활성화합니다</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
