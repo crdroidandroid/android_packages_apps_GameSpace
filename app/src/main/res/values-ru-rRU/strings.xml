@@ -9,8 +9,8 @@
     <string name="settings_title">Игровое пространство</string>
     <string name="app_selector_label">Выберите игру</string>
     <string name="in_game_preferences_title">Настройки игры</string>
-    <string name="calls_notifications_title">Calls &amp; notifications</string>
-    <string name="gestures_overlay_title">Gestures &amp; overlay</string>
+    <string name="calls_notifications_title">Вызовы и уведомления</string>
+    <string name="gestures_overlay_title">Жесты и наложение</string>
     <string name="game_list_title">Библиотека</string>
     <string name="app_search_title">Поиск</string>
     <string name="add_game">Добавить игру</string>
@@ -36,22 +36,22 @@
     <string name="per_app_mode_title">Предпочтительный режим</string>
     <string name="per_app_angle_title">Графический драйвер</string>
     <string name="per_app_unregister">Удалить %1$s из библиотеки</string>
-    <string name="per_app_angle_default">Default</string>
-    <string name="per_app_angle_native">Native</string>
+    <string name="per_app_angle_default">По умолчанию</string>
+    <string name="per_app_angle_native">Родной</string>
     <!-- Disable ADB debugging -->
     <!-- Ringer Mode -->
-    <string name="in_game_calls_title">Внутриигровые звонки</string>
+    <string name="in_game_calls_title">Звонки во время игры</string>
     <string name="in_game_calls_no_action">Без действия</string>
     <string name="in_game_calls_auto_answer">Автоответ</string>
     <string name="in_game_calls_auto_reject">Автосброс</string>
-    <string name="in_game_calls_delay_title">Auto-handle delay</string>
-    <string name="in_game_calls_delay_entry">%1$d s</string>
-    <string name="in_game_calls_delay_immediately">Immediately</string>
+    <string name="in_game_calls_delay_title">Задержка автообработки</string>
+    <string name="in_game_calls_delay_entry">%1$d сек.</string>
+    <string name="in_game_calls_delay_immediately">Немедленно</string>
     <string name="in_game_calls_received_number">Поступил звонок от %1$s</string>
-    <string name="in_game_call_answering_in">Answering in %1$d s</string>
-    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
-    <string name="in_game_call_incoming">Incoming call</string>
-    <string name="in_game_call_unknown">Unknown caller</string>
+    <string name="in_game_call_answering_in">Ответ через %1$d сек.</string>
+    <string name="in_game_call_rejecting_in">Сброс через %1$d сек.</string>
+    <string name="in_game_call_incoming">Входящий вызов</string>
+    <string name="in_game_call_unknown">Неизвестный звонящий</string>
     <string name="in_game_calls_rejected_number">Отклонён вызов от %1$s</string>
     <!-- Danmaku Notification Mode -->
     <string name="danmaku_notification_mode_title">Режим бегущих уведомлений Danmaku</string>
@@ -84,20 +84,20 @@
     <string name="game_profiles">Профили</string>
     <string name="brightness_slider">Регулятор яркости</string>
     <string name="fps_graph">График FPS</string>
-    <string name="fps_idle">Idle</string>
+    <string name="fps_idle">Бездействие</string>
     <string name="fps_stability">Stability %1$d%%</string>
-    <string name="latency_ms">%1$d ms</string>
+    <string name="latency_ms">%1$d мс.</string>
     <string name="music_controls">Music Controls</string>
     <string name="music_nothing_playing">Nothing playing</string>
     <string name="music_tap_to_play">Tap play to resume</string>
     <string name="crosshair">Crosshair</string>
-    <string name="crosshair_style">Style</string>
-    <string name="crosshair_color">Color</string>
-    <string name="crosshair_size">Size</string>
-    <string name="crosshair_opacity">Opacity</string>
-    <string name="crosshair_offset_x">Horizontal offset</string>
-    <string name="crosshair_offset_y">Vertical offset</string>
-    <string name="crosshair_reset_position">Reset position</string>
+    <string name="crosshair_style">Стиль</string>
+    <string name="crosshair_color">Цвет</string>
+    <string name="crosshair_size">Размер</string>
+    <string name="crosshair_opacity">Прозрачность</string>
+    <string name="crosshair_offset_x">Горизонтальный отступ</string>
+    <string name="crosshair_offset_y">Вертикальный отступ</string>
+    <string name="crosshair_reset_position">Сбросить положение</string>
     <string name="crosshair_value_dp">%1$d dp</string>
     <string name="crosshair_value_percent">%1$d%%</string>
     <string name="selected_tiles">Выбранные плитки</string>
@@ -149,7 +149,7 @@
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Прозрачность значка при бездействии</string>
     <string name="overlay_style_title">Overlay style</string>
-    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_default">По умолчанию</string>
     <string name="overlay_style_glass">Glass</string>
     <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
