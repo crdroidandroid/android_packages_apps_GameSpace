@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">Lås gestus</string>
     <string name="lock_gesture_summary">Disable screen gestures while in-game</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">Bloker begivenhed i fuldskærm</string>
-    <string name="suppress_fullscreen_intent_summary">Forhindr fuldskærms-begivenheder som indgående opkald i at blive vist</string>
     <!-- Per app settings -->
     <string name="per_app_title">Konfigurer spil</string>
     <string name="per_app_mode_title">Foretrukken tilstand</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">Deaktiver USB-fejlretning</string>
-    <string name="adb_disabled_summary">Temporary disable USB ADB debugging while in-game</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Opkaldstilstand</string>
     <string name="in_game_calls_no_action">Ingen handling</string>
     <string name="in_game_calls_auto_answer">Automatisk svar</string>
     <string name="in_game_calls_auto_reject">Automatisk afvisning</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">Modtaget opkald fra %1$s</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">Afviste opkald fra %1$s</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">Danmaku-meddelelsestilstand</string>
     <string name="danmaku_notification_mode_summary">Show notification as danmaku aka bullet comments while game is active</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">Overlay menu opacitet niveau</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">Bypass charging</string>
     <string name="bypass_charge_enabled_summary">Enable bypass charging while playing games</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Refresh rate</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Icon idle opacity</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Auto Do Not Disturb</string>
     <string name="auto_dnd_summary">Automatically enable DND while in-game and restore when done</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Disable pulse bass haptics</string>
     <string name="pulse_bass_haptics_disabled_summary">Automatically disable pulse bass haptics if enabled</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
