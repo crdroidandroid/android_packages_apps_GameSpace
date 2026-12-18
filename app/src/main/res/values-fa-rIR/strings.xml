@@ -31,8 +31,6 @@
     <string name="lock_gesture_title">قفل کردن ژست</string>
     <string name="lock_gesture_summary">غیرفعال کردن ژست‌های حرکتی صفحه هنگام بازی</string>
     <!-- Suppress full screen intent -->
-    <string name="suppress_fullscreen_intent_title">مسدود کردن رویداد تمام صفحه</string>
-    <string name="suppress_fullscreen_intent_summary">از نمایش رویدادهای تمام صفحه مانند تماس های دریافتی جلوگیری کنید</string>
     <!-- Per app settings -->
     <string name="per_app_title">پیکربندی بازی</string>
     <string name="per_app_mode_title">حالت ترجیحی</string>
@@ -41,14 +39,17 @@
     <string name="per_app_angle_default">Default</string>
     <string name="per_app_angle_native">Native</string>
     <!-- Disable ADB debugging -->
-    <string name="adb_disabled_title">غیرفعال کردن اشکال زدایی USB</string>
-    <string name="adb_disabled_summary">اشکال‌زدایی USB ADB را هنگام بازی موقتاً غیرفعال کنید</string>
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">حالت تماس</string>
     <string name="in_game_calls_no_action">هیچ کاری انجام نده</string>
     <string name="in_game_calls_auto_answer">پاسخگویی خودکار</string>
     <string name="in_game_calls_auto_reject">رد دادن تماس</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">تماس دریافت شده از %1$s</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
     <string name="in_game_call_incoming">Incoming call</string>
     <string name="in_game_call_unknown">Unknown caller</string>
     <string name="in_game_calls_rejected_number">تماس رد شده از %1$s</string>
@@ -56,7 +57,6 @@
     <string name="danmaku_notification_mode_title">اعلان‌های شناور متحرک</string>
     <string name="danmaku_notification_mode_summary">در حالی که بازی فعال است، اعلان را به حالت اعلان گلوله جهنمی نشان دهید</string>
     <!-- Gamespace opacity -->
-    <string name="gamespace_menu_opacity_title">سطح شفافیت منوی همپوشانی</string>
     <!-- Bypass charging -->
     <string name="bypass_charge_enabled_title">شارژ مستقیم</string>
     <string name="bypass_charge_enabled_summary">فعال‌سازی شارژ مستقیم هنگام بازی کردن</string>
@@ -148,6 +148,10 @@
     <string name="tile_refresh_rate_lock">نرخ تازه‌سازی</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">شفافیت آیکون در حالت بیکاری</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">مزاحم نشوید خودکار</string>
     <string name="auto_dnd_summary">فعال‌سازی خودکار حالت مزاحم نشوید هنگام ورود به بازی و بازیابی حالت قبلی پس از خروج</string>
@@ -208,4 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">غیرفعال‌سازی لرزش بیس پالس</string>
     <string name="pulse_bass_haptics_disabled_summary">غیرفعال‌سازی خودکار لرزش بیس پالس در صورت روشن بودن</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>
