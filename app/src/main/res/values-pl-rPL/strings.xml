@@ -44,12 +44,12 @@
     <string name="in_game_calls_no_action">Brak akcji</string>
     <string name="in_game_calls_auto_answer">Automatyczne odbieranie</string>
     <string name="in_game_calls_auto_reject">Automatyczne odrzucanie</string>
-    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_title">Automatyczna obsługa opóźnień</string>
     <string name="in_game_calls_delay_entry">%1$d s</string>
-    <string name="in_game_calls_delay_immediately">Immediately</string>
+    <string name="in_game_calls_delay_immediately">Natychmiast</string>
     <string name="in_game_calls_received_number">Odebrano połączenie od %1$s</string>
-    <string name="in_game_call_answering_in">Answering in %1$d s</string>
-    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
+    <string name="in_game_call_answering_in">Odbieraj po %1$d s</string>
+    <string name="in_game_call_rejecting_in">Odrzucaj po %1$d s</string>
     <string name="in_game_call_incoming">Połączenie przychodzące</string>
     <string name="in_game_call_unknown">Nieznany rozmówca</string>
     <string name="in_game_calls_rejected_number">Odrzucono połączenie od %1$s</string>
@@ -148,10 +148,10 @@
     <string name="tile_refresh_rate_lock">Częstotliwość odświeżania</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Przezroczystość ikon</string>
-    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_title">Styl nakładki</string>
     <string name="overlay_style_default">Domyślnie</string>
-    <string name="overlay_style_glass">Glass</string>
-    <string name="overlay_style_tinted">Tinted</string>
+    <string name="overlay_style_glass">Szklany</string>
+    <string name="overlay_style_tinted">Przyciemniony</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Automatyczny tryb \"nie przeszkadzać\"</string>
     <string name="auto_dnd_summary">Automatycznie włączaj tryb \"nie przeszkadzać\" podczas gry i przywracaj po zakończeniu</string>
@@ -212,6 +212,6 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Wyłącz wibracje basowe</string>
     <string name="pulse_bass_haptics_disabled_summary">Automatycznie wyłącz funkcję wibracji basowej, jeśli jest włączona</string>
-    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
-    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
+    <string name="double_tap_sleep_disabled_title">Wyłączaj usypianie podwójnym dotknięciem</string>
+    <string name="double_tap_sleep_disabled_summary">Ignoruj podwójne dotknięcia paska stanu podczas grania</string>
 </resources>
