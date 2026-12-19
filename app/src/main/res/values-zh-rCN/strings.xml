@@ -9,6 +9,8 @@
     <string name="settings_title">游戏空间</string>
     <string name="app_selector_label">选择您的游戏</string>
     <string name="in_game_preferences_title">游戏中选项</string>
+    <string name="calls_notifications_title">通话&amp;通知</string>
+    <string name="gestures_overlay_title">手势&amp;悬浮层</string>
     <string name="game_list_title">游戏列表</string>
     <string name="app_search_title">搜索</string>
     <string name="add_game">添加游戏</string>
@@ -34,13 +36,22 @@
     <string name="per_app_mode_title">首选模式</string>
     <string name="per_app_angle_title">使用 ANGLE 渲染器 (实验性)</string>
     <string name="per_app_unregister">从游戏列表中移除 %1$s</string>
+    <string name="per_app_angle_default">默认</string>
+    <string name="per_app_angle_native">原生</string>
     <!-- Disable ADB debugging -->
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">通话模式</string>
     <string name="in_game_calls_no_action">无操作</string>
     <string name="in_game_calls_auto_answer">自动接听</string>
     <string name="in_game_calls_auto_reject">自动挂断</string>
+    <string name="in_game_calls_delay_title">自动处理延迟</string>
+    <string name="in_game_calls_delay_entry">%1$d 秒</string>
+    <string name="in_game_calls_delay_immediately">立即</string>
     <string name="in_game_calls_received_number">收到了来自 %1$s 的来电</string>
+    <string name="in_game_call_answering_in">%1$d 秒后自动接听</string>
+    <string name="in_game_call_rejecting_in">%1$d 秒后自动拒接</string>
+    <string name="in_game_call_incoming">来电</string>
+    <string name="in_game_call_unknown">未知来电</string>
     <string name="in_game_calls_rejected_number">拒绝了来自 %1$s 的来电</string>
     <!-- Danmaku Notification Mode -->
     <string name="danmaku_notification_mode_title">弹幕通知模式</string>
@@ -70,8 +81,25 @@
     <!-- Game Panel -->
     <string name="save">保存</string>
     <string name="panel_options">面板选项</string>
+    <string name="game_profiles">用户资料</string>
     <string name="brightness_slider">亮度滑块</string>
     <string name="fps_graph">帧率图表</string>
+    <string name="fps_idle">空闲</string>
+    <string name="fps_stability">稳定性 %1$d%%</string>
+    <string name="latency_ms">%1$d 毫秒</string>
+    <string name="music_controls">音乐控制</string>
+    <string name="music_nothing_playing">暂无播放内容</string>
+    <string name="music_tap_to_play">点击播放以继续</string>
+    <string name="crosshair">准星</string>
+    <string name="crosshair_style">样式</string>
+    <string name="crosshair_color">颜色</string>
+    <string name="crosshair_size">大小</string>
+    <string name="crosshair_opacity">不透明度</string>
+    <string name="crosshair_offset_x">水平偏移</string>
+    <string name="crosshair_offset_y">垂直偏移</string>
+    <string name="crosshair_reset_position">重置位置</string>
+    <string name="crosshair_value_dp">%1$d dp</string>
+    <string name="crosshair_value_percent">%1$d%%</string>
     <string name="selected_tiles">已选磁贴</string>
     <string name="available_tiles">可用磁贴</string>
     <string name="drag_tiles_here">拖动磁贴到此处</string>
@@ -83,6 +111,7 @@
     <string name="tile_wifi">Wi-Fi</string>
     <string name="tile_dnd">勿扰</string>
     <string name="tile_fps_info">帧率信息</string>
+    <string name="tile_crosshair">准星</string>
     <string name="tile_auto_rotate">自动旋转</string>
     <string name="tile_boost_memory">内存增强</string>
     <string name="tile_settings">设置</string>
@@ -119,6 +148,10 @@
     <string name="tile_refresh_rate_lock">刷新率</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">图标闲置透明度</string>
+    <string name="overlay_style_title">悬浮样式</string>
+    <string name="overlay_style_default">默认</string>
+    <string name="overlay_style_glass">玻璃</string>
+    <string name="overlay_style_tinted">着色</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">自动勿扰模式</string>
     <string name="auto_dnd_summary">游戏中自动启用勿扰模式，游戏结束后恢复</string>
@@ -131,6 +164,10 @@
     <string name="cd_reject">拒绝</string>
     <string name="cd_accept">同意</string>
     <string name="cd_caller_photo">来电者照片</string>
+    <string name="cd_previous_track">上一曲</string>
+    <string name="cd_next_track">下一曲</string>
+    <string name="cd_play">播放</string>
+    <string name="cd_pause">暂停</string>
     <string name="cd_dismiss">清除</string>
     <string name="cd_edit_tiles">编辑磁贴</string>
     <string name="cd_collapse">收起</string>
@@ -140,10 +177,41 @@
     <string name="game_memory_management_title">智能内存管理</string>
     <string name="game_memory_management_summary">启动游戏时自动清除后台应用</string>
     <string name="game_cache_management_title">缓存管理</string>
+    <string name="game_cache_management_summary_low_storage">存储空间不足时，启动清理大型游戏缓存</string>
+    <string name="auto_outdoor_mode_disabled_title">关闭自动户外模式</string>
+    <string name="auto_outdoor_mode_disabled_summary">游戏时不在强光下自动提升亮度与饱和度</string>
+    <string name="fast_charge_enabled_title">游戏时启用快充</string>
+    <string name="fast_charge_enabled_summary">接入充电器游玩时保持快充开启</string>
+    <string name="fast_charge_enabled_warning_title">游戏时启用快充？</string>
+    <string name="fast_charge_enabled_warning_message">游戏时快充会加剧电池发热、加速老化。在游戏期间关闭快充可缓解该问题。</string>
+    <string name="fast_charge_enabled_warning_confirm">仍然开启</string>
+    <string name="high_touch_polling_rate_title">高触控采样率</string>
+    <string name="high_touch_polling_rate_summary">游戏时使用高触控采样率</string>
+    <string name="session_summary_setting_title">对局概览</string>
+    <string name="session_summary_setting_summary">每局游戏结束后显示游玩时长、帧率、电量与温度</string>
+    <string name="session_summary_channel">对局概览</string>
+    <string name="session_summary_title">%1$s 个对局</string>
+    <string name="session_summary_played">游玩时长：%1$s</string>
+    <string name="session_summary_fps">平均 %1$d FPS（最低 %2$d，最高 %3$d）</string>
+    <string name="session_summary_stability">帧率稳定性：%1$d%%</string>
+    <string name="session_summary_battery">耗电：%1$d%%</string>
+    <string name="session_summary_temperature">峰值温度：%1$d°C</string>
+    <string name="heat_warning_title">高温警告</string>
+    <string name="heat_warning_summary">游戏时设备发热则发出提醒</string>
+    <string name="heat_warning_temp_title">告警温度</string>
+    <string name="heat_warning_temp_entry">%1$d °C</string>
+    <string name="heat_battery_mode_title">发热时切换至省电模式</string>
+    <string name="heat_battery_mode_summary">仅当前对局有效</string>
+    <string name="heat_warning_toast">设备温度偏高（%1$d°C）</string>
+    <string name="heat_warning_battery_mode">设备温度偏高（%1$d°C）。已切换至省电模式</string>
+    <string name="game_memory_freed">已释放 %1$s 内存</string>
+    <string name="game_memory_optimal">系统状态良好</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">自动检测游戏</string>
     <string name="auto_game_detect_summary">自动添加被开发者标记为游戏的应用</string>
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">禁用脉冲低音触觉</string>
     <string name="pulse_bass_haptics_disabled_summary">如果启用，则自动禁用脉冲低音触觉反馈</string>
+    <string name="double_tap_sleep_disabled_title">关闭双击熄屏</string>
+    <string name="double_tap_sleep_disabled_summary">游戏时忽略状态栏双击熄屏</string>
 </resources>

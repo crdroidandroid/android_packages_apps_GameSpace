@@ -9,6 +9,8 @@
     <string name="settings_title">Игровое пространство</string>
     <string name="app_selector_label">Выберите игру</string>
     <string name="in_game_preferences_title">Настройки игры</string>
+    <string name="calls_notifications_title">Вызовы и уведомления</string>
+    <string name="gestures_overlay_title">Жесты и наложение</string>
     <string name="game_list_title">Библиотека</string>
     <string name="app_search_title">Поиск</string>
     <string name="add_game">Добавить игру</string>
@@ -34,13 +36,22 @@
     <string name="per_app_mode_title">Предпочтительный режим</string>
     <string name="per_app_angle_title">Графический драйвер</string>
     <string name="per_app_unregister">Удалить %1$s из библиотеки</string>
+    <string name="per_app_angle_default">По умолчанию</string>
+    <string name="per_app_angle_native">Родной</string>
     <!-- Disable ADB debugging -->
     <!-- Ringer Mode -->
-    <string name="in_game_calls_title">Внутриигровые звонки</string>
+    <string name="in_game_calls_title">Звонки во время игры</string>
     <string name="in_game_calls_no_action">Без действия</string>
     <string name="in_game_calls_auto_answer">Автоответ</string>
     <string name="in_game_calls_auto_reject">Автосброс</string>
+    <string name="in_game_calls_delay_title">Задержка автообработки</string>
+    <string name="in_game_calls_delay_entry">%1$d сек.</string>
+    <string name="in_game_calls_delay_immediately">Немедленно</string>
     <string name="in_game_calls_received_number">Поступил звонок от %1$s</string>
+    <string name="in_game_call_answering_in">Ответ через %1$d сек.</string>
+    <string name="in_game_call_rejecting_in">Сброс через %1$d сек.</string>
+    <string name="in_game_call_incoming">Входящий вызов</string>
+    <string name="in_game_call_unknown">Неизвестный звонящий</string>
     <string name="in_game_calls_rejected_number">Отклонён вызов от %1$s</string>
     <!-- Danmaku Notification Mode -->
     <string name="danmaku_notification_mode_title">Режим бегущих уведомлений Danmaku</string>
@@ -70,8 +81,25 @@
     <!-- Game Panel -->
     <string name="save">Экономия</string>
     <string name="panel_options">Опции панели</string>
+    <string name="game_profiles">Профили</string>
     <string name="brightness_slider">Регулятор яркости</string>
     <string name="fps_graph">График FPS</string>
+    <string name="fps_idle">Бездействие</string>
+    <string name="fps_stability">Стабильность fps: %1$d%%</string>
+    <string name="latency_ms">%1$d мс.</string>
+    <string name="music_controls">Управление плеером</string>
+    <string name="music_nothing_playing">Ничего не воспроизводится</string>
+    <string name="music_tap_to_play">Нажмите «Играть», чтобы продолжить</string>
+    <string name="crosshair">Перекрестие</string>
+    <string name="crosshair_style">Стиль</string>
+    <string name="crosshair_color">Цвет</string>
+    <string name="crosshair_size">Размер</string>
+    <string name="crosshair_opacity">Прозрачность</string>
+    <string name="crosshair_offset_x">Горизонтальный отступ</string>
+    <string name="crosshair_offset_y">Вертикальный отступ</string>
+    <string name="crosshair_reset_position">Сбросить положение</string>
+    <string name="crosshair_value_dp">%1$d dp</string>
+    <string name="crosshair_value_percent">%1$d%%</string>
     <string name="selected_tiles">Выбранные плитки</string>
     <string name="available_tiles">Доступные плитки</string>
     <string name="drag_tiles_here">Перетащите плитки сюда</string>
@@ -83,6 +111,7 @@
     <string name="tile_wifi">Wi-Fi</string>
     <string name="tile_dnd">Не беспокоить</string>
     <string name="tile_fps_info">Информация о FPS</string>
+    <string name="tile_crosshair">Перекрестие</string>
     <string name="tile_auto_rotate">Автоматический поворот</string>
     <string name="tile_boost_memory">Очистка памяти</string>
     <string name="tile_settings">Настройки</string>
@@ -119,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Частота экрана</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Прозрачность значка при бездействии</string>
+    <string name="overlay_style_title">Стиль наложения</string>
+    <string name="overlay_style_default">По умолчанию</string>
+    <string name="overlay_style_glass">Стекло</string>
+    <string name="overlay_style_tinted">Тонирование</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Автоматическое «Не беспокоить»</string>
     <string name="auto_dnd_summary">Автоматически включать режим «Не беспокоить» во время игры и отключать после её закрытия</string>
@@ -131,6 +164,10 @@
     <string name="cd_reject">Отклонить</string>
     <string name="cd_accept">Принять</string>
     <string name="cd_caller_photo">Фото абонента</string>
+    <string name="cd_previous_track">Предыдущее произведение</string>
+    <string name="cd_next_track">Следующее произведение</string>
+    <string name="cd_play">Играть</string>
+    <string name="cd_pause">Пауза</string>
     <string name="cd_dismiss">Сбросить</string>
     <string name="cd_edit_tiles">Редактировать плитки</string>
     <string name="cd_collapse">Свернуть</string>
@@ -140,10 +177,41 @@
     <string name="game_memory_management_title">Умное управление памятью</string>
     <string name="game_memory_management_summary">Автоматически очищать фоновые приложения при запуске игр</string>
     <string name="game_cache_management_title">Управление кэшем</string>
+    <string name="game_cache_management_summary_low_storage">Очищать большие игровые кэши при запуске, если свободного места на накопителе мало</string>
+    <string name="auto_outdoor_mode_disabled_title">Отключить автоматический режим «На улице»</string>
+    <string name="auto_outdoor_mode_disabled_summary">Не повышать яркость и насыщенность во время игры под ярким солнцем</string>
+    <string name="fast_charge_enabled_title">Быстрая зарядка во время игры</string>
+    <string name="fast_charge_enabled_summary">Сохранять быструю зарядку во время игры, когда устройство подключено к зарядному устройству</string>
+    <string name="fast_charge_enabled_warning_title">Включить быструю зарядку во время игры?</string>
+    <string name="fast_charge_enabled_warning_message">Быстрая зарядка во время игры приводит к перегреву аккумулятора и ускоряет его износ. Этого можно избежать, если отключить это во время игры.</string>
+    <string name="fast_charge_enabled_warning_confirm">Всё равно включить</string>
+    <string name="high_touch_polling_rate_title">Высокая частота опроса экрана</string>
+    <string name="high_touch_polling_rate_summary">Во время игры использовать высокую частоту опроса сенсорного экрана</string>
+    <string name="session_summary_setting_title">Сводка сессии</string>
+    <string name="session_summary_setting_summary">Показывать время игры, FPS, заряд батареи и температуру после каждой игры</string>
+    <string name="session_summary_channel">Сводка сессии</string>
+    <string name="session_summary_title">%1$s сессия</string>
+    <string name="session_summary_played">Сыграно %1$s</string>
+    <string name="session_summary_fps">Среднее %1$d FPS (мин. %2$d, макс. %3$d)</string>
+    <string name="session_summary_stability">Стабильность кадров: %1$d%%</string>
+    <string name="session_summary_battery">Расход батареи: %1$d%%</string>
+    <string name="session_summary_temperature">Пиковая температура: %1$d°C</string>
+    <string name="heat_warning_title">Предупреждение о перегреве</string>
+    <string name="heat_warning_summary">Предупреждать, когда устройство сильно нагревается во время игры</string>
+    <string name="heat_warning_temp_title">Температура предупреждения</string>
+    <string name="heat_warning_temp_entry">%1$d°C</string>
+    <string name="heat_battery_mode_title">При перегреве переключаться на аккумулятор</string>
+    <string name="heat_battery_mode_summary">Только для текущей сессии</string>
+    <string name="heat_warning_toast">Устройство становится горячим (%1$d°C)</string>
+    <string name="heat_warning_battery_mode">Устройство нагревается (%1$d °C). Включен режим питания от батареи</string>
+    <string name="game_memory_freed">Свободно %1$s памяти</string>
+    <string name="game_memory_optimal">Система в оптимальном состоянии</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Автоопределение игры</string>
     <string name="auto_game_detect_summary">Автоматически добавлять приложения, отмеченные разработчиками как игры</string>
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Отключить пульсирующую басовую вибрацию</string>
     <string name="pulse_bass_haptics_disabled_summary">Автоматически отключать пульсирующую басовую вибрацию, если включена</string>
+    <string name="double_tap_sleep_disabled_title">Отключить двойное касание для сна</string>
+    <string name="double_tap_sleep_disabled_summary">Игнорировать двойное нажатие на строке состояния во время игры</string>
 </resources>

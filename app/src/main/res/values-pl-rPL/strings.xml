@@ -9,6 +9,8 @@
     <string name="settings_title">Przestrzeń gier</string>
     <string name="app_selector_label">Wybierz swoją grę</string>
     <string name="in_game_preferences_title">Opcje w grze</string>
+    <string name="calls_notifications_title">Połączenia i powiadomienia</string>
+    <string name="gestures_overlay_title">Gesty i nakładki</string>
     <string name="game_list_title">Biblioteka</string>
     <string name="app_search_title">Szukaj</string>
     <string name="add_game">Dodaj grę</string>
@@ -34,13 +36,22 @@
     <string name="per_app_mode_title">Preferowany tryb</string>
     <string name="per_app_angle_title">Sterownik grafiki</string>
     <string name="per_app_unregister">Usuń %1$s z biblioteki</string>
+    <string name="per_app_angle_default">Domyślnie</string>
+    <string name="per_app_angle_native">Macierzysty</string>
     <!-- Disable ADB debugging -->
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Tryb połączeń</string>
     <string name="in_game_calls_no_action">Brak akcji</string>
     <string name="in_game_calls_auto_answer">Automatyczne odbieranie</string>
     <string name="in_game_calls_auto_reject">Automatyczne odrzucanie</string>
+    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_entry">%1$d s</string>
+    <string name="in_game_calls_delay_immediately">Immediately</string>
     <string name="in_game_calls_received_number">Odebrano połączenie od %1$s</string>
+    <string name="in_game_call_answering_in">Answering in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
+    <string name="in_game_call_incoming">Połączenie przychodzące</string>
+    <string name="in_game_call_unknown">Nieznany rozmówca</string>
     <string name="in_game_calls_rejected_number">Odrzucono połączenie od %1$s</string>
     <!-- Danmaku Notification Mode -->
     <string name="danmaku_notification_mode_title">Tryb powiadomień Danmaku</string>
@@ -70,8 +81,25 @@
     <!-- Game Panel -->
     <string name="save">Zapisz</string>
     <string name="panel_options">Panel opcji</string>
+    <string name="game_profiles">Profile</string>
     <string name="brightness_slider">Suwak jasności</string>
     <string name="fps_graph">Wykres FPS</string>
+    <string name="fps_idle">Bezczynny</string>
+    <string name="fps_stability">Stabilność %1$d%%</string>
+    <string name="latency_ms">%1$d ms</string>
+    <string name="music_controls">Sterowanie muzyką</string>
+    <string name="music_nothing_playing">Nic nie jest odtwarzane</string>
+    <string name="music_tap_to_play">Dotknij odtwarzania, aby wznowić</string>
+    <string name="crosshair">Celownik</string>
+    <string name="crosshair_style">Styl</string>
+    <string name="crosshair_color">Kolor</string>
+    <string name="crosshair_size">Rozmiar</string>
+    <string name="crosshair_opacity">Przezroczystość</string>
+    <string name="crosshair_offset_x">Przesunięcie w poziomie</string>
+    <string name="crosshair_offset_y">Przesunięcie w pionie</string>
+    <string name="crosshair_reset_position">Zresetuj pozycję</string>
+    <string name="crosshair_value_dp">%1$d dp</string>
+    <string name="crosshair_value_percent">%1$d%%</string>
     <string name="selected_tiles">Wybrane kafelki</string>
     <string name="available_tiles">Dostępne kafelki</string>
     <string name="drag_tiles_here">Przeciągnij tutaj kafelki</string>
@@ -83,6 +111,7 @@
     <string name="tile_wifi">Wi-Fi</string>
     <string name="tile_dnd">Tryb \"nie przeszkadzać\"</string>
     <string name="tile_fps_info">Informacje o FPS</string>
+    <string name="tile_crosshair">Celownik</string>
     <string name="tile_auto_rotate">Automatyczne obracanie</string>
     <string name="tile_boost_memory">Poprawa pamięci</string>
     <string name="tile_settings">Ustawienia</string>
@@ -119,6 +148,10 @@
     <string name="tile_refresh_rate_lock">Częstotliwość odświeżania</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Przezroczystość ikon</string>
+    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_default">Domyślnie</string>
+    <string name="overlay_style_glass">Glass</string>
+    <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Automatyczny tryb \"nie przeszkadzać\"</string>
     <string name="auto_dnd_summary">Automatycznie włączaj tryb \"nie przeszkadzać\" podczas gry i przywracaj po zakończeniu</string>
@@ -131,6 +164,10 @@
     <string name="cd_reject">Odrzuć</string>
     <string name="cd_accept">Zatwierdź</string>
     <string name="cd_caller_photo">Zdjęcie osoby dzwoniącej</string>
+    <string name="cd_previous_track">Poprzedni utwór</string>
+    <string name="cd_next_track">Następny utwór</string>
+    <string name="cd_play">Odtwarzaj</string>
+    <string name="cd_pause">Wstrzymaj</string>
     <string name="cd_dismiss">Odrzuć</string>
     <string name="cd_edit_tiles">Edytuj kafelki</string>
     <string name="cd_collapse">Zwiń</string>
@@ -140,10 +177,41 @@
     <string name="game_memory_management_title">Inteligentne zarządzanie pamięcią</string>
     <string name="game_memory_management_summary">Automatycznie zamykaj aplikacje działające w tle podczas uruchamiania gier</string>
     <string name="game_cache_management_title">Zarządzanie pamięcią podręczną</string>
+    <string name="game_cache_management_summary_low_storage">Wyczyść pamięć podręczną dużych gier przy uruchamianiu, gdy miejsce na dysku jest ograniczone</string>
+    <string name="auto_outdoor_mode_disabled_title">Wyłącz automatyczny tryb na zewnątrz</string>
+    <string name="auto_outdoor_mode_disabled_summary">Podczas grania nie zwiększaj jasności ani nasycenia w pełnym słońcu</string>
+    <string name="fast_charge_enabled_title">Szybkie ładowanie podczas grania</string>
+    <string name="fast_charge_enabled_summary">Podczas grania z podłączoną ładowarką należy pozostawić włączoną funkcję szybkiego ładowania</string>
+    <string name="fast_charge_enabled_warning_title">Czy włączyć szybkie ładowanie podczas grania?</string>
+    <string name="fast_charge_enabled_warning_message">Szybkie ładowanie podczas grania powoduje wzrost temperatury baterii i przyspiesza jej zużycie. Wyłączenie tej funkcji podczas grania pozwala to ograniczyć.</string>
+    <string name="fast_charge_enabled_warning_confirm">Włącz mimo to</string>
+    <string name="high_touch_polling_rate_title">Wysoka częstotliwość próbkowania dotykowego</string>
+    <string name="high_touch_polling_rate_summary">Podczas grania używaj wysokiej częstotliwości próbkowania dotykowego</string>
+    <string name="session_summary_setting_title">Podsumowanie sesji</string>
+    <string name="session_summary_setting_summary">Wyświetlaj czas gry, liczbę klatek na sekundę (FPS), stan baterii i temperaturę po każdej rozgrywce</string>
+    <string name="session_summary_channel">Podsumowanie sesji</string>
+    <string name="session_summary_title">Sesja %1$s</string>
+    <string name="session_summary_played">Zagrano %1$s</string>
+    <string name="session_summary_fps">Śred. %1$d kl/s (min.%2$d, maks. %3$d)</string>
+    <string name="session_summary_stability">Stabilność ramki: %1$d%%</string>
+    <string name="session_summary_battery">Użycie baterii: %1$d%%</string>
+    <string name="session_summary_temperature">Temperatura szczytowa: %1$d°C</string>
+    <string name="heat_warning_title">Ostrzeżenie dotyczące ciepła</string>
+    <string name="heat_warning_summary">Wyświetlaj ostrzeżenie, gdy urządzenie nagrzewa się podczas grania</string>
+    <string name="heat_warning_temp_title">Temperatura ostrzegawcza</string>
+    <string name="heat_warning_temp_entry">%1$d°C</string>
+    <string name="heat_battery_mode_title">Przełączaj na tryb baterii, gdy jest urządzenie jest gorące</string>
+    <string name="heat_battery_mode_summary">Tylko dla bieżącej sesji</string>
+    <string name="heat_warning_toast">Urządzenie się nagrzewa (%1$d°C)</string>
+    <string name="heat_warning_battery_mode">Urządzenie się nagrzewa (%1$d°C). Przełączono na tryb baterii</string>
+    <string name="game_memory_freed">Zwolniono %1$s pamięci</string>
+    <string name="game_memory_optimal">System jest w optymalnym stanie</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Automatyczne wykrywanie gier</string>
     <string name="auto_game_detect_summary">Automatycznie dodawaj aplikacje oznaczone jako gry przez programistę</string>
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Wyłącz wibracje basowe</string>
     <string name="pulse_bass_haptics_disabled_summary">Automatycznie wyłącz funkcję wibracji basowej, jeśli jest włączona</string>
+    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
+    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
 </resources>

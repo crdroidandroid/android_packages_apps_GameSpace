@@ -9,6 +9,8 @@
     <string name="settings_title">ゲームスペース</string>
     <string name="app_selector_label">ゲームを選択</string>
     <string name="in_game_preferences_title">ゲーム内オプション</string>
+    <string name="calls_notifications_title">通話と通知</string>
+    <string name="gestures_overlay_title">ジェスチャーとオーバーレイ</string>
     <string name="game_list_title">ライブラリ</string>
     <string name="app_search_title">検索</string>
     <string name="add_game">ゲームを追加</string>
@@ -34,13 +36,22 @@
     <string name="per_app_mode_title">優先モード</string>
     <string name="per_app_angle_title">ANGLE を使用 (実験的)</string>
     <string name="per_app_unregister">%1$s をライブラリから削除</string>
+    <string name="per_app_angle_default">デフォルト</string>
+    <string name="per_app_angle_native">ネイティブ</string>
     <!-- Disable ADB debugging -->
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">着信モード</string>
     <string name="in_game_calls_no_action">なし</string>
     <string name="in_game_calls_auto_answer">自動応答</string>
     <string name="in_game_calls_auto_reject">自動拒否</string>
+    <string name="in_game_calls_delay_title">自動処理までの待ち時間</string>
+    <string name="in_game_calls_delay_entry">%1$d 秒</string>
+    <string name="in_game_calls_delay_immediately">即時</string>
     <string name="in_game_calls_received_number">%1$s からの着信を受信しました</string>
+    <string name="in_game_call_answering_in">%1$d 秒後に応答します</string>
+    <string name="in_game_call_rejecting_in">%1$d 秒後に拒否します</string>
+    <string name="in_game_call_incoming">着信</string>
+    <string name="in_game_call_unknown">不明な発信者</string>
     <string name="in_game_calls_rejected_number">%1$s からの着信を拒否しました</string>
     <!-- Danmaku Notification Mode -->
     <string name="danmaku_notification_mode_title">弾幕通知モード</string>
@@ -71,19 +82,37 @@
     <!-- Game Panel -->
     <string name="save">保存</string>
     <string name="panel_options">パネルの設定</string>
+    <string name="game_profiles">プロファイル</string>
     <string name="brightness_slider">明るさスライダー</string>
     <string name="fps_graph">FPSグラフ</string>
+    <string name="fps_idle">待機中</string>
+    <string name="fps_stability">安定性 %1$d%%</string>
+    <string name="latency_ms">%1$dミリ秒</string>
+    <string name="music_controls">音楽コントロール</string>
+    <string name="music_nothing_playing">再生停止中</string>
+    <string name="music_tap_to_play">再生をタップして再開</string>
+    <string name="crosshair">クロスヘア</string>
+    <string name="crosshair_style">スタイル</string>
+    <string name="crosshair_color">色</string>
+    <string name="crosshair_size">サイズ</string>
+    <string name="crosshair_opacity">不透明度</string>
+    <string name="crosshair_offset_x">水平オフセット</string>
+    <string name="crosshair_offset_y">垂直オフセット</string>
+    <string name="crosshair_reset_position">位置をリセット</string>
+    <string name="crosshair_value_dp">%1$d dp</string>
+    <string name="crosshair_value_percent">%1$d%%</string>
     <string name="selected_tiles">選択したタイル</string>
     <string name="available_tiles">利用可能なタイル</string>
     <string name="drag_tiles_here">ここにタイルをドラッグ</string>
     <string name="all_tiles_added">すべてのタイルが追加されました</string>
     <string name="fps_stats">分 %1$d | 平均 %2$d | 最大 %3$d</string>
     <!-- Tile Labels -->
-    <string name="tile_danmaku">Danmaku</string>
+    <string name="tile_danmaku">弾幕通知</string>
     <string name="tile_stay_awake">常に画面点灯</string>
     <string name="tile_wifi">Wi-Fi</string>
-    <string name="tile_dnd">DND</string>
+    <string name="tile_dnd">サイレントモード</string>
     <string name="tile_fps_info">FPS 情報</string>
+    <string name="tile_crosshair">クロスヘア</string>
     <string name="tile_auto_rotate">自動回転</string>
     <string name="tile_boost_memory">メモリをブースト</string>
     <string name="tile_settings">設定</string>
@@ -120,6 +149,10 @@
     <string name="tile_refresh_rate_lock">リフレッシュレート</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">アイコンの不透明度</string>
+    <string name="overlay_style_title">オーバーレイのスタイル</string>
+    <string name="overlay_style_default">デフォルト</string>
+    <string name="overlay_style_glass">ガラス</string>
+    <string name="overlay_style_tinted">ティント</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">自動DND</string>
     <string name="auto_dnd_summary">ゲーム内でDNDを自動的に有効にし、完了時に復元します</string>
@@ -132,6 +165,10 @@
     <string name="cd_reject">拒否</string>
     <string name="cd_accept">同意</string>
     <string name="cd_caller_photo">発信者の写真</string>
+    <string name="cd_previous_track">前の曲</string>
+    <string name="cd_next_track">次の曲</string>
+    <string name="cd_play">再生</string>
+    <string name="cd_pause">一時停止</string>
     <string name="cd_dismiss">閉じる</string>
     <string name="cd_edit_tiles">タイルを編集</string>
     <string name="cd_collapse">閉じる</string>
@@ -141,10 +178,41 @@
     <string name="game_memory_management_title">スマートメモリ管理</string>
     <string name="game_memory_management_summary">ゲーム起動時にバックグラウンドアプリを自動的に消去する</string>
     <string name="game_cache_management_title">キャッシュ管理</string>
+    <string name="game_cache_management_summary_low_storage">ストレージの空き容量が少ないとき、ゲーム起動時に大容量のキャッシュを消去します</string>
+    <string name="auto_outdoor_mode_disabled_title">自動屋外モードを無効にする</string>
+    <string name="auto_outdoor_mode_disabled_summary">ゲーム中、明るい日光の下で明るさや彩度を自動的に上げないようにします</string>
+    <string name="fast_charge_enabled_title">ゲーム中の急速充電</string>
+    <string name="fast_charge_enabled_summary">充電器を接続してプレイしている間も急速充電を維持します</string>
+    <string name="fast_charge_enabled_warning_title">ゲーム中の急速充電を有効にしますか？</string>
+    <string name="fast_charge_enabled_warning_message">ゲーム中に急速充電を行うと、バッテリーが発熱しやすくなり劣化が早まります。ゲーム中にオフにすることで負荷を抑えられます。</string>
+    <string name="fast_charge_enabled_warning_confirm">そのまま有効にする</string>
+    <string name="high_touch_polling_rate_title">高タッチポーリングレート</string>
+    <string name="high_touch_polling_rate_summary">ゲーム中は高タッチポーリングレートを使用します</string>
+    <string name="session_summary_setting_title">セッションの概要</string>
+    <string name="session_summary_setting_summary">ゲーム終了後にプレイ時間、FPS、バッテリー消費量、端末温度を表示します</string>
+    <string name="session_summary_channel">セッションの概要</string>
+    <string name="session_summary_title">%1$s のセッション</string>
+    <string name="session_summary_played">プレイ時間: %1$s</string>
+    <string name="session_summary_fps">平均 %1$d FPS (最小 %2$d、最大 %3$d)</string>
+    <string name="session_summary_stability">フレーム安定性: %1$d%%</string>
+    <string name="session_summary_battery">バッテリー消費: %1$d%%</string>
+    <string name="session_summary_temperature">最高温度: %1$d°C</string>
+    <string name="heat_warning_title">発熱の警告</string>
+    <string name="heat_warning_summary">ゲーム中にデバイスが発熱したときに警告を表示します</string>
+    <string name="heat_warning_temp_title">警告温度</string>
+    <string name="heat_warning_temp_entry">%1$d°C</string>
+    <string name="heat_battery_mode_title">発熱時にバッテリー優先モードへ切り替え</string>
+    <string name="heat_battery_mode_summary">現在のセッションのみ適用されます</string>
+    <string name="heat_warning_toast">デバイスが発熱しています (%1$d°C)</string>
+    <string name="heat_warning_battery_mode">デバイスが発熱しています (%1$d°C)。バッテリー優先モードに切り替えました</string>
+    <string name="game_memory_freed">%1$s のメモリを解放しました</string>
+    <string name="game_memory_optimal">システムは最適な状態です</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">自動ゲーム検出</string>
     <string name="auto_game_detect_summary">開発者によってゲームとしてマークされたアプリを自動的に追加</string>
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">低音ハプティクスを無効</string>
     <string name="pulse_bass_haptics_disabled_summary">有効な場合は自動的に低音ハプティクスを無効にする</string>
+    <string name="double_tap_sleep_disabled_title">ダブルタップでスリープを無効にする</string>
+    <string name="double_tap_sleep_disabled_summary">ゲーム中はステータスバーのダブルタップを無視します</string>
 </resources>
