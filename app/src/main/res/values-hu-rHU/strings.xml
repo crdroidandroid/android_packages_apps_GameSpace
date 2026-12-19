@@ -49,7 +49,7 @@
     <string name="in_game_calls_delay_immediately">Azonnal</string>
     <string name="in_game_calls_received_number">Hívás fogadva %1$s-tól</string>
     <string name="in_game_call_answering_in">Answering in %1$d s</string>
-    <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
+    <string name="in_game_call_rejecting_in">Elutasítás %1$d másodperc múlva</string>
     <string name="in_game_call_incoming">Bejövő hívás</string>
     <string name="in_game_call_unknown">Ismeretlen hívó</string>
     <string name="in_game_calls_rejected_number">Hívás elutasítva %1$s-tól</string>
@@ -85,7 +85,7 @@
     <string name="brightness_slider">Fényerőcsúszka</string>
     <string name="fps_graph">FPS grafikon</string>
     <string name="fps_idle">Tétlen</string>
-    <string name="fps_stability">Stability %1$d%%</string>
+    <string name="fps_stability">Stabilitás %1$d%%</string>
     <string name="latency_ms">%1$d ms</string>
     <string name="music_controls">Zenevezérlők</string>
     <string name="music_nothing_playing">Nincs lejátszás</string>
