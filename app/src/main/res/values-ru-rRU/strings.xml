@@ -89,8 +89,8 @@
     <string name="latency_ms">%1$d мс.</string>
     <string name="music_controls">Управление плеером</string>
     <string name="music_nothing_playing">Ничего не воспроизводится</string>
-    <string name="music_tap_to_play">Tap play to resume</string>
-    <string name="crosshair">Crosshair</string>
+    <string name="music_tap_to_play">Нажмите «Играть», чтобы продолжить</string>
+    <string name="crosshair">Перекрестие</string>
     <string name="crosshair_style">Стиль</string>
     <string name="crosshair_color">Цвет</string>
     <string name="crosshair_size">Размер</string>
@@ -111,7 +111,7 @@
     <string name="tile_wifi">Wi-Fi</string>
     <string name="tile_dnd">Не беспокоить</string>
     <string name="tile_fps_info">Информация о FPS</string>
-    <string name="tile_crosshair">Crosshair</string>
+    <string name="tile_crosshair">Перекрестие</string>
     <string name="tile_auto_rotate">Автоматический поворот</string>
     <string name="tile_boost_memory">Очистка памяти</string>
     <string name="tile_settings">Настройки</string>
@@ -148,10 +148,10 @@
     <string name="tile_refresh_rate_lock">Частота экрана</string>
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Прозрачность значка при бездействии</string>
-    <string name="overlay_style_title">Overlay style</string>
+    <string name="overlay_style_title">Стиль наложения</string>
     <string name="overlay_style_default">По умолчанию</string>
-    <string name="overlay_style_glass">Glass</string>
-    <string name="overlay_style_tinted">Tinted</string>
+    <string name="overlay_style_glass">Стекло</string>
+    <string name="overlay_style_tinted">Тонирование</string>
     <!-- Auto DND -->
     <string name="auto_dnd_title">Автоматическое «Не беспокоить»</string>
     <string name="auto_dnd_summary">Автоматически включать режим «Не беспокоить» во время игры и отключать после её закрытия</string>
@@ -164,10 +164,10 @@
     <string name="cd_reject">Отклонить</string>
     <string name="cd_accept">Принять</string>
     <string name="cd_caller_photo">Фото абонента</string>
-    <string name="cd_previous_track">Previous track</string>
-    <string name="cd_next_track">Next track</string>
-    <string name="cd_play">Play</string>
-    <string name="cd_pause">Pause</string>
+    <string name="cd_previous_track">Предыдущее произведение</string>
+    <string name="cd_next_track">Следующее произведение</string>
+    <string name="cd_play">Играть</string>
+    <string name="cd_pause">Пауза</string>
     <string name="cd_dismiss">Сбросить</string>
     <string name="cd_edit_tiles">Редактировать плитки</string>
     <string name="cd_collapse">Свернуть</string>
@@ -177,11 +177,11 @@
     <string name="game_memory_management_title">Умное управление памятью</string>
     <string name="game_memory_management_summary">Автоматически очищать фоновые приложения при запуске игр</string>
     <string name="game_cache_management_title">Управление кэшем</string>
-    <string name="game_cache_management_summary_low_storage">Clear large game caches on launch when storage is low</string>
-    <string name="auto_outdoor_mode_disabled_title">Disable automatic outdoor mode</string>
-    <string name="auto_outdoor_mode_disabled_summary">Don\'t boost brightness and saturation in bright sunlight while gaming</string>
-    <string name="fast_charge_enabled_title">Fast charge while gaming</string>
-    <string name="fast_charge_enabled_summary">Keep fast charging on while playing with the charger plugged in</string>
+    <string name="game_cache_management_summary_low_storage">Очищать большие игровые кэши при запуске, если свободного места на накопителе мало</string>
+    <string name="auto_outdoor_mode_disabled_title">Отключить автоматический режим «На улице»</string>
+    <string name="auto_outdoor_mode_disabled_summary">Не повышать яркость и насыщенность во время игры под ярким солнцем</string>
+    <string name="fast_charge_enabled_title">Быстрая зарядка во время игры</string>
+    <string name="fast_charge_enabled_summary">Сохранять быструю зарядку во время игры, когда устройство подключено к зарядному устройству</string>
     <string name="fast_charge_enabled_warning_title">Enable fast charge while gaming?</string>
     <string name="fast_charge_enabled_warning_message">Fast charging while gaming makes the battery hotter and wears it faster. Turning it off during games reduces this.</string>
     <string name="fast_charge_enabled_warning_confirm">Enable anyway</string>
