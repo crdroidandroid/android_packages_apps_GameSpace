@@ -185,10 +185,10 @@
     <string name="fast_charge_enabled_warning_title">Включить быструю зарядку во время игры?</string>
     <string name="fast_charge_enabled_warning_message">Быстрая зарядка во время игры приводит к перегреву аккумулятора и ускоряет его износ. Этого можно избежать, если отключить это во время игры.</string>
     <string name="fast_charge_enabled_warning_confirm">Всё равно включить</string>
-    <string name="high_touch_polling_rate_title">High touch polling rate</string>
-    <string name="high_touch_polling_rate_summary">Use high touch polling rate while gaming</string>
-    <string name="session_summary_setting_title">Session summary</string>
-    <string name="session_summary_setting_summary">Show play time, FPS, battery and temperature after each game</string>
+    <string name="high_touch_polling_rate_title">Высокая частота опроса экрана</string>
+    <string name="high_touch_polling_rate_summary">Во время игры использовать высокую частоту опроса сенсорного экрана</string>
+    <string name="session_summary_setting_title">Сводка сессии</string>
+    <string name="session_summary_setting_summary">Показывать время игры, FPS, заряд батареи и температуру после каждой игры</string>
     <string name="session_summary_channel">Сводка сессии</string>
     <string name="session_summary_title">%1$s сессия</string>
     <string name="session_summary_played">Сыграно %1$s</string>
