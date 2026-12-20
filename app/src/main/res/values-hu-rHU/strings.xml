@@ -48,7 +48,7 @@
     <string name="in_game_calls_delay_entry">%1$d mp</string>
     <string name="in_game_calls_delay_immediately">Azonnal</string>
     <string name="in_game_calls_received_number">Hívás fogadva %1$s-tól</string>
-    <string name="in_game_call_answering_in">Válaszolunk %1$d másodperc múlva</string>
+    <string name="in_game_call_answering_in">Válasz %1$d másodperc múlva</string>
     <string name="in_game_call_rejecting_in">Elutasítás %1$d másodperc múlva</string>
     <string name="in_game_call_incoming">Bejövő hívás</string>
     <string name="in_game_call_unknown">Ismeretlen hívó</string>
@@ -86,7 +86,7 @@
     <string name="fps_graph">FPS grafikon</string>
     <string name="fps_idle">Tétlen</string>
     <string name="fps_stability">Stabilitás %1$d%%</string>
-    <string name="latency_ms">%1$d mp</string>
+    <string name="latency_ms">%1$d ms</string>
     <string name="music_controls">Zenevezérlők</string>
     <string name="music_nothing_playing">Nincs lejátszás</string>
     <string name="music_tap_to_play">Koppintson a lejátszásra a folytatáshoz</string>
@@ -179,124 +179,18 @@
     <string name="game_cache_management_title">Gyorsítótár kezelő</string>
     <string name="game_cache_management_summary_low_storage">Kevés tárhely esetén indításkor törölje a nagy játék-gyorsítótárakat</string>
     <string name="auto_outdoor_mode_disabled_title">Automatikus kültéri üzemmód letiltása</string>
-    <string name="auto_outdoor_mode_disabled_summary">Játék közben, erős napfényben ne növeld a fényerőt és a telítettséget</string>
+    <string name="auto_outdoor_mode_disabled_summary">Játék közben, erős napfényben nem emeli a fényerőt és a telítettséget</string>
     <string name="fast_charge_enabled_title">Gyorstöltés játék közben</string>
     <string name="fast_charge_enabled_summary">Hagyja bekapcsolva a gyorstöltést, amikor töltőre csatlakoztatott készülékkel játszik</string>
     <string name="fast_charge_enabled_warning_title">Gyorstöltés engedélyezése játék közben?</string>
-    <string name="fast_charge_enabled_warning_message">A játék közbeni gyorstöltés jobban felmelegíti az akkumulátort, és gyorsabb elhasználódását okozza. Ha játék közben kikapcsolod, ez a hatás mérsékelhető.</string>
+    <string name="fast_charge_enabled_warning_message">A játék közbeni gyorstöltés jobban felmelegíti az akkumulátort, és gyorsabb elhasználódását okozza. Ha játék közben kikapcsolja, ez a hatás mérsékelhető.</string>
     <string name="fast_charge_enabled_warning_confirm">Engedélyezés mindenképpen</string>
     <string name="high_touch_polling_rate_title">Magas érintési mintavételezési frekvencia</string>
     <string name="high_touch_polling_rate_summary">Játék közben használjon magas érintési mintavételezési frekvenciát</string>
-    <string name="session_summary_setting_title">Játékadat-összefoglaló</string>
-    <string name="session_summary_setting_summary">Játékidő, FPS, akkumulátor és hőmérséklet megjelenítése minden játék után</string>
+    <string name="session_summary_setting_title">Játékadat összefoglaló</string>
+    <string name="session_summary_setting_summary">Játékidő, FPS, akkumulátor és hőmérséklet adatpk megjelenítése minden játék után</string>
     <string name="session_summary_channel">Játékadat-összefoglaló</string>
-    <string name="session_summary_title">%1$s játékadat
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</string>
+    <string name="session_summary_title">%1$s játékadat</string>
     <string name="session_summary_played">Lejátszva %1$s</string>
     <string name="session_summary_fps">Átlag %1$d FPS (min. %2$d, max. %3$d)</string>
     <string name="session_summary_stability">Képkocka stabilitás: %1$d%%</string>
@@ -304,7 +198,7 @@
     <string name="session_summary_temperature">Csúcshőmérséklet: %1$d°C</string>
     <string name="heat_warning_title">Melegedés figyelmeztetés</string>
     <string name="heat_warning_summary">Figyelmeztet, ha az eszköz játék közben felforrósodik</string>
-    <string name="heat_warning_temp_title">Figyelmeztetés hőmérséklet</string>
+    <string name="heat_warning_temp_title">Figyelmeztetési hőmérséklet</string>
     <string name="heat_warning_temp_entry">%1$d°C</string>
     <string name="heat_battery_mode_title">Melegedés esetén váltson akkumulátoros üzemmódra</string>
     <string name="heat_battery_mode_summary">Csak az aktuális munkamenethez</string>
