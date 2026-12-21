@@ -36,17 +36,17 @@
     <string name="per_app_mode_title">Modo preferido</string>
     <string name="per_app_angle_title">Controlador de gráficos</string>
     <string name="per_app_unregister">Eliminar %1$s de la biblioteca</string>
-    <string name="per_app_angle_default">Default</string>
-    <string name="per_app_angle_native">Native</string>
+    <string name="per_app_angle_default">Predeterminado</string>
+    <string name="per_app_angle_native">Nativo</string>
     <!-- Disable ADB debugging -->
     <!-- Ringer Mode -->
     <string name="in_game_calls_title">Modo de llamada</string>
     <string name="in_game_calls_no_action">Sin acción</string>
     <string name="in_game_calls_auto_answer">Respuesta automática</string>
     <string name="in_game_calls_auto_reject">Rechazo automático</string>
-    <string name="in_game_calls_delay_title">Auto-handle delay</string>
+    <string name="in_game_calls_delay_title">Retraso de gestión automática</string>
     <string name="in_game_calls_delay_entry">%1$d s</string>
-    <string name="in_game_calls_delay_immediately">Immediately</string>
+    <string name="in_game_calls_delay_immediately">Inmediatamente</string>
     <string name="in_game_calls_received_number">Llamada recibida de %1$s</string>
     <string name="in_game_call_answering_in">Answering in %1$d s</string>
     <string name="in_game_call_rejecting_in">Rejecting in %1$d s</string>
@@ -149,7 +149,7 @@
     <!-- Icon Idle Opacity -->
     <string name="icon_idle_opacity_title">Opacidad de iconos inactivos</string>
     <string name="overlay_style_title">Overlay style</string>
-    <string name="overlay_style_default">Default</string>
+    <string name="overlay_style_default">Predeterminado</string>
     <string name="overlay_style_glass">Glass</string>
     <string name="overlay_style_tinted">Tinted</string>
     <!-- Auto DND -->
@@ -177,18 +177,18 @@
     <string name="game_memory_management_title">Administración inteligente de memoria</string>
     <string name="game_memory_management_summary">Borrar automáticamente las aplicaciones en segundo plano al iniciar juegos</string>
     <string name="game_cache_management_title">Administración de caché</string>
-    <string name="game_cache_management_summary_low_storage">Clear large game caches on launch when storage is low</string>
-    <string name="auto_outdoor_mode_disabled_title">Disable automatic outdoor mode</string>
-    <string name="auto_outdoor_mode_disabled_summary">Don\'t boost brightness and saturation in bright sunlight while gaming</string>
-    <string name="fast_charge_enabled_title">Fast charge while gaming</string>
+    <string name="game_cache_management_summary_low_storage">Borrar las cachés grandes de los juegos al iniciarlos cuando el almacenamiento esté lleno</string>
+    <string name="auto_outdoor_mode_disabled_title">Desactivar el modo exterior automático</string>
+    <string name="auto_outdoor_mode_disabled_summary">No aumentar el brillo ni la saturación bajo la luz solar intensa mientras juega</string>
+    <string name="fast_charge_enabled_title">Carga rápida mientras juega</string>
     <string name="fast_charge_enabled_summary">Keep fast charging on while playing with the charger plugged in</string>
     <string name="fast_charge_enabled_warning_title">Enable fast charge while gaming?</string>
-    <string name="fast_charge_enabled_warning_message">Fast charging while gaming makes the battery hotter and wears it faster. Turning it off during games reduces this.</string>
+    <string name="fast_charge_enabled_warning_message">La carga rápida mientras juega aumenta la temperatura de la batería y acelera su desgaste. Desactivarla durante los juegos reduce este efecto.</string>
     <string name="fast_charge_enabled_warning_confirm">Enable anyway</string>
     <string name="high_touch_polling_rate_title">High touch polling rate</string>
-    <string name="high_touch_polling_rate_summary">Use high touch polling rate while gaming</string>
+    <string name="high_touch_polling_rate_summary">Usar una frecuencia de sondeo táctil alta mientras juega</string>
     <string name="session_summary_setting_title">Session summary</string>
-    <string name="session_summary_setting_summary">Show play time, FPS, battery and temperature after each game</string>
+    <string name="session_summary_setting_summary">Mostrar el tiempo de juego, los FPS, la batería y la temperatura después de cada partida</string>
     <string name="session_summary_channel">Session summary</string>
     <string name="session_summary_title">%1$s session</string>
     <string name="session_summary_played">Played %1$s</string>
