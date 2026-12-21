@@ -9,8 +9,8 @@
     <string name="settings_title">Espacio de Juego</string>
     <string name="app_selector_label">Elige tu juego</string>
     <string name="in_game_preferences_title">Opciones en el juego</string>
-    <string name="calls_notifications_title">Calls &amp; notifications</string>
-    <string name="gestures_overlay_title">Gestures &amp; overlay</string>
+    <string name="calls_notifications_title">Llamadas y notificaciones</string>
+    <string name="gestures_overlay_title">Gestos y superposición</string>
     <string name="game_list_title">Biblioteca</string>
     <string name="app_search_title">Buscar</string>
     <string name="add_game">Agregar juego</string>
@@ -191,27 +191,27 @@
     <string name="session_summary_setting_summary">Mostrar el tiempo de juego, los FPS, la batería y la temperatura después de cada partida</string>
     <string name="session_summary_channel">Resumen de la sesión</string>
     <string name="session_summary_title">Sesión de %1$s</string>
-    <string name="session_summary_played">Played %1$s</string>
-    <string name="session_summary_fps">Avg %1$d FPS (min %2$d, max %3$d)</string>
-    <string name="session_summary_stability">Frame stability: %1$d%%</string>
-    <string name="session_summary_battery">Battery used: %1$d%%</string>
-    <string name="session_summary_temperature">Peak temperature: %1$d°C</string>
-    <string name="heat_warning_title">Heat warning</string>
-    <string name="heat_warning_summary">Warn when the device gets hot while gaming</string>
-    <string name="heat_warning_temp_title">Warning temperature</string>
+    <string name="session_summary_played">Reproducido %1$s</string>
+    <string name="session_summary_fps">Media %1$d FPS (mín. %2$d, máx. %3$d)</string>
+    <string name="session_summary_stability">Estabilidad de fotogramas: %1$d%%</string>
+    <string name="session_summary_battery">Batería utilizada: %1$d%%</string>
+    <string name="session_summary_temperature">Temperatura máxima: %1$d°C</string>
+    <string name="heat_warning_title">Advertencia de temperatura</string>
+    <string name="heat_warning_summary">Avisar cuando el dispositivo se calienta mientras juega</string>
+    <string name="heat_warning_temp_title">Temperatura de advertencia</string>
     <string name="heat_warning_temp_entry">%1$d°C</string>
-    <string name="heat_battery_mode_title">Switch to Battery mode when hot</string>
-    <string name="heat_battery_mode_summary">Only for the current session</string>
-    <string name="heat_warning_toast">Device is getting hot (%1$d°C)</string>
-    <string name="heat_warning_battery_mode">Device is getting hot (%1$d°C). Switched to Battery mode</string>
-    <string name="game_memory_freed">Freed %1$s of memory</string>
-    <string name="game_memory_optimal">System in optimal condition</string>
+    <string name="heat_battery_mode_title">Cambiar al modo de batería cuando se caliente</string>
+    <string name="heat_battery_mode_summary">Solo para la sesión actual</string>
+    <string name="heat_warning_toast">El dispositivo se está calentando (%1$d°C)</string>
+    <string name="heat_warning_battery_mode">El dispositivo se está calentando (%1$d°C). Se cambió al modo de batería</string>
+    <string name="game_memory_freed">Se liberaron %1$s de memoria</string>
+    <string name="game_memory_optimal">Sistema en condiciones óptimas</string>
     <!-- Game auto-detect -->
     <string name="auto_game_detect_title">Detección automática de juegos</string>
     <string name="auto_game_detect_summary">Añadir automáticamente aplicaciones marcadas como juegos por su desarrollador</string>
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">Desactivar háptica de pulso con graves</string>
     <string name="pulse_bass_haptics_disabled_summary">Desactivar automáticamente la háptica de pulso con graves si está activada</string>
-    <string name="double_tap_sleep_disabled_title">Disable double tap to sleep</string>
-    <string name="double_tap_sleep_disabled_summary">Ignore double taps on the status bar while gaming</string>
+    <string name="double_tap_sleep_disabled_title">Desactivar tocar dos veces para suspender</string>
+    <string name="double_tap_sleep_disabled_summary">Ignorar los toques dobles en la barra de estado mientras juega</string>
 </resources>
