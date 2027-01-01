@@ -9,8 +9,8 @@
     <string name="settings_title">Oyun Alanı</string>
     <string name="app_selector_label">Oyununu seç</string>
     <string name="in_game_preferences_title">Oyun içi seçenekleri</string>
-    <string name="calls_notifications_title">Aramalar ve bildirimler</string>
-    <string name="gestures_overlay_title">Hareketler ve katman</string>
+    <string name="calls_notifications_title">Aramalar &amp; bildirimler</string>
+    <string name="gestures_overlay_title">Hareketler &amp; katman</string>
     <string name="game_list_title">Arşiv</string>
     <string name="app_search_title">Ara</string>
     <string name="add_game">Oyun ekle</string>
@@ -89,7 +89,7 @@
     <string name="latency_ms">%1$d ms</string>
     <string name="music_controls">Müzik kontrolleri</string>
     <string name="music_nothing_playing">Hiçbir şey çalmıyor</string>
-    <string name="music_tap_to_play">Devam etmek için oynat\'a dokunun</string>
+    <string name="music_tap_to_play">Devam etmek için Oynat düğmesine dokunun</string>
     <string name="crosshair">Nişangah</string>
     <string name="crosshair_style">Stil</string>
     <string name="crosshair_color">Renk</string>
