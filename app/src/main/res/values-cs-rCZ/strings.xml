@@ -13,8 +13,8 @@
     <string name="gestures_overlay_title">Gestures &amp; overlay</string>
     <string name="game_list_title">Knihovna</string>
     <string name="app_search_title">Hledat</string>
-    <string name="add_game">Add game</string>
-    <string name="launch_game">Launch game</string>
+    <string name="add_game">Přidat hru</string>
+    <string name="launch_game">Spustit hru</string>
     <!-- Quick start apps -->
     <string name="quick_start_apps_title">Rychlé spuštění aplikací</string>
     <string name="quick_start_apps_summary">Vyberte aplikace pro rychlé spuštění</string>
@@ -26,7 +26,7 @@
     <string name="three_screenshot_disabled_title">Zakázat gesto přejetím třemi prsty</string>
     <!-- Stay awake -->
     <string name="stay_awake_title">Nevypínat obrazovku</string>
-    <string name="stay_awake_summary">Keep screen awake while in-game</string>
+    <string name="stay_awake_summary">Nechat displej zapnutý při hraní</string>
     <!-- Lock gesture -->
     <string name="lock_gesture_title">Zakázat gesta</string>
     <string name="lock_gesture_summary">Disable screen gestures while in-game</string>
